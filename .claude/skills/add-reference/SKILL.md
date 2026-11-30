@@ -43,6 +43,7 @@ ReF_Prompt는 공개 사이트입니다. 처음 보는 사람도 설치부터 �
 - 등록: `data/references.js` 배열에 항목을 추가합니다.
 - 수정: 해당 항목을 고치고 `updatedAt`을 오늘로 바꿉니다.
 - 삭제: 사용자에게 어떤 항목을 지우는지 다시 확인한 뒤 배열에서 빼고, `images/<id>/` 폴더도 지웁니다.
+- `index.html`, `list.html`, `detail.html` 안의 `?v=` 값을 모두 같은 새 값(예: 오늘 날짜 + 알파벳)으로 바꿉니다. 방문자 브라우저가 예전 데이터를 캐시에서 쓰지 않게 하기 위해서입니다.
 - 실행: `node --test tests/` → 모두 통과해야 합니다. 실패하면 고치고 다시 실행합니다.
 
 ## 5. 미리보기와 확인
@@ -59,7 +60,7 @@ ReF_Prompt는 공개 사이트입니다. 처음 보는 사람도 설치부터 �
 ## 6. 게시 (사용자 승인 후에만)
 
 ```
-git add data/references.js
+git add data/references.js index.html list.html detail.html
 git add -A images/<id>                 # 이 항목의 스크린샷 폴더가 있을 때만
 git commit -m "content: add <id>"      # 수정은 update, 삭제는 remove
 git push
