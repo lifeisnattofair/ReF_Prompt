@@ -108,6 +108,18 @@ test('validate accepts good entries', () => {
   assert.deepEqual(C.validate(B), []);
 });
 
+test('validate rejects non-http source urls', () => {
+  assert.deepEqual(C.validate({ ...A, source: { label: 'x', url: 'https://github.com/a/b' } }), []);
+  assert.ok(C.validate({ ...A, source: { label: 'x', url: 'javascript:alert(1)' } }).length >= 1);
+  assert.ok(C.validate({ ...A, source: { label: 'x', url: ' JavaScript:alert(1)' } }).length >= 1);
+});
+
+test('validate requires step images to be relative paths under images/', () => {
+  assert.deepEqual(C.validate({ ...A, steps: [{ title: 't', body: 'b', image: 'images/a/step1.png' }] }), []);
+  assert.ok(C.validate({ ...A, steps: [{ title: 't', body: 'b', image: 'javascript:alert(1)' }] }).length >= 1);
+  assert.ok(C.validate({ ...A, steps: [{ title: 't', body: 'b', image: 'https://evil.example/x.png' }] }).length >= 1);
+});
+
 test('validate rejects bad entries', () => {
   assert.ok(C.validate({ ...A, categories: [] }).length >= 1);
   assert.ok(C.validate({ ...A, categories: ['nope'] }).length >= 1);

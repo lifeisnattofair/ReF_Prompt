@@ -9,6 +9,8 @@
 
 `index.html`을 더블클릭하면 브라우저에서 열립니다. 서버나 설치가 필요 없습니다.
 
+주소창 기반으로 확인하고 싶으면 `node scripts/serve.js`를 실행한 뒤 `http://localhost:8787/`을 엽니다.
+
 ## 레퍼런스 등록하기
 
 1. 이 폴더(`ReF_Prompt`)를 프로젝트 폴더로 지정해 Claude Code를 엽니다.

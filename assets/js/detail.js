@@ -39,7 +39,7 @@
       return '<a class="tag" href="list.html?q=' + encodeURIComponent(k) + '">#' + esc(k) + '</a>';
     }).join('') + '</div>';
   }
-  if (ref.source && ref.source.url) {
+  if (ref.source && C.isHttpUrl(ref.source.url)) {
     html += '<a class="source-link" href="' + esc(ref.source.url) + '" target="_blank" rel="noopener">↗ ' +
       esc(ref.source.label || ref.source.url) + '</a>';
   }

@@ -47,19 +47,24 @@ ReF_Prompt는 공개 사이트입니다. 처음 보는 사람도 설치부터 �
 
 ## 5. 미리보기와 확인
 
-1. 로컬에서 `detail.html?id=<id>`를 브라우저로 열어 보여 줍니다(프롬프트면 `list.html`에서 카드도).
+1. 미리보기 서버를 띄웁니다. 데스크톱 앱이면 `.claude/launch.json`의 `ref-prompt` 설정으로 브라우저 창을 열고, 아니면 `node scripts/serve.js`를 백그라운드로 실행합니다. 그다음 `http://localhost:8787/detail.html?id=<id>`를 열어 보여 줍니다(프롬프트면 `list.html`에서 카드도). 브라우저 도구가 없으면 사용자에게 이 주소를 열어 보라고 안내합니다.
 2. 다음을 나눠서 보고합니다.
    - 원본에서 확인한 사실
    - Claude가 추정하거나 덧붙인 부분
    - 사용자 입력과 원본이 다른 점(있으면 어느 쪽으로 할지 질문)
 3. "공개 사이트라 누구나 볼 수 있습니다. 회사 내부 정보 등 공개하면 안 되는 내용이 있나요?"라고 묻습니다.
 
+사용자가 이 미리보기에 명시적으로 승인하기 전에는 `git add`, `commit`, `push`를 하지 않습니다.
+
 ## 6. 게시 (사용자 승인 후에만)
 
 ```
-git add data images
+git add data/references.js
+git add -A images/<id>                 # 이 항목의 스크린샷 폴더가 있을 때만
 git commit -m "content: add <id>"      # 수정은 update, 삭제는 remove
 git push
 ```
+
+- 명령이 하나라도 실패하면 다음 명령으로 넘어가지 말고 멈춰서 오류를 사용자에게 알립니다.
 
 push 후 1~2분 뒤 GitHub Pages 주소에서 반영됐는지 확인하고 링크를 알려 줍니다.

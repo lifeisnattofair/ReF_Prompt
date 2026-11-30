@@ -167,6 +167,10 @@
       '</article>';
   }
 
+  function isHttpUrl(url) {
+    return typeof url === 'string' && /^https?:\/\//i.test(url);
+  }
+
   function validate(ref) {
     var errors = [];
     if (!ref || typeof ref !== 'object') return ['항목이 객체가 아닙니다'];
@@ -187,12 +191,18 @@
     } else if (typeof ref.summary !== 'string' || !ref.summary.trim()) {
       errors.push('summary가 필요합니다');
     }
+    if (ref.source != null && ref.source.url != null && !isHttpUrl(ref.source.url)) {
+      errors.push('source.url은 http:// 또는 https://로 시작해야 합니다');
+    }
     if (ref.steps != null) {
       if (!Array.isArray(ref.steps)) {
         errors.push('steps는 배열이어야 합니다');
       } else {
         ref.steps.forEach(function (s, i) {
           if (!s || !s.title || !s.body) errors.push('steps[' + i + ']에 title과 body가 필요합니다');
+          if (s && s.image != null && !/^images\/[a-z0-9-]+\/[^:\\]+$/.test(s.image)) {
+            errors.push('steps[' + i + '].image는 images/<id>/파일 형식의 상대 경로여야 합니다');
+          }
         });
       }
     }
@@ -212,6 +222,7 @@
     highlight: highlight,
     badgesHtml: badgesHtml,
     cardHtml: cardHtml,
+    isHttpUrl: isHttpUrl,
     validate: validate
   };
 
