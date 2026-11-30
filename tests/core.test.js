@@ -88,11 +88,42 @@ test('highlight escapes and marks matches case-insensitively', () => {
   assert.equal(C.highlight('a<b', ''), 'a&lt;b');
 });
 
-test('cardHtml escapes prompt text', () => {
+test('prompt card hides description when there is no separate summary', () => {
   const html = C.cardHtml(B);
-  assert.ok(html.includes('a &lt; b &amp; &quot;c&quot;'));
-  assert.ok(!html.includes('<script'));
+  assert.ok(!html.includes('card-desc'));
+  assert.ok(!html.includes('a &lt; b'));
   assert.ok(html.includes('card-toggle'));
+});
+
+test('prompt card hides description when summary equals the prompt', () => {
+  assert.ok(!C.cardHtml({ ...B, summary: B.prompt }).includes('card-desc'));
+});
+
+test('prompt card shows a separate summary, escaped', () => {
+  const html = C.cardHtml({ ...B, summary: '문장 <교정>' });
+  assert.ok(html.includes('<p class="card-desc">문장 &lt;교정&gt;</p>'));
+});
+
+test('promptModalHtml shows summary only when it differs from the prompt', () => {
+  assert.ok(!C.promptModalHtml(B).includes('modal-desc'));
+  assert.ok(!C.promptModalHtml({ ...B, summary: B.prompt }).includes('modal-desc'));
+  assert.ok(C.promptModalHtml({ ...B, summary: '요약' }).includes('<p class="modal-desc">요약</p>'));
+});
+
+test('prompt card opens a dialog instead of expanding inline', () => {
+  const html = C.cardHtml(B);
+  assert.ok(!html.includes('card-expand'));
+  assert.ok(html.includes('aria-haspopup="dialog"'));
+});
+
+test('promptModalHtml escapes and includes title, keywords, prompt block and close button', () => {
+  const html = C.promptModalHtml({ ...B, title: '<b>t</b>' });
+  assert.ok(html.includes('&lt;b&gt;t&lt;/b&gt;'));
+  assert.ok(html.includes('#가운뎃점'));
+  assert.ok(html.includes('<pre class="code"><code>a &lt; b &amp; &quot;c&quot;</code></pre>'));
+  assert.ok(html.includes('modal-close'));
+  assert.ok(!html.includes('detail.html'));
+  assert.ok(!html.includes('<b>t</b>'));
 });
 
 test('cardHtml shows kind and category badges and links to detail', () => {

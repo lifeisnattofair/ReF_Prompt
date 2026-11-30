@@ -53,15 +53,31 @@
     setTitle(query);
   }
 
+  var modal = document.getElementById('prompt-modal');
+  var lastToggle = null;
+
+  function closeModal() {
+    if (modal.open) modal.close();
+  }
+
   cardsEl.addEventListener('click', function (ev) {
     var toggle = ev.target.closest('.card-toggle');
     if (!toggle) return;
-    var card = toggle.closest('.card');
-    var expand = card.querySelector('.card-expand');
-    var open = toggle.getAttribute('aria-expanded') !== 'true';
-    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    expand.hidden = !open;
-    if (open) UI.attachCopyButtons(expand);
+    var ref = C.findById(all, toggle.closest('.card').getAttribute('data-id'));
+    if (!ref) return;
+    lastToggle = toggle;
+    modal.innerHTML = '<div class="modal-body">' + C.promptModalHtml(ref) + '</div>';
+    UI.attachCopyButtons(modal);
+    modal.showModal();
+    modal.querySelector('.copy-btn').focus();
+  });
+
+  modal.addEventListener('click', function (ev) {
+    // backdrop click: the event target is the dialog itself, outside its content box
+    if (ev.target === modal || ev.target.closest('.modal-close')) closeModal();
+  });
+  modal.addEventListener('close', function () {
+    if (lastToggle) lastToggle.focus();
   });
 
   input.value = q;

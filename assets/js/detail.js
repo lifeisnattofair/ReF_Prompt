@@ -33,7 +33,8 @@
     esc(backCat ? C.categoryLabel(backCat) : '전체') + '</a>';
   html += '<div style="margin-top:16px">' + C.badgesHtml(ref) + '</div>';
   html += '<h1>' + esc(ref.title) + '</h1>';
-  if (ref.summary) html += '<p class="lead">' + text(ref.summary) + '</p>';
+  var showSummary = ref.summary && !(ref.kind === 'prompt' && ref.summary.trim() === String(ref.prompt || '').trim());
+  if (showSummary) html += '<p class="lead">' + text(ref.summary) + '</p>';
   if (ref.keywords && ref.keywords.length) {
     html += '<div class="tags">' + ref.keywords.map(function (k) {
       return '<a class="tag" href="list.html?q=' + encodeURIComponent(k) + '">#' + esc(k) + '</a>';

@@ -142,29 +142,38 @@
     var id = escapeHtml(ref.id);
     var title = highlight(ref.title, query);
     if (ref.kind === 'prompt') {
-      var tags = (ref.keywords || []).map(function (k) {
-        return '<a class="tag" href="list.html?q=' + encodeURIComponent(k) + '">#' + escapeHtml(k) + '</a>';
-      }).join('');
       return '<article class="card card-prompt" data-id="' + id + '" data-kind="prompt">' +
-        badgesHtml(ref) +
-        '<button type="button" class="card-toggle" aria-expanded="false">' +
-        '<h3 class="card-title">' + title + '</h3>' +
-        '<p class="card-desc">' + highlight(ref.prompt, query) + '</p>' +
+        '<button type="button" class="card-toggle" aria-haspopup="dialog">' +
+        '<div class="card-head"><h3 class="card-title">' + title + '</h3>' + badgesHtml(ref) + '</div>' +
+        (promptSummary(ref) ? '<p class="card-desc">' + highlight(promptSummary(ref), query) + '</p>' : '') +
         '</button>' +
-        '<div class="card-expand" hidden>' +
-        (tags ? '<div class="tags">' + tags + '</div>' : '') +
-        '<pre class="code"><code>' + escapeHtml(ref.prompt) + '</code></pre>' +
-        '<a class="card-more" href="detail.html?id=' + id + '">상세 보기</a>' +
-        '</div>' +
         '</article>';
     }
     return '<article class="card" data-id="' + id + '" data-kind="' + escapeHtml(ref.kind) + '">' +
       '<a class="card-link" href="detail.html?id=' + id + '">' +
-      badgesHtml(ref) +
-      '<h3 class="card-title">' + title + '</h3>' +
+      '<div class="card-head"><h3 class="card-title">' + title + '</h3>' + badgesHtml(ref) + '</div>' +
       '<p class="card-desc">' + highlight(ref.summary, query) + '</p>' +
       '</a>' +
       '</article>';
+  }
+
+  // A prompt item's summary is shown only when it says something other than the prompt itself.
+  function promptSummary(ref) {
+    var s = typeof ref.summary === 'string' ? ref.summary.trim() : '';
+    if (!s || s === String(ref.prompt || '').trim()) return '';
+    return s;
+  }
+
+  function promptModalHtml(ref) {
+    var tags = (ref.keywords || []).map(function (k) {
+      return '<a class="tag" href="list.html?q=' + encodeURIComponent(k) + '">#' + escapeHtml(k) + '</a>';
+    }).join('');
+    return '<div class="modal-head">' + badgesHtml(ref) +
+      '<button type="button" class="modal-close" aria-label="닫기">✕</button></div>' +
+      '<h2 class="modal-title">' + escapeHtml(ref.title) + '</h2>' +
+      (promptSummary(ref) ? '<p class="modal-desc">' + escapeHtml(promptSummary(ref)) + '</p>' : '') +
+      (tags ? '<div class="tags">' + tags + '</div>' : '') +
+      '<div class="prompt-block"><pre class="code"><code>' + escapeHtml(ref.prompt) + '</code></pre></div>';
   }
 
   function isHttpUrl(url) {
@@ -222,6 +231,7 @@
     highlight: highlight,
     badgesHtml: badgesHtml,
     cardHtml: cardHtml,
+    promptModalHtml: promptModalHtml,
     isHttpUrl: isHttpUrl,
     validate: validate
   };
