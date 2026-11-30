@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ReF_Prompt</title>
+  <meta name="description" content="프롬프트, Git skill, 레퍼런스 사이트를 키워드로 찾고 바로 복사하는 아카이브">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <main class="home">
+    <h1 class="home-logo">ReF<span>_</span>Prompt</h1>
+    <form id="ask" class="ask" action="list.html" method="get" role="search">
+      <input id="ask-q" name="q" type="search" placeholder="무엇을 찾으세요? 예: 슈퍼파워" autocomplete="off" autofocus aria-label="레퍼런스 검색">
+      <button type="submit" aria-label="검색">↑</button>
+    </form>
+    <nav id="chips" class="chips" aria-label="유형 바로가기"></nav>
+    <p class="credit">Photo by <a href="https://unsplash.com/@leitar" target="_blank" rel="noopener">Chulpan Gallyamova</a> on <a href="https://unsplash.com/photos/WYwoGMpdBPw" target="_blank" rel="noopener">Unsplash</a></p>
+  </main>
+  <script src="data/references.js"></script>
+  <script src="assets/js/core.js"></script>
+  <script src="assets/js/index.js"></script>
+</body>
+</html>
