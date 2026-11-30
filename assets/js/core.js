@@ -1,0 +1,220 @@
+/* ReF_Prompt core: pure functions for search, filtering, validation and card markup.
+   Loaded by <script> in the browser (window.RefCore) and by require() in Node tests. */
+(function (root) {
+  'use strict';
+
+  var CATEGORIES = [
+    { id: 'design', label: '디자인' },
+    { id: 'planning', label: '기획' },
+    { id: 'video', label: '영상' },
+    { id: 'image-gen', label: '이미지 생성' }
+  ];
+
+  var KINDS = { site: '사이트', skill: 'Git skill', prompt: '프롬프트' };
+
+  var WEIGHTS = { title: 8, keywords: 5, summary: 3, body: 1 };
+
+  function escapeHtml(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function categoryLabel(id) {
+    for (var i = 0; i < CATEGORIES.length; i++) {
+      if (CATEGORIES[i].id === id) return CATEGORIES[i].label;
+    }
+    return null;
+  }
+
+  function sortRecent(refs) {
+    return refs.slice().sort(function (a, b) {
+      var da = a.updatedAt || '';
+      var db = b.updatedAt || '';
+      if (da !== db) return da < db ? 1 : -1;
+      return String(a.title).localeCompare(String(b.title));
+    });
+  }
+
+  function byCategory(refs, catId) {
+    if (!categoryLabel(catId)) return [];
+    return refs.filter(function (r) {
+      return (r.categories || []).indexOf(catId) !== -1;
+    });
+  }
+
+  function findById(refs, id) {
+    for (var i = 0; i < refs.length; i++) {
+      if (refs[i].id === id) return refs[i];
+    }
+    return null;
+  }
+
+  function sameGroup(refs, ref) {
+    if (!ref || !ref.group) return [];
+    return refs.filter(function (r) {
+      return r.group === ref.group && r.id !== ref.id;
+    });
+  }
+
+  function fieldsOf(ref) {
+    var body = [];
+    (ref.steps || []).forEach(function (s) {
+      body.push(s.title, s.body, s.code);
+    });
+    body = body.concat(ref.prerequisites || [], ref.tips || []);
+    body.push(ref.prompt, ref.source && ref.source.label);
+    function low(parts) {
+      return parts.filter(function (p) { return p != null; }).join(' ').toLowerCase();
+    }
+    return {
+      title: low([ref.title]),
+      keywords: low(ref.keywords || []),
+      summary: low([ref.summary]),
+      body: low(body)
+    };
+  }
+
+  function search(refs, query) {
+    var terms = String(query == null ? '' : query).trim().toLowerCase().split(/\s+/).filter(Boolean);
+    var recent = sortRecent(refs);
+    if (!terms.length) return recent;
+    var scored = [];
+    recent.forEach(function (ref, order) {
+      var f = fieldsOf(ref);
+      var score = 0;
+      var allFound = terms.every(function (t) {
+        var found = false;
+        Object.keys(WEIGHTS).forEach(function (k) {
+          if (f[k].indexOf(t) !== -1) {
+            score += WEIGHTS[k];
+            found = true;
+          }
+        });
+        return found;
+      });
+      if (allFound) scored.push({ ref: ref, score: score, order: order });
+    });
+    scored.sort(function (a, b) {
+      return b.score - a.score || a.order - b.order;
+    });
+    return scored.map(function (s) { return s.ref; });
+  }
+
+  function highlight(text, query) {
+    var src = String(text == null ? '' : text);
+    var terms = String(query == null ? '' : query).trim().toLowerCase().split(/\s+/).filter(Boolean);
+    if (!terms.length) return escapeHtml(src);
+    var lower = src.toLowerCase();
+    var marks = new Array(src.length);
+    terms.forEach(function (t) {
+      var from = 0;
+      var at;
+      while ((at = lower.indexOf(t, from)) !== -1) {
+        for (var i = at; i < at + t.length; i++) marks[i] = true;
+        from = at + t.length;
+      }
+    });
+    var out = '';
+    var open = false;
+    for (var i = 0; i < src.length; i++) {
+      if (marks[i] && !open) { out += '<mark>'; open = true; }
+      if (!marks[i] && open) { out += '</mark>'; open = false; }
+      out += escapeHtml(src[i]);
+    }
+    if (open) out += '</mark>';
+    return out;
+  }
+
+  function badgesHtml(ref) {
+    var html = '<span class="badge badge-kind badge-' + escapeHtml(ref.kind) + '">' + escapeHtml(KINDS[ref.kind] || ref.kind) + '</span>';
+    (ref.categories || []).forEach(function (c) {
+      var label = categoryLabel(c);
+      if (label) html += '<span class="badge badge-cat">' + escapeHtml(label) + '</span>';
+    });
+    return '<div class="badges">' + html + '</div>';
+  }
+
+  function cardHtml(ref, query) {
+    var id = escapeHtml(ref.id);
+    var title = highlight(ref.title, query);
+    if (ref.kind === 'prompt') {
+      var tags = (ref.keywords || []).map(function (k) {
+        return '<a class="tag" href="list.html?q=' + encodeURIComponent(k) + '">#' + escapeHtml(k) + '</a>';
+      }).join('');
+      return '<article class="card card-prompt" data-id="' + id + '" data-kind="prompt">' +
+        badgesHtml(ref) +
+        '<button type="button" class="card-toggle" aria-expanded="false">' +
+        '<h3 class="card-title">' + title + '</h3>' +
+        '<p class="card-desc">' + highlight(ref.prompt, query) + '</p>' +
+        '</button>' +
+        '<div class="card-expand" hidden>' +
+        (tags ? '<div class="tags">' + tags + '</div>' : '') +
+        '<pre class="code"><code>' + escapeHtml(ref.prompt) + '</code></pre>' +
+        '<a class="card-more" href="detail.html?id=' + id + '">상세 보기</a>' +
+        '</div>' +
+        '</article>';
+    }
+    return '<article class="card" data-id="' + id + '" data-kind="' + escapeHtml(ref.kind) + '">' +
+      '<a class="card-link" href="detail.html?id=' + id + '">' +
+      badgesHtml(ref) +
+      '<h3 class="card-title">' + title + '</h3>' +
+      '<p class="card-desc">' + highlight(ref.summary, query) + '</p>' +
+      '</a>' +
+      '</article>';
+  }
+
+  function validate(ref) {
+    var errors = [];
+    if (!ref || typeof ref !== 'object') return ['항목이 객체가 아닙니다'];
+    if (typeof ref.id !== 'string' || !/^[a-z0-9-]+$/.test(ref.id)) errors.push('id는 영문 소문자, 숫자, 하이픈만 가능합니다');
+    if (!Object.prototype.hasOwnProperty.call(KINDS, ref.kind)) errors.push('kind가 올바르지 않습니다');
+    if (typeof ref.title !== 'string' || !ref.title.trim()) errors.push('title이 필요합니다');
+    if (!Array.isArray(ref.categories) || !ref.categories.length) {
+      errors.push('categories가 1개 이상 필요합니다');
+    } else {
+      ref.categories.forEach(function (c) {
+        if (!categoryLabel(c)) errors.push('알 수 없는 유형: ' + c);
+      });
+    }
+    if (!Array.isArray(ref.keywords)) errors.push('keywords는 배열이어야 합니다');
+    if (typeof ref.updatedAt !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(ref.updatedAt)) errors.push('updatedAt은 YYYY-MM-DD 형식이어야 합니다');
+    if (ref.kind === 'prompt') {
+      if (typeof ref.prompt !== 'string' || !ref.prompt.trim()) errors.push('prompt 항목에는 prompt 본문이 필요합니다');
+    } else if (typeof ref.summary !== 'string' || !ref.summary.trim()) {
+      errors.push('summary가 필요합니다');
+    }
+    if (ref.steps != null) {
+      if (!Array.isArray(ref.steps)) {
+        errors.push('steps는 배열이어야 합니다');
+      } else {
+        ref.steps.forEach(function (s, i) {
+          if (!s || !s.title || !s.body) errors.push('steps[' + i + ']에 title과 body가 필요합니다');
+        });
+      }
+    }
+    return errors;
+  }
+
+  var api = {
+    CATEGORIES: CATEGORIES,
+    KINDS: KINDS,
+    escapeHtml: escapeHtml,
+    categoryLabel: categoryLabel,
+    sortRecent: sortRecent,
+    byCategory: byCategory,
+    findById: findById,
+    sameGroup: sameGroup,
+    search: search,
+    highlight: highlight,
+    badgesHtml: badgesHtml,
+    cardHtml: cardHtml,
+    validate: validate
+  };
+
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.RefCore = api;
+})(this);
