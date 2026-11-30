@@ -101,37 +101,57 @@ test('prompt card hides description when summary equals the prompt', () => {
 
 test('prompt card shows a separate summary, escaped', () => {
   const html = C.cardHtml({ ...B, summary: '문장 <교정>' });
-  assert.ok(html.includes('<p class="card-desc">문장 &lt;교정&gt;</p>'));
+  assert.ok(html.includes('<span class="card-desc">문장 &lt;교정&gt;</span>'));
 });
 
-test('promptModalHtml shows summary only when it differs from the prompt', () => {
-  assert.ok(!C.promptModalHtml(B).includes('modal-desc'));
-  assert.ok(!C.promptModalHtml({ ...B, summary: B.prompt }).includes('modal-desc'));
-  assert.ok(C.promptModalHtml({ ...B, summary: '요약' }).includes('<p class="modal-desc">요약</p>'));
+test('detailBodyHtml shows a prompt summary only when it differs from the prompt', () => {
+  assert.ok(!C.detailBodyHtml(B, refs).includes('class="lead"'));
+  assert.ok(!C.detailBodyHtml({ ...B, summary: B.prompt }, refs).includes('class="lead"'));
+  assert.ok(C.detailBodyHtml({ ...B, summary: '요약' }, refs).includes('<p class="lead">요약</p>'));
 });
 
-test('prompt card opens a dialog instead of expanding inline', () => {
-  const html = C.cardHtml(B);
-  assert.ok(!html.includes('card-expand'));
-  assert.ok(html.includes('aria-haspopup="dialog"'));
+test('every card kind opens a dialog and none links to a page', () => {
+  for (const ref of [A, B, Cc]) {
+    const html = C.cardHtml(ref);
+    assert.ok(html.includes('aria-haspopup="dialog"'), ref.id);
+    assert.ok(html.includes('data-ref-id="' + ref.id + '"'), ref.id);
+    assert.ok(!html.includes('detail.html'), ref.id);
+    assert.ok(!html.includes('card-expand'), ref.id);
+  }
 });
 
-test('promptModalHtml escapes and includes title, keywords, prompt block and close button', () => {
-  const html = C.promptModalHtml({ ...B, title: '<b>t</b>' });
+test('detailBodyHtml for a prompt escapes title and shows keywords and the prompt block', () => {
+  const html = C.detailBodyHtml({ ...B, title: '<b>t</b>' }, refs);
   assert.ok(html.includes('&lt;b&gt;t&lt;/b&gt;'));
+  assert.ok(!html.includes('<b>t</b>'));
   assert.ok(html.includes('#가운뎃점'));
   assert.ok(html.includes('<pre class="code"><code>a &lt; b &amp; &quot;c&quot;</code></pre>'));
-  assert.ok(html.includes('modal-close'));
-  assert.ok(!html.includes('detail.html'));
-  assert.ok(!html.includes('<b>t</b>'));
 });
 
-test('cardHtml shows kind and category badges and links to detail', () => {
+test('detailBodyHtml for a skill shows steps, code, tips and same-group items', () => {
+  const g1 = { ...A, id: 'g1', group: 'x/y', tips: ['팁 하나'], prerequisites: ['준비 하나'],
+    steps: [{ title: '설치', body: '줄1\n줄2', code: 'npx a <b>' }], source: { label: 'x/y', url: 'https://github.com/x/y' } };
+  const g2 = { ...A, id: 'g2', group: 'x/y', title: '형제 스킬' };
+  const html = C.detailBodyHtml(g1, [g1, g2]);
+  assert.ok(html.includes('시작하기 전에') && html.includes('준비 하나'));
+  assert.ok(html.includes('<h3>설치</h3>'));
+  assert.ok(html.includes('줄1<br>줄2'));
+  assert.ok(html.includes('<code>npx a &lt;b&gt;</code>'));
+  assert.ok(html.includes('활용 팁') && html.includes('팁 하나'));
+  assert.ok(html.includes('data-ref-id="g2"') && html.includes('형제 스킬'));
+  assert.ok(html.includes('href="https://github.com/x/y"'));
+});
+
+test('detailBodyHtml never renders a non-http source link', () => {
+  const html = C.detailBodyHtml({ ...A, source: { label: 'x', url: 'javascript:alert(1)' } }, refs);
+  assert.ok(!html.includes('javascript:'));
+});
+
+test('cardHtml shows kind and category badges', () => {
   const html = C.cardHtml(A);
   assert.ok(html.includes('Git skill'));
   assert.ok(html.includes('기획'));
   assert.ok(html.includes('디자인'));
-  assert.ok(html.includes('detail.html?id=a'));
 });
 
 test('validate accepts good entries', () => {

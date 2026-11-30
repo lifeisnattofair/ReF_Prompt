@@ -23,6 +23,7 @@
         html += '<ul class="nav-sub">';
         items.forEach(function (r) {
           html += '<li><a href="detail.html?id=' + encodeURIComponent(r.id) + '"' +
+            (opts.itemsOpenModal ? ' data-ref-id="' + esc(r.id) + '"' : '') +
             (r.id === opts.activeId ? ' class="current"' : '') + '>' + esc(r.title) + '</a></li>';
         });
         html += '</ul>';

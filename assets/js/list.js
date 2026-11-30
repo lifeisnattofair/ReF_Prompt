@@ -29,7 +29,7 @@
     }
   }
 
-  UI.renderSidebar(document.getElementById('sidebar'), { activeCat: badCat ? null : cat });
+  UI.renderSidebar(document.getElementById('sidebar'), { activeCat: badCat ? null : cat, itemsOpenModal: true });
   UI.initMobileMenu();
 
   function setTitle(query) {
@@ -41,7 +41,9 @@
   function render(query) {
     var list = C.search(base, query);
     cardsEl.innerHTML = list.map(function (r) { return C.cardHtml(r, query); }).join('');
-    countEl.textContent = list.length ? list.length + '개' : '';
+    // search results show no count; category/all lists do
+    countEl.textContent = list.length && !query.trim() ? list.length + '개' : '';
+    countEl.hidden = !countEl.textContent;
     if (!list.length) {
       emptyEl.hidden = false;
       emptyEl.innerHTML = badCat
@@ -60,16 +62,24 @@
     if (modal.open) modal.close();
   }
 
-  cardsEl.addEventListener('click', function (ev) {
-    var toggle = ev.target.closest('.card-toggle');
-    if (!toggle) return;
-    var ref = C.findById(all, toggle.closest('.card').getAttribute('data-id'));
-    if (!ref) return;
-    lastToggle = toggle;
-    modal.innerHTML = '<div class="modal-body">' + C.promptModalHtml(ref) + '</div>';
+  function openModal(ref) {
+    modal.innerHTML = '<button type="button" class="modal-close" aria-label="닫기">✕</button>' +
+      '<div class="modal-body detail-body">' + C.detailBodyHtml(ref, all) + '</div>';
     UI.attachCopyButtons(modal);
-    modal.showModal();
-    modal.querySelector('.copy-btn').focus();
+    if (!modal.open) modal.showModal();
+    modal.scrollTop = 0;
+    modal.querySelector('.modal-close').focus();
+  }
+
+  // Cards, sidebar item links and "same repo" links all carry data-ref-id and open the dialog.
+  document.addEventListener('click', function (ev) {
+    var trigger = ev.target.closest('[data-ref-id]');
+    if (!trigger) return;
+    var ref = C.findById(all, trigger.getAttribute('data-ref-id'));
+    if (!ref) return;
+    ev.preventDefault();
+    if (!modal.contains(trigger)) lastToggle = trigger;
+    openModal(ref);
   });
 
   modal.addEventListener('click', function (ev) {

@@ -138,42 +138,70 @@
     return '<div class="badges">' + html + '</div>';
   }
 
-  function cardHtml(ref, query) {
-    var id = escapeHtml(ref.id);
-    var title = highlight(ref.title, query);
-    if (ref.kind === 'prompt') {
-      return '<article class="card card-prompt" data-id="' + id + '" data-kind="prompt">' +
-        '<button type="button" class="card-toggle" aria-haspopup="dialog">' +
-        '<div class="card-head"><h3 class="card-title">' + title + '</h3>' + badgesHtml(ref) + '</div>' +
-        (promptSummary(ref) ? '<p class="card-desc">' + highlight(promptSummary(ref), query) + '</p>' : '') +
-        '</button>' +
-        '</article>';
-    }
-    return '<article class="card" data-id="' + id + '" data-kind="' + escapeHtml(ref.kind) + '">' +
-      '<a class="card-link" href="detail.html?id=' + id + '">' +
-      '<div class="card-head"><h3 class="card-title">' + title + '</h3>' + badgesHtml(ref) + '</div>' +
-      '<p class="card-desc">' + highlight(ref.summary, query) + '</p>' +
-      '</a>' +
-      '</article>';
-  }
-
-  // A prompt item's summary is shown only when it says something other than the prompt itself.
-  function promptSummary(ref) {
+  // Summary to show for an item. A prompt item's summary is shown only when it says
+  // something other than the prompt itself.
+  function shownSummary(ref) {
     var s = typeof ref.summary === 'string' ? ref.summary.trim() : '';
-    if (!s || s === String(ref.prompt || '').trim()) return '';
+    if (!s) return '';
+    if (ref.kind === 'prompt' && s === String(ref.prompt || '').trim()) return '';
     return s;
   }
 
-  function promptModalHtml(ref) {
-    var tags = (ref.keywords || []).map(function (k) {
-      return '<a class="tag" href="list.html?q=' + encodeURIComponent(k) + '">#' + escapeHtml(k) + '</a>';
-    }).join('');
-    return '<div class="modal-head">' + badgesHtml(ref) +
-      '<button type="button" class="modal-close" aria-label="닫기">✕</button></div>' +
-      '<h2 class="modal-title">' + escapeHtml(ref.title) + '</h2>' +
-      (promptSummary(ref) ? '<p class="modal-desc">' + escapeHtml(promptSummary(ref)) + '</p>' : '') +
-      (tags ? '<div class="tags">' + tags + '</div>' : '') +
-      '<div class="prompt-block"><pre class="code"><code>' + escapeHtml(ref.prompt) + '</code></pre></div>';
+  // Every card opens the same detail dialog; data-ref-id is what the page listens for.
+  function cardHtml(ref, query) {
+    var id = escapeHtml(ref.id);
+    var summary = shownSummary(ref);
+    return '<article class="card" data-id="' + id + '" data-kind="' + escapeHtml(ref.kind) + '">' +
+      '<button type="button" class="card-toggle" data-ref-id="' + id + '" aria-haspopup="dialog">' +
+      '<span class="card-head"><span class="card-title">' + highlight(ref.title, query) + '</span>' + badgesHtml(ref) + '</span>' +
+      (summary ? '<span class="card-desc">' + highlight(summary, query) + '</span>' : '') +
+      '</button>' +
+      '</article>';
+  }
+
+  function multiline(s) { return escapeHtml(s).replace(/\n/g, '<br>'); }
+  function codeBlock(s) { return '<pre class="code"><code>' + escapeHtml(s) + '</code></pre>'; }
+  function section(title, inner) { return '<section class="section"><h2>' + escapeHtml(title) + '</h2>' + inner + '</section>'; }
+  function listItems(items) {
+    return '<ul>' + items.map(function (t) { return '<li>' + multiline(t) + '</li>'; }).join('') + '</ul>';
+  }
+
+  // Full content of one reference, shared by the dialog and detail.html.
+  function detailBodyHtml(ref, all) {
+    var html = badgesHtml(ref);
+    html += '<h1 class="detail-title">' + escapeHtml(ref.title) + '</h1>';
+    var summary = shownSummary(ref);
+    if (summary) html += '<p class="lead">' + multiline(summary) + '</p>';
+    if (ref.keywords && ref.keywords.length) {
+      html += '<div class="tags">' + ref.keywords.map(function (k) {
+        return '<a class="tag" href="list.html?q=' + encodeURIComponent(k) + '">#' + escapeHtml(k) + '</a>';
+      }).join('') + '</div>';
+    }
+    if (ref.source && isHttpUrl(ref.source.url)) {
+      html += '<a class="source-link" href="' + escapeHtml(ref.source.url) + '" target="_blank" rel="noopener">↗ ' +
+        escapeHtml(ref.source.label || ref.source.url) + '</a>';
+    }
+    if (ref.kind === 'prompt' && ref.prompt) {
+      html += section('프롬프트', '<div class="prompt-block">' + codeBlock(ref.prompt) + '</div>');
+    }
+    if (ref.prerequisites && ref.prerequisites.length) html += section('시작하기 전에', listItems(ref.prerequisites));
+    if (ref.steps && ref.steps.length) {
+      html += section('사용 방법', '<ol class="steps">' + ref.steps.map(function (s) {
+        var inner = '<h3>' + escapeHtml(s.title) + '</h3><p>' + multiline(s.body) + '</p>';
+        if (s.image) inner += '<img src="' + escapeHtml(s.image) + '" alt="' + escapeHtml(s.title) + '" loading="lazy">';
+        if (s.code) inner += codeBlock(s.code);
+        return '<li class="step">' + inner + '</li>';
+      }).join('') + '</ol>');
+    }
+    if (ref.tips && ref.tips.length) html += section('활용 팁', listItems(ref.tips));
+    var related = sameGroup(all || [], ref);
+    if (related.length) {
+      html += section('같은 저장소의 다른 스킬', '<ul class="related">' + related.map(function (r) {
+        return '<li><a href="detail.html?id=' + encodeURIComponent(r.id) + '" data-ref-id="' + escapeHtml(r.id) + '">' +
+          escapeHtml(r.title) + '</a></li>';
+      }).join('') + '</ul>');
+    }
+    return html;
   }
 
   function isHttpUrl(url) {
@@ -231,7 +259,7 @@
     highlight: highlight,
     badgesHtml: badgesHtml,
     cardHtml: cardHtml,
-    promptModalHtml: promptModalHtml,
+    detailBodyHtml: detailBodyHtml,
     isHttpUrl: isHttpUrl,
     validate: validate
   };
