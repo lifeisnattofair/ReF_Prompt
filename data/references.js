@@ -504,5 +504,628 @@ window.REFERENCES = [
     ],
     createdAt: '2026-11-30',
     updatedAt: '2026-11-30'
+  },
+  {
+    id: 'tooooools',
+    kind: 'site',
+    categories: ['design', 'image-gen'],
+    title: '그림이나 사진을 넣으면 그래픽 이펙트로 변경',
+    summary: '사진을 넣으면 디더링, 점묘, 하프톤 같은 그래픽 효과로 바꿔 주는 무료 도구',
+    keywords: ['상업적 이용 가능', '가입 없음', '포스터', '그래픽', '무채색', '심플', 'Tooooools', '투툴즈', '디더링', 'dithering', '점묘', 'stippling', '하프톤', 'halftone', 'ASCII', 'CRT', '이미지 효과', '사진 필터', '포스터 만들기', 'poster'],
+    source: { label: 'tooooools.app', url: 'https://www.tooooools.app/' },
+    prerequisites: [
+      '웹 브라우저만 있으면 됩니다. 가입이나 결제 안내가 없습니다.',
+      '변환할 .jpg, .png 이미지 또는 .mp4 영상'
+    ],
+    steps: [
+      {
+        title: '사이트 열고 효과 고르기',
+        body: '첫 화면에서 Effects(디더링, 점묘, 도트, 패턴, CRT, ASCII 등)나 Animate(slide, stack) 도구를 고릅니다.'
+      },
+      {
+        title: '이미지 올리기',
+        body: '업로드 버튼이나 Ctrl+O로 .jpg, .png, .mp4 파일을 올립니다.'
+      },
+      {
+        title: '효과 조절',
+        body: '캔버스 크기, 블러, 그레인, 감마, 블랙/화이트 포인트, 임계값(Threshold)을 조절합니다. 임계값과 블랙/화이트 포인트로 명암부터 맞추면 결과가 또렷해집니다.'
+      },
+      {
+        title: '내보내기',
+        body: 'Export canvas 버튼이나 Ctrl+S로 저장합니다.'
+      },
+      {
+        title: '포스터에 활용',
+        body: '저장한 이미지를 프로젝트 폴더에 넣고 Claude Code에 요청합니다.',
+        code: 'poster.png(tooooools로 만든 이미지)를 배경으로, 무채색 미니멀 포스터 HTML 한 장을 만들어줘. 제목은 가운데 큰 고딕, 여백은 넉넉하게.'
+      }
+    ],
+    tips: [
+      '개인, 상업 용도 모두 무료이고 출처 표기는 필수가 아닙니다(표기하면 환영한다고 안내).',
+      '더 많은 효과는 화면의 More effects 링크(effect.app, 외부 사이트)에 있습니다.',
+      '이미지가 서버로 올라가는지는 안내가 없으니 민감한 사진은 주의하세요.'
+    ],
+    createdAt: '2026-12-01',
+    updatedAt: '2026-12-01'
+  },
+  {
+    id: 'tailwindcss',
+    kind: 'site',
+    categories: ['design'],
+    title: '유틸리티를 최우선으로 고려한 css 프레임워크',
+    summary: '클래스 이름만으로 화면을 꾸미는 CSS 프레임워크, Tailwind CSS',
+    keywords: ['사용자 정의 인터페이스', '테일윈드', 'Tailwind', 'Tailwind CSS', 'tailwindcss', '태일윈드', 'utility-first', '유틸리티 퍼스트', 'CSS 프레임워크', 'css framework', 'Vite', 'Play CDN', '반응형', '다크모드'],
+    source: { label: 'tailwindcss.com', url: 'https://tailwindcss.com/docs/installation' },
+    prerequisites: [
+      'Node.js와 npm(Vite로 설치할 때)',
+      '빠르게 시험만 해 볼 때는 브라우저만 있으면 됩니다(Play CDN).'
+    ],
+    steps: [
+      {
+        title: '프로젝트 만들기',
+        body: '기존 Vite 프로젝트가 있으면 건너뜁니다.',
+        code: 'npm create vite@latest my-project\ncd my-project'
+      },
+      {
+        title: 'Tailwind 설치',
+        code: 'npm install tailwindcss @tailwindcss/vite',
+        body: 'Tailwind와 Vite 플러그인을 함께 설치합니다.'
+      },
+      {
+        title: '플러그인 등록',
+        body: 'vite.config.ts에 플러그인을 추가합니다.',
+        code: 'import { defineConfig } from "vite"\nimport tailwindcss from "@tailwindcss/vite"\n\nexport default defineConfig({\n  plugins: [tailwindcss()],\n})'
+      },
+      {
+        title: 'CSS에 불러오기',
+        body: 'CSS 파일 맨 위에 아래 한 줄을 넣고, 그 CSS를 HTML에 연결한 뒤 npm run dev로 실행합니다.',
+        code: '@import "tailwindcss";'
+      },
+      {
+        title: 'Claude Code에 요청',
+        body: 'Tailwind를 쓰라고 이름을 붙여 요청합니다.',
+        code: 'Tailwind CSS v4(@tailwindcss/vite)를 설치하고, 모바일 우선 반응형 카드 3개짜리 랜딩 섹션을 Tailwind 유틸리티 클래스만으로 만들어줘. 다크모드도 지원해줘.'
+      }
+    ],
+    tips: [
+      '설치 없이 시험하려면 HTML에 <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script> 한 줄을 넣습니다. 공식 문서상 개발과 시제품용이고, 실제 서비스용은 아닙니다.',
+      '빌드 도구 없이 쓰려면 Tailwind CLI도 있습니다: npm install tailwindcss @tailwindcss/cli',
+      'Next.js, Nuxt 같은 프레임워크별 설치 안내는 공식 문서의 Framework Guides에 있습니다.'
+    ],
+    createdAt: '2026-12-01',
+    updatedAt: '2026-12-01'
+  },
+  {
+    id: 'free-ai',
+    kind: 'site',
+    categories: ['image-gen', 'video', 'planning'],
+    title: '무료 AI 도구',
+    summary: '채팅, 이미지, 동영상, 코드 AI를 하루 무료 한도 안에서 쓰는 모음 사이트',
+    keywords: ['검색', '이미지', '동영상', '코드', '업로드', 'Free.ai', 'free ai', '무료 AI', '무료 AI 도구', 'AI 모음', '이미지 생성', '영상 생성', 'TTS', '번역', '챗봇'],
+    source: { label: 'free.ai', url: 'https://free.ai/' },
+    prerequisites: [
+      '웹 브라우저',
+      '더 많이 쓰려면 이메일 인증(카드 등록 불필요)'
+    ],
+    steps: [
+      {
+        title: '도구 고르기',
+        body: '채팅, 이미지, 동영상, 음성, 코드, 번역 등 필요한 도구를 고릅니다. 가입 없이 하루 6,000 토큰까지 쓸 수 있다고 안내합니다.'
+      },
+      {
+        title: '입력하거나 파일 올리기',
+        body: '프롬프트를 쓰거나 이미지, 오디오, 영상, PDF, 문서 파일을 올립니다.'
+      },
+      {
+        title: '한도 늘리기',
+        body: '이메일 인증을 하면 하루 30,000 토큰으로 늘어납니다. 토큰은 24시간마다 초기화됩니다.'
+      }
+    ],
+    tips: [
+      '무료 계정의 동영상 생성은 이틀에 1개(1개에 30,000 토큰)로 제한됩니다.',
+      '일부 요청은 OpenAI, fal.ai 같은 외부 업체 모델로 전달된다고 개인정보 정책에 적혀 있습니다. 민감한 정보는 넣지 마세요.',
+      '무료 한도와 요금(월 $5부터)은 자주 바뀔 수 있으니 사이트에서 확인하세요.'
+    ],
+    createdAt: '2026-12-01',
+    updatedAt: '2026-12-01'
+  },
+  {
+    id: 'liquid-glass-design',
+    kind: 'site',
+    categories: ['design'],
+    title: '리퀴드 글래스',
+    summary: '리퀴드 글래스 느낌의 UI를 적용하기 위한 레퍼런스 사이트',
+    keywords: ['아이폰 스타일', '유리', '리퀴드 글래스', '리퀴드글래스', 'liquid glass', '글래스모피즘', 'glassmorphism', 'frosted glass', '유리 효과', '블러 UI', '애플 스타일', 'iOS', '굴절', '스타일 프롬프트'],
+    source: { label: 'liquidglassdesign.com', url: 'https://liquidglassdesign.com/' },
+    prerequisites: [
+      '웹 브라우저(가입 없이 볼 수 있습니다)',
+      '적용할 프로젝트와 Claude Code'
+    ],
+    steps: [
+      {
+        title: '갤러리 둘러보기',
+        body: '첫 화면에서 All, UI Design, Art, Video로 걸러 원하는 분위기를 찾습니다.'
+      },
+      {
+        title: '스타일 프롬프트 복사',
+        body: 'Prompts 메뉴의 카드에서 Copy를 눌러 프롬프트를 복사합니다. 이미지 생성용 표기(Negative, --ar 등)가 섞여 있으니 코드에 쓸 때는 색, 블러, 테두리 같은 묘사만 골라 씁니다.'
+      },
+      {
+        title: 'Claude Code에 적용 요청',
+        body: '복사한 프롬프트를 붙여 넣고 요청합니다.',
+        code: '아래 리퀴드 글래스 스타일을 참고해서 지금 프로젝트의 카드와 버튼에 유리 느낌(반투명 배경, backdrop-filter blur, 얇은 밝은 테두리, 안쪽 하이라이트, 부드러운 그림자)을 입혀줘. 글자 대비는 유지하고, backdrop-filter를 지원하지 않는 브라우저에서는 불투명 배경으로 보이게 해줘.\n\n[복사한 프롬프트]'
+      },
+      {
+        title: '진짜 굴절 효과가 필요하면',
+        body: 'Resources 메뉴의 Real liquid glass for the web(React 컴포넌트, MIT)은 뒤의 화면을 실제로 굴절시킵니다.',
+        code: 'https://github.com/samasante/liquid-glass 의 README를 읽고, 우리 React 프로젝트에 설치해서 히어로 섹션 위에 렌즈 효과를 올려줘.'
+      }
+    ],
+    tips: [
+      'Resources 메뉴에 Apple Human Interface Guidelines와 iOS/iPadOS 27 Figma 키트 링크가 있습니다.',
+      '갤러리 작품마다 출처가 다르니 그대로 가져다 쓰기보다 분위기 참고용으로 쓰세요.'
+    ],
+    createdAt: '2026-12-01',
+    updatedAt: '2026-12-01'
+  },
+  {
+    id: 'penpot',
+    kind: 'skill',
+    categories: ['design'],
+    title: '오픈소스 기반 자체 호스팅 최적화 디자인 플랫폼',
+    summary: '내 서버에 설치할 수 있고, MCP로 Claude와 연결되는 오픈소스 디자인 도구',
+    keywords: ['개방형 표준 지원', 'MCP 서버', 'Penpot', '펜팟', '오픈소스 디자인', '디자인 플랫폼', '자체 호스팅', '셀프호스팅', 'Docker', '피그마 대안', 'Figma 대안', 'MCP', '디자인 협업', '디자인 투 코드'],
+    source: { label: 'penpot/penpot', url: 'https://github.com/penpot/penpot' },
+    group: 'penpot/penpot',
+    prerequisites: [
+      'Penpot 계정(클라우드 design.penpot.app 또는 직접 설치한 서버)',
+      'Claude Code',
+      '직접 설치하려면 Docker 환경'
+    ],
+    steps: [
+      {
+        title: 'Penpot 준비',
+        body: '클라우드는 design.penpot.app에서 바로 씁니다. 내 서버에 설치하려면 penpot.app/self-host 안내에 따라 Docker 등으로 설치합니다.'
+      },
+      {
+        title: 'Claude Code에 Penpot MCP 추가',
+        body: '터미널에서 실행합니다. 직접 설치한 서버라면 주소의 design.penpot.app 부분을 내 도메인으로 바꿉니다.',
+        code: 'claude mcp add --transport http penpot https://design.penpot.app/mcp/stream'
+      },
+      {
+        title: '로그인 승인',
+        body: 'Claude Code에서 /mcp를 입력하고 penpot을 고른 뒤 Authenticate를 눌러, 열리는 브라우저에서 접근을 승인합니다.',
+        code: '/mcp'
+      },
+      {
+        title: '디자인 파일 연결',
+        body: 'Penpot에서 디자인 파일을 열고 툴바의 MCP, Connect를 누릅니다. 승인만으로는 파일이 자동으로 연결되지 않습니다.'
+      },
+      {
+        title: 'Penpot MCP로 요청',
+        body: '처음에는 읽기만 하는 요청으로 연결을 확인합니다.',
+        code: 'Penpot MCP로 지금 연결된 디자인 파일의 페이지 목록을 보여줘. 그다음 첫 페이지의 보드 구조를 요약해줘.'
+      }
+    ],
+    tips: [
+      '로그인 방식이 막힌 서버는 계정의 Integrations, MCP Server에서 키를 만들어 연결합니다. 키는 한 번만 보여 줍니다.',
+      '내 컴퓨터에서 MCP를 띄우는 방식(npx @penpot/mcp@stable)도 있으며, 이때는 Penpot 플러그인 창을 열어 둬야 연결이 유지됩니다.',
+      'MPL-2.0 라이선스의 오픈소스입니다.'
+    ],
+    createdAt: '2026-12-01',
+    updatedAt: '2026-12-01'
+  },
+  {
+    id: 'radix-primitives',
+    kind: 'skill',
+    categories: ['design'],
+    title: '오픈소스 UI 컴포넌트 라이브러리',
+    summary: '접근성을 갖춘, 스타일 없는 React UI 부품 모음 Radix Primitives',
+    keywords: ['Radix', 'Radix UI', 'Radix Primitives', '래딕스', '라딕스', '오픈소스 UI', 'UI 컴포넌트', '컴포넌트 라이브러리', '접근성', 'accessibility', 'headless UI', '헤드리스', '디자인 시스템', '모달', '팝오버', 'React'],
+    source: { label: 'radix-ui/primitives', url: 'https://github.com/radix-ui/primitives' },
+    group: 'radix-ui/primitives',
+    prerequisites: [
+      'Node.js와 React 프로젝트'
+    ],
+    steps: [
+      {
+        title: '설치',
+        body: '패키지 하나로 모든 부품을 씁니다.',
+        code: 'npm install radix-ui@latest'
+      },
+      {
+        title: '부품 불러와 쓰기',
+        body: '스타일이 없는 부품이라 모양은 직접 입힙니다. 키보드 조작, 포커스 이동, 스크린 리더용 속성은 자동으로 들어갑니다.',
+        code: 'import { Popover } from "radix-ui";\n\n<Popover.Root>\n  <Popover.Trigger>More info</Popover.Trigger>\n  <Popover.Portal>\n    <Popover.Content>내용<Popover.Arrow /></Popover.Content>\n  </Popover.Portal>\n</Popover.Root>'
+      },
+      {
+        title: 'Claude Code에 요청',
+        body: 'Radix를 쓰라고 이름을 붙여 요청합니다.',
+        code: 'Radix UI Primitives(radix-ui 패키지)의 Dialog로 로그인 모달을 만들어줘. 스타일은 Tailwind로 입히고, 키보드와 포커스 동작이 유지되는지 확인해줘.'
+      }
+    ],
+    tips: [
+      '입력창 같은 컨트롤에는 라벨을 꼭 달아야 스크린 리더가 제대로 읽습니다(Label 부품 제공).',
+      '기존 프로젝트에 부품 하나씩 점진적으로 들일 수 있습니다.',
+      '문서: radix-ui.com/primitives/docs'
+    ],
+    createdAt: '2026-12-01',
+    updatedAt: '2026-12-01'
+  },
+  {
+    id: 'lucide',
+    kind: 'skill',
+    categories: ['design'],
+    title: '오픈소스 아이콘 라이브러리',
+    summary: '선 굵기가 일정한 무료 SVG 아이콘 모음 Lucide',
+    keywords: ['루시드', 'SVG', '벡터', 'Lucide', 'lucide-react', '아이콘', 'icon', '아이콘 라이브러리', '오픈소스 아이콘', '무료 아이콘', 'SVG 아이콘', '벡터 아이콘', '라인 아이콘', '아이콘 검색'],
+    source: { label: 'lucide-icons/lucide', url: 'https://github.com/lucide-icons/lucide' },
+    group: 'lucide-icons/lucide',
+    prerequisites: [
+      'React 프로젝트 또는 일반 HTML/JS 프로젝트',
+      'npm(CDN으로만 쓸 때는 필요 없음)'
+    ],
+    steps: [
+      {
+        title: '아이콘 찾기',
+        body: 'lucide.dev/icons에서 검색해 아이콘 이름을 확인합니다. 이름을 정확히 알려 주면 Claude가 실수하지 않습니다.'
+      },
+      {
+        title: 'React에서 쓰기',
+        body: '설치한 뒤 필요한 아이콘만 불러옵니다. 색은 기본적으로 글자 색을 따라갑니다.',
+        code: 'npm install lucide-react'
+      },
+      {
+        title: '일반 HTML/JS에서 쓰기',
+        body: '<i data-lucide="menu"></i>처럼 자리를 두고, 스크립트에서 쓰는 아이콘만 그립니다.',
+        code: 'npm install lucide'
+      },
+      {
+        title: 'Claude Code에 요청',
+        code: 'Lucide(lucide-react)를 설치하고, 헤더 메뉴에 Menu, Search, User 아이콘을 size 20, strokeWidth 1.5로 넣어줘.',
+        body: 'Lucide를 쓰라고 이름을 붙여 요청합니다.'
+      }
+    ],
+    tips: [
+      '쓰는 아이콘만 불러오면 용량이 작아집니다. 전체 아이콘 세트를 불러오면 모두 포함됩니다.',
+      'CDN(unpkg.com/lucide@latest)을 실제 서비스에 쓸 때는 버전을 고정하세요.',
+      'ISC 라이선스로 개인, 상업 용도 모두 무료입니다.'
+    ],
+    createdAt: '2026-12-01',
+    updatedAt: '2026-12-01'
+  },
+  {
+    id: 'motion',
+    kind: 'skill',
+    categories: ['design'],
+    title: '모션 라이브러리',
+    summary: 'React, Vue, JavaScript용 GPU 가속 애니메이션 라이브러리 Motion',
+    keywords: ['모션', 'API', 'GPU 가속', '리액트', '뷰', '자바스크립트', 'Motion', 'motion.dev', 'Framer Motion', '프레이머 모션', '애니메이션', '애니메이션 라이브러리', 'React', 'Vue', 'JavaScript', '스크롤 애니메이션', '스프링', '제스처'],
+    source: { label: 'motiondivision/motion', url: 'https://github.com/motiondivision/motion' },
+    group: 'motiondivision/motion',
+    prerequisites: [
+      'Node.js와 React, Vue 또는 일반 JavaScript 프로젝트'
+    ],
+    steps: [
+      {
+        title: '설치',
+        body: 'React와 JavaScript는 motion, Vue는 motion-v를 설치합니다.',
+        code: 'npm install motion'
+      },
+      {
+        title: '가장 간단한 사용',
+        body: 'React는 motion/react에서, 일반 JavaScript는 motion에서 불러옵니다.',
+        code: 'import { motion } from "motion/react"\n\n<motion.div animate={{ x: 100 }} />'
+      },
+      {
+        title: 'Claude Code에 요청',
+        body: 'Motion을 쓰라고 이름을 붙여 요청합니다.',
+        code: 'Motion 라이브러리(motion 패키지, motion/react)로 카드 목록이 스크롤에 맞춰 아래에서 위로 부드럽게 나타나게 해줘. 모션 줄이기 설정에서는 애니메이션을 끄고.'
+      }
+    ],
+    tips: [
+      'Framer Motion이 이름을 바꾼 것입니다. 예전 코드는 import 경로를 framer-motion에서 motion/react로 바꿉니다.',
+      '제스처, 스프링, 레이아웃 전환, 스크롤 연동, 타임라인을 지원합니다.',
+      'AI용 문서 색인 motion.dev/llms.txt를 Claude에게 참고 문서로 주면 정확도가 올라갑니다.'
+    ],
+    createdAt: '2026-12-01',
+    updatedAt: '2026-12-01'
+  },
+  {
+    id: 'magicui',
+    kind: 'skill',
+    categories: ['design'],
+    title: '애니메이션, 효과 UI 라이브러리',
+    summary: '복사해서 쓰는 애니메이션 React 컴포넌트 모음 Magic UI',
+    keywords: ['오픈소스', '모션', '디테일', 'Magic UI', 'magicui', '매직UI', '매직 UI', '애니메이션 UI', '효과 UI', 'shadcn', 'shadcn/ui', '랜딩페이지', '텍스트 애니메이션', '배경 효과', 'React', 'Tailwind'],
+    source: { label: 'magicuidesign/magicui', url: 'https://github.com/magicuidesign/magicui' },
+    group: 'magicuidesign/magicui',
+    prerequisites: [
+      'Node.js와 React 또는 Next.js 프로젝트',
+      'shadcn/ui 설정(설치 방법이 shadcn/ui와 같습니다)'
+    ],
+    steps: [
+      {
+        title: 'shadcn 준비',
+        body: '프로젝트에서 한 번만 실행합니다.',
+        code: 'pnpm dlx shadcn@latest init'
+      },
+      {
+        title: '컴포넌트 추가',
+        body: '원하는 컴포넌트를 magicui.design/docs에서 고르고 이름을 바꿔 추가합니다. 코드가 프로젝트 안으로 복사됩니다.',
+        code: 'pnpm dlx shadcn@latest add @magicui/globe'
+      },
+      {
+        title: 'Claude Code에 요청',
+        body: 'Magic UI를 쓰라고 이름을 붙여 요청합니다.',
+        code: 'Magic UI의 Blur Fade 텍스트 애니메이션을 shadcn CLI로 추가해서 히어로 제목에 적용해줘.'
+      }
+    ],
+    tips: [
+      'npm 패키지가 아니라 코드를 프로젝트에 복사해 넣는 방식이라 자유롭게 고칠 수 있습니다.',
+      'MCP로 쓰려면 components.json에 "registries": {"@magicui": "https://magicui.design/r/{name}.json"}을 넣고 shadcn MCP 서버(npx shadcn@latest mcp)를 등록합니다.',
+      'MIT 라이선스, 무료입니다.'
+    ],
+    createdAt: '2026-12-01',
+    updatedAt: '2026-12-01'
+  },
+  {
+    id: 'iterm2-color-schemes',
+    kind: 'skill',
+    categories: ['design'],
+    title: '색상 구성표',
+    summary: '터미널과 에디터용 색 테마 1000여 종 모음',
+    keywords: ['컬러', '색조합', '색상 구성표', 'color scheme', '컬러 팔레트', 'color palette', 'iTerm2', '아이텀', '터미널 테마', 'terminal theme', '다크 테마', 'Ghostty', 'Windows Terminal', 'hex', 'terminalthemes'],
+    source: { label: 'mbadolato/iTerm2-Color-Schemes', url: 'https://github.com/mbadolato/iTerm2-Color-Schemes' },
+    group: 'mbadolato/iTerm2-Color-Schemes',
+    prerequisites: [
+      '웹 브라우저(둘러보기)',
+      '터미널에서 미리 보려면 Git과 Python 3'
+    ],
+    steps: [
+      {
+        title: '웹에서 둘러보기',
+        body: 'terminalthemes.com(베타)이나 저장소 README의 스크린샷 목록에서 마음에 드는 테마 이름을 찾습니다.'
+      },
+      {
+        title: '저장소 받기',
+        code: 'git clone https://github.com/mbadolato/iTerm2-Color-Schemes',
+        body: '테마 파일을 직접 쓰거나 미리 보려면 내려받습니다.'
+      },
+      {
+        title: '터미널에서 미리 보기',
+        body: '지금 터미널 색은 바꾸지 않고 팔레트와 샘플 화면만 보여 줍니다. 여러 개를 넣으면 화살표로 넘겨 봅니다.',
+        code: 'python3 tools/preview_theme.py -s "Dracula" "Molokai"'
+      },
+      {
+        title: '색을 디자인에 쓰기',
+        body: 'yaml 폴더의 테마 파일에서 색 값을 가져와 웹 팔레트로 씁니다.',
+        code: 'iTerm2-Color-Schemes 저장소의 yaml/Dracula.yml 색 값을 읽어서, 우리 사이트 CSS 변수(배경, 글자, 포인트 색 5개)로 정리해줘.'
+      }
+    ],
+    tips: [
+      'iTerm2, Ghostty, Windows Terminal, VS Code, Vim 등 여러 프로그램용 파일이 함께 들어 있습니다.',
+      '테마마다 라이선스가 다릅니다. 상업 용도라면 licenses.yml에서 확인하세요.'
+    ],
+    createdAt: '2026-12-01',
+    updatedAt: '2026-12-01'
+  },
+  {
+    id: 'playwright',
+    kind: 'skill',
+    categories: ['planning'],
+    title: '여러 브라우저에서 실제 사용자 흐름 테스트',
+    summary: 'Chrome, Firefox, Safari 엔진에서 사용자 동작을 자동으로 테스트하는 도구',
+    keywords: ['웹테스트', '테스트 자동화', 'Playwright', '플레이라이트', 'E2E', 'end-to-end', '브라우저 자동화', '크로스 브라우저', 'Chromium', 'Firefox', 'WebKit', 'codegen', 'Playwright MCP', 'UI 테스트', 'QA'],
+    source: { label: 'microsoft/playwright', url: 'https://github.com/microsoft/playwright' },
+    group: 'microsoft/playwright',
+    prerequisites: [
+      'Node.js(MCP 서버는 20 이상)',
+      '테스트할 웹 프로젝트 폴더'
+    ],
+    steps: [
+      {
+        title: '설치',
+        body: '프로젝트 폴더에서 실행하면 설정 파일과 예제 테스트, 브라우저가 함께 설치됩니다.',
+        code: 'npm init playwright@latest'
+      },
+      {
+        title: '동작 녹화로 테스트 만들기',
+        body: '브라우저가 열리고, 직접 클릭하고 입력하는 대로 테스트 코드가 만들어집니다.',
+        code: 'npx playwright codegen localhost:3000'
+      },
+      {
+        title: '테스트 실행',
+        body: '설정된 브라우저들에서 동시에 실행됩니다. 실패하면 npx playwright show-trace로 과정을 되짚어 봅니다.',
+        code: 'npx playwright test'
+      },
+      {
+        title: 'Claude Code에 Playwright MCP 연결',
+        body: '연결하면 Claude가 직접 브라우저를 열어 확인할 수 있습니다.',
+        code: 'claude mcp add playwright npx @playwright/mcp@latest'
+      },
+      {
+        title: 'Playwright로 요청',
+        body: 'Playwright를 쓰라고 이름을 붙여 요청합니다.',
+        code: 'Playwright MCP로 localhost:3000을 열어서 회원가입부터 로그인까지 흐름을 확인하고, 같은 흐름을 Playwright 테스트 코드로 만들어줘.'
+      }
+    ],
+    tips: [
+      'Playwright MCP는 스크린샷 대신 화면 구조(접근성 트리)로 페이지를 읽습니다.',
+      '실제 흐름은 codegen으로 먼저 녹화하고 Claude에게 코드 정리를 맡기면 편합니다.',
+      'Apache-2.0 라이선스입니다.'
+    ],
+    createdAt: '2026-12-01',
+    updatedAt: '2026-12-01'
+  },
+  {
+    id: 'diagram-design',
+    kind: 'skill',
+    categories: ['design', 'planning'],
+    title: '다이어그램 에이전트 스킬',
+    summary: '구조도, 순서도 등 52종 다이어그램을 HTML로 그려 주는 스킬',
+    keywords: ['아키텍처', '구조도', '순서도', '사분면 표', '다이어그램', 'diagram', 'diagram-design', '플로우차트', 'flowchart', '시퀀스 다이어그램', '간트 차트', '조직도', '타임라인', 'Mermaid', 'draw.io', '시스템 구성도'],
+    source: { label: 'cathrynlavery/diagram-design', url: 'https://github.com/cathrynlavery/diagram-design' },
+    group: 'cathrynlavery/diagram-design',
+    prerequisites: [
+      'Claude Code',
+      'Node.js(npx 설치에 필요)',
+      'PNG/PDF로 내보낼 때만 Python과 Playwright'
+    ],
+    steps: [
+      {
+        title: '스킬 설치',
+        body: 'Claude Code 메시지 창에 두 줄을 한 줄씩 차례로 입력합니다. 터미널에서 npx skills add cathrynlavery/diagram-design 로 설치해도 됩니다.',
+        code: '/plugin marketplace add cathrynlavery/diagram-design\n/plugin install diagram-design@diagram-design'
+      },
+      {
+        title: '스킬 이름을 넣어 요청',
+        body: '다른 스킬이 많이 설치되어 있으면 이름을 붙이지 않을 때 쓰이지 않을 수 있으니, diagram-design을 꼭 적습니다.',
+        code: 'diagram-design 스킬로 우리 앱의 아키텍처 다이어그램을 만들어줘. 프론트엔드, 백엔드, 데이터베이스, Redis 캐시를 넣어줘.'
+      },
+      {
+        title: '첫 사용 때 스타일 정하기',
+        body: '새 프로젝트에서는 기본 색과 폰트를 바꿀지 먼저 묻습니다. 웹사이트 주소나 디자인 토큰을 주거나 기본값을 고릅니다.'
+      },
+      {
+        title: '결과 확인과 내보내기',
+        body: '기본 결과는 그림이 안에 들어 있는 HTML 파일 하나입니다. 요청하면 SVG, PNG로도 내보냅니다.'
+      },
+      {
+        title: '기존 도식 가져오기',
+        body: 'Mermaid, draw.io, Excalidraw, PlantUML 도식을 가져와 같은 스타일로 다시 그립니다.',
+        code: '/diagram-design:import-mermaid'
+      }
+    ],
+    tips: [
+      '구조도, 순서도, 시퀀스, 사분면, 간트, 조직도, 타임라인, ER 등 52종을 지원합니다.',
+      'MIT 라이선스입니다.'
+    ],
+    createdAt: '2026-12-01',
+    updatedAt: '2026-12-01'
+  },
+  {
+    id: 'obsidian-skills',
+    kind: 'skill',
+    categories: ['planning'],
+    title: 'md 파일을 기기에 로컬로 저장해서 개인 지식 베이스를 구축하는 노트 앱',
+    summary: '에이전트를 변경해도 쌓아둔 지식 베이스를 유지함',
+    keywords: ['옵시디언', '마크다운', '그래프 뷰', '무한 캔버스', 'Obsidian', 'obsidian-skills', '지식 베이스', '개인 지식관리', 'PKM', '세컨드 브레인', '노트 앱', '위키링크', 'JSON Canvas', 'vault'],
+    source: { label: 'obsidianmd/obsidian-skills', url: 'https://github.com/obsidianmd/obsidian-skills' },
+    group: 'obsidianmd/obsidian-skills',
+    prerequisites: [
+      'Obsidian 앱(obsidian.md에서 따로 내려받기)',
+      'Claude Code',
+      '노트를 담을 폴더(vault)'
+    ],
+    steps: [
+      {
+        title: 'Obsidian 설치와 vault 만들기',
+        body: 'obsidian.md에서 앱을 설치하고 vault(노트 폴더)를 만듭니다. 노트는 내 컴퓨터에 일반 .md 파일로 저장되어, 에이전트를 바꿔도 그대로 남습니다.'
+      },
+      {
+        title: '스킬 설치',
+        body: 'Claude Code 메시지 창에 두 줄을 한 줄씩 차례로 입력합니다. obsidian 플러그인 안에 스킬 7종이 함께 설치됩니다.',
+        code: '/plugin marketplace add obsidianmd/obsidian-skills\n/plugin install obsidian@obsidian-skills'
+      },
+      {
+        title: '노트 만들기 요청',
+        body: 'vault 폴더에서 Claude Code를 열고 스킬 이름을 넣어 요청합니다.',
+        code: 'obsidian-markdown 스킬로 오늘 회의 내용을 위키링크와 callout이 들어간 노트로 만들어줘.'
+      },
+      {
+        title: '캔버스 만들기 요청',
+        body: '무한 캔버스에 펼칠 .canvas 파일도 만들 수 있습니다.',
+        code: 'json-canvas 스킬로 프로젝트 구조를 .canvas 파일로 만들어줘.'
+      }
+    ],
+    tips: [
+      '스킬 7종: obsidian-markdown(노트), obsidian-bases(데이터 보기), json-canvas(캔버스), obsidian-cli, obsidian-headless(앱 없이 동기화), defuddle(웹 페이지를 깔끔한 마크다운으로), knap(데이터로 노트 일괄 생성).',
+      '그래프 뷰와 무한 캔버스는 Obsidian 앱의 기능이고, 스킬은 그 형식의 파일을 만들어 줍니다.',
+      '업데이트: claude plugin update obsidian@obsidian-skills'
+    ],
+    createdAt: '2026-12-01',
+    updatedAt: '2026-12-01'
+  },
+  {
+    id: 'heretic',
+    kind: 'skill',
+    categories: ['planning'],
+    title: 'AI 언어모델의 제한을 풀어주는 도구',
+    summary: '공개 AI 모델의 가중치를 고쳐 거절 응답을 줄이는 Python 도구(설명만 기재)',
+    keywords: ['Heretic', 'heretic', '헤레틱', '거부 표시 억제', '검열 제거', '유머', '아첨', '응답 길이', 'abliteration', '어블리터레이션', '오픈 웨이트', 'open-weight', 'LLM', '언어모델'],
+    source: { label: 'p-e-w/heretic', url: 'https://github.com/p-e-w/heretic' },
+    group: 'p-e-w/heretic',
+    prerequisites: [
+      'Claude Code 스킬이 아니라, 내려받은 공개 모델(오픈 웨이트)의 가중치를 직접 고치는 Python 명령줄 도구입니다.',
+      'Claude, GPT 같은 서비스형 모델에는 적용할 수 없습니다. 가중치를 직접 가진 모델에만 동작합니다.',
+      'Python 3.10 이상, PyTorch 2.6 이상, GPU가 필요합니다(예: 4B 모델 기준 RTX 3090에서 30~40분).'
+    ],
+    tips: [
+      '기본 목적은 모델의 거절 응답을 없애는 것(검열 제거)이고, 설정에 따라 상투적 표현, 유머, 아첨, 감정 표현, 응답 길이도 조절 대상으로 삼을 수 있습니다.',
+      '학습 없이 가중치의 특정 방향을 제거하는 방식(directional ablation)이라, 결과 모델은 안전 장치가 약해집니다. 공개, 배포 전에 각 모델의 라이선스와 이용 정책을 확인하세요.',
+      '저장소는 2026-11-28에 보관(읽기 전용) 처리되어 더 이상 업데이트되지 않습니다. 라이선스는 AGPL-3.0입니다.'
+    ],
+    createdAt: '2026-12-01',
+    updatedAt: '2026-12-01'
+  },
+  {
+    id: 'claude-chief-of-staff',
+    kind: 'site',
+    categories: ['planning'],
+    title: '업무에서 클로드가 능동적인 에이전트 역할을 하게 하는 방법',
+    summary: '폴더 하나와 규칙 몇 줄로 Claude Code를 먼저 챙겨 주는 업무 비서로 만들기',
+    keywords: ['능동형 에이전트', '능동적 에이전트', '참모장', '비서', 'chief of staff', 'Claude Duet', '아침 브리핑', '모닝 브리핑', '업무 자동화', '예약 실행', '작업 스케줄러', 'cron', '권한 설정', 'settings.json', 'CLAUDE.md', '메모리', '서브에이전트', '에이전트'],
+    source: { label: 'X @mika_systems 게시글', url: 'https://x.com/mika_systems/article/2113284235268087850' },
+    prerequisites: [
+      'Claude Code가 설치되고 로그인되어 있어야 합니다.',
+      '메일, 캘린더를 연결하려면 해당 서비스의 MCP 커넥터(처음엔 읽기 권한만)',
+      '핵심 원칙: 읽기, 정리, 메모는 혼자 하고 보고 / 답장, 일정 변경 등 밖으로 나가는 일은 준비만 하고 내 승인 대기 / 결제, 삭제, 비밀 정보는 절대 금지'
+    ],
+    steps: [
+      {
+        title: '전용 폴더 만들기',
+        body: '데이터베이스나 서버 없이 폴더 하나에 모든 것을 둡니다. PowerShell에서 실행한 뒤 Claude Code가 열리면 /model에서 쓸 모델을 고릅니다.\nmemory/people(사람별 메모), memory/projects(프로젝트 상태), inbox(미분류 자료), briefs(날짜별 브리핑), .claude/commands(반복 작업), .claude/agents(역할별 도우미)로 나뉩니다.',
+        code: '$base = "$HOME\\chief-of-staff"\n"memory\\people","memory\\projects","inbox","briefs",".claude\\commands",".claude\\agents" | ForEach-Object { New-Item -ItemType Directory -Force -Path "$base\\$_" }\ncd $base\nclaude'
+      },
+      {
+        title: 'CLAUDE.md로 한 번만 업무 인수인계',
+        body: 'Claude Code는 대화를 시작할 때마다 CLAUDE.md를 읽습니다. 나는 누구인지, 일하는 방식, 승인 없이 절대 하지 말 것을 짧게 적습니다. 매번 읽히는 파일이라 모호한 줄은 빼고 짧게 씁니다.',
+        code: '# 업무 비서\n\n## 나\n- 이름/하는 일: [한 줄]\n- 자주 일하는 사람: [3~5명, 각자 memory/people에 파일 있음]\n\n## 일하는 방식\n- 작업 전에 memory/를 먼저 읽고, 이미 적힌 것은 다시 묻지 않는다\n- 결정, 이름, 마감, 약속은 대화가 끝나기 전에 memory/에 기록한다\n- 메모끼리 내용이 다르면 임의로 고르지 말고 알려 준다\n- 확인하지 못한 내용은 "미확인"으로 표시한다\n\n## 내 승인 없이 절대 하지 않는 것\n- 내 이름으로 무엇이든 보내기\n- 돈 쓰기, 유료 서비스 시작\n- inbox/ 밖의 파일 삭제\n- 회의 수락, 거절, 일정 변경'
+      },
+      {
+        title: '사람, 프로젝트별 메모 만들기',
+        body: '사람마다 memory/people/이름.md, 프로젝트마다 memory/projects/이름.md를 둡니다. 처음 몇 개만 손으로 쓰면, 그 뒤로는 CLAUDE.md 규칙에 따라 Claude가 직접 채웁니다. 이후 "지혜 님에게 약속한 것 중 늦은 게 있어?"처럼 물으면 메모를 근거로 답합니다.',
+        code: '# 지혜, 제휴팀장\n\n## 지키지 않은 약속\n- 금요일까지 가격표 자료 보내기 (11/27 약속)\n\n## 최근 대화\n- 12월 시범 운영 희망, 법무 검토 먼저 필요\n\n## 참고\n- 짧은 메일 선호, 오전 11시 전 통화 싫어함'
+      },
+      {
+        title: '아침 브리핑 명령 만들기',
+        body: '.claude/commands/morning-brief.md 파일을 만들면 /morning-brief로 실행할 수 있습니다. 메일과 캘린더는 claude mcp add로 연결하되 처음엔 읽기 권한만 줍니다.',
+        code: '---\ndescription: 캘린더, 받은편지함, 메모로 아침 브리핑 작성\n---\n오늘 날짜로 briefs/YYYY-MM-DD.md에 브리핑을 쓰고 보여줘.\n\n1. 오늘 회의: 참석자, 지난번에 내가 약속한 것(memory/people), 준비물\n2. 받은편지함: 내 결정이나 답장이 필요한 것만 한 줄씩, 최신순\n3. 3일 안에 마감인 약속\n4. 충돌: 서로 다른 메모, 겹치는 일정\n5. 내 결정을 기다리는 일이 있으면 질문 하나\n\n필요하면 답장 초안을 써 두되, 보내지는 마.'
+      },
+      {
+        title: '권한 규칙 먼저 정하기',
+        body: '자리를 비운 동안 돌리기 전에 꼭 먼저 합니다. .claude/settings.json에서 allow(혼자 실행), ask(내 승인 대기), deny(차단)를 나눕니다. 메일 보내기, 일정 변경 도구는 ask에, 결제와 삭제 도구는 deny에 넣고, allow에는 절대 넣지 않습니다.',
+        code: '{\n  "permissions": {\n    "allow": ["Read", "Edit(memory/**)", "Edit(inbox/**)", "Edit(briefs/**)"],\n    "ask": ["Bash", "WebFetch"],\n    "deny": ["Read(./.env)", "Edit(CLAUDE.md)"]\n  }\n}'
+      },
+      {
+        title: '자리를 비워도 돌아가게 예약',
+        body: 'claude -p는 대화창 없이 작업 하나를 실행하고 끝냅니다. --permission-mode dontAsk를 붙이면 승인이 필요한 동작은 실행되지 않고 거절되므로, 보내기 같은 일은 브리핑에 "할 일"로만 남습니다. 예약 시간에 컴퓨터가 켜져 있어야 하고, 실제로 맡기기 전에 한 번 직접 돌려 briefs/ 결과를 확인합니다.',
+        code: 'schtasks /create /tn "MorningBrief" /sc weekly /d MON,TUE,WED,THU,FRI /st 07:00 /tr "cmd /c cd /d %USERPROFILE%\\chief-of-staff && claude -p /morning-brief --permission-mode dontAsk"'
+      },
+      {
+        title: '역할별 도우미(서브에이전트) 두기',
+        body: '한 대화가 모든 일을 하면 결정이 섞이고 잊힙니다. .claude/agents/에 한 가지 일만 하는 도우미를 만듭니다. 처음엔 메일 분류, 회의 준비, 약속 기록, 메모 점검(오래되거나 서로 다른 메모 찾기) 정도면 충분합니다. 메모를 쓰는 도우미와 점검하는 도우미는 따로 두세요.',
+        code: '---\nname: inbox-triage\ndescription: 새 메시지를 답장 필요, 결정 필요, 나중에 읽기, 무시로 분류\ntools: Read, Edit\n---\n너는 메시지를 분류만 한다. 답장하거나 보내지 않는다.\n메시지마다 한 줄, 라벨 하나, 이유 하나.\nmemory/people에 있는 사람이 보낸 것은 맨 위로.'
+      }
+    ],
+    tips: [
+      '처음부터 다 연결하지 마세요. 1주차: CLAUDE.md, memory, /morning-brief를 손으로 실행 / 2주차: 예약 실행 / 3주차: 메일 연결(보내기는 ask) / 4주차: 첫 서브에이전트.',
+      '처음 설정은 이렇게 맡겨도 됩니다: "이 폴더를 읽고, 내 업무와 자주 만나는 사람, 묻지 않고 절대 하면 안 되는 일에 대해 짧은 질문 10개로 인터뷰해줘. 그다음 CLAUDE.md와 memory/people 첫 파일들을 써서 저장 전에 보여줘."',
+      '하루 마무리 요청: "오늘 결정한 것, 약속한 것, 아직 열린 일을 memory/에 저장하고 내일 할 일을 세 줄로 알려줘."',
+      'CLAUDE.md 수정 금지 규칙은 파일 편집 도구만 막습니다. 셸 명령과 설정 변경도 승인 대상으로 두고, /permissions로 최종 규칙을 확인하세요.'
+    ],
+    createdAt: '2026-12-01',
+    updatedAt: '2026-12-01'
   }
 ];
