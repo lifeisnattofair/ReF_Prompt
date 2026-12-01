@@ -25,9 +25,9 @@ window.REFERENCES = [
         body: '작업할 폴더를 열고 새 대화를 시작합니다.\n데스크톱 앱에서는 폴더를 선택해 새 세션을 열고, 터미널에서는 해당 폴더로 이동한 뒤 claude를 실행합니다.\n설치 직후라면 새 대화를 열어야 스킬이 적용됩니다.'
       },
       {
-        title: '만들고 싶은 것을 그대로 입력',
-        body: '특별한 명령어 없이 요구사항을 평소처럼 적습니다.\nAI가 무언가를 만들려는 요청임을 알아채면 바로 코드를 쓰지 않고, brainstorming 스킬로 무엇을 왜 만들고 싶은지 질문부터 합니다.',
-        code: '레퍼런스를 모아 두고 키워드로 검색하는 사이트를 만들고 싶어요.'
+        title: '스킬 이름을 붙여 요구사항 입력',
+        body: '이미 설치된 스킬이 많으면 Claude Code가 이 스킬을 쓰지 않을 수 있으니, 요청 앞에 superpowers의 brainstorming 스킬을 쓰라고 분명히 적습니다.\n그러면 바로 코드를 쓰지 않고, 무엇을 왜 만들고 싶은지 질문부터 합니다.',
+        code: 'superpowers의 brainstorming 스킬을 사용해서 진행해줘. 레퍼런스를 모아 두고 키워드로 검색하는 사이트를 만들고 싶어요.'
       },
       {
         title: '질문에 답하고 설계 문서 승인',
@@ -35,7 +35,8 @@ window.REFERENCES = [
       },
       {
         title: '구현 계획 확인과 실행 방식 선택',
-        body: '승인한 설계를 바탕으로 writing-plans 스킬이 작은 단위의 작업 목록(파일 경로, 테스트, 확인 방법 포함)을 만듭니다.\n계획을 읽어 보고 실행 방식을 고릅니다.\nSubagent-driven: 작업마다 새 에이전트가 구현하고 검토합니다. 가장 꼼꼼합니다.\n인라인 실행: 현재 대화에서 모든 작업을 하고 마지막에 전체를 한 번 검토합니다. 빠르고 비용이 적습니다.'
+        body: '승인한 설계를 바탕으로 writing-plans 스킬이 작은 단위의 작업 목록(파일 경로, 테스트, 확인 방법 포함)을 만듭니다. 계획 단계로 넘어가지 않으면 아래처럼 스킬 이름을 붙여 요청합니다.\n계획을 읽어 보고 실행 방식을 고릅니다.\nSubagent-driven: 작업마다 새 에이전트가 구현하고 검토합니다. 가장 꼼꼼합니다.\n인라인 실행: 현재 대화에서 모든 작업을 하고 마지막에 전체를 한 번 검토합니다. 빠르고 비용이 적습니다.',
+        code: 'superpowers의 writing-plans 스킬로 승인한 설계의 구현 계획을 써줘.'
       },
       {
         title: '구현, 테스트, 리뷰, 마무리',
@@ -43,7 +44,7 @@ window.REFERENCES = [
       }
     ],
     tips: [
-      '스킬은 상황에 맞춰 자동으로 실행되므로 스킬 이름을 외울 필요가 없습니다. 원하면 "brainstorming으로 진행해 줘"처럼 직접 부를 수도 있습니다.',
+      '스킬이 자동으로 실행되기도 하지만, 다른 스킬이 많이 설치되어 있으면 건너뛰어질 수 있습니다. 단계마다 "superpowers의 ○○ 스킬로"처럼 이름을 붙여 요청하는 것이 확실합니다.',
       '질문 없이 바로 만들고 싶을 때는 "질문 없이 바로 진행해 줘"라고 말하면 됩니다.',
       '세션이 이상하게 흘러갔다면 "figure out what went wrong with superpowers in this session"이라고 요청하면 diagnosing-superpowers 스킬이 원인을 분석해 줍니다.',
       'Superpowers 마켓플레이스를 쓰려면 /plugin marketplace add obra/superpowers-marketplace 후 /plugin install superpowers@superpowers-marketplace로 설치할 수도 있습니다.'
@@ -211,7 +212,7 @@ window.REFERENCES = [
       },
       {
         title: '프로젝트 폴더에서 요청',
-        body: '웹사이트를 만들 폴더에서 Claude Code를 열고 요청합니다. 자동으로 켜지지 않으면 hallmark를 써 달라고 이름을 말해 주세요.',
+        body: '웹사이트를 만들 폴더에서 Claude Code를 열고, 요청 앞에 /hallmark를 붙여 이 스킬을 쓰라고 분명히 지정합니다. 다른 스킬이 많이 설치되어 있으면 이름을 붙이지 않을 때 이 스킬이 쓰이지 않을 수 있습니다.',
         code: '/hallmark 동네 베이커리 소개 랜딩페이지를 만들어줘'
       },
       {
@@ -257,7 +258,7 @@ window.REFERENCES = [
       },
       {
         title: '시안 비교 요청',
-        body: '방향이 서로 다르게 나오도록 분명히 요청합니다.',
+        body: '요청 앞에 oil-ui를 쓰라고 이름을 붙이고, 방향이 서로 다르게 나오도록 분명히 요청합니다. 다른 스킬이 많이 설치되어 있으면 이름을 붙이지 않을 때 이 스킬이 쓰이지 않을 수 있습니다.',
         code: 'oil-ui로 이 수업 예약 서비스의 디자인 방향을 몇 가지 탐색해줘. 타이포그래피, 색, 구도가 서로 다른 디자인 3개를 만들어서 비교 페이지에 올려줘.'
       },
       {
@@ -436,13 +437,13 @@ window.REFERENCES = [
       },
       {
         title: '갤러리 열기',
-        body: '효과를 넣을 프로젝트 폴더에서 Claude Code를 열고 요청합니다. 브라우저에 효과 갤러리가 열리면 마음에 드는 샘플의 Send to AI를 누릅니다.',
+        body: '효과를 넣을 프로젝트 폴더에서 Claude Code를 열고, motion-prompt라는 이름을 넣어 요청합니다(다른 스킬이 많으면 이름이 없을 때 쓰이지 않을 수 있습니다). 브라우저에 효과 갤러리가 열리면 마음에 드는 샘플의 Send to AI를 누릅니다.',
         code: 'motion-prompt 라이브러리를 열어줘'
       },
       {
         title: '번호로 바로 요청',
         body: '갤러리의 번호를 알면 바로 요청할 수 있습니다. 번호의 코드와 사양(타이밍, 이징)을 가져와 프로젝트 방식(Canvas, Remotion, CSS/SVG, Lottie 등)으로 옮겨 줍니다.',
-        code: '#012와 #045를 우리 인트로 장면에 적용해줘'
+        code: 'motion-prompt 스킬로 #012와 #045를 우리 인트로 장면에 적용해줘'
       },
       {
         title: '결과 확인',
@@ -483,13 +484,13 @@ window.REFERENCES = [
       },
       {
         title: '보고서 만들기',
-        body: '자료가 있는 폴더에서 Claude Code를 열고 요청합니다. 세로 문서(paper)나 가로 슬라이드(deck) 형태의 HTML로 만들어 줍니다.',
-        code: '이 자료로 진행현황 보고서를 한국어 HTML로 만들어줘. PDF도 같이 뽑아줘'
+        body: '자료가 있는 폴더에서 Claude Code를 열고, korean-report-doc 스킬을 쓰라고 이름을 붙여 요청합니다(다른 스킬이 많으면 이름이 없을 때 쓰이지 않을 수 있습니다). 세로 문서(paper)나 가로 슬라이드(deck) 형태의 HTML로 만들어 줍니다.',
+        code: 'korean-report-doc 스킬로 이 자료를 진행현황 보고서 한국어 HTML로 만들어줘. PDF도 같이 뽑아줘'
       },
       {
         title: '문체 다듬기',
         body: '이미 쓴 글을 보고서 문체로 바꾸고, 번호와 상호참조도 점검합니다.',
-        code: 'report.md를 보고서 문체로 다듬고 번호와 상호참조도 점검해줘'
+        code: 'korean-report-style 스킬로 report.md를 보고서 문체로 다듬고 번호와 상호참조도 점검해줘'
       },
       {
         title: '최종 검토',
