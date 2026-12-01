@@ -185,6 +185,10 @@
     if (ref.steps && ref.steps.length) {
       html += section(ref.kind === 'tip' ? '한눈에 정리' : '사용 방법', '<ol class="steps">' + ref.steps.map(function (s) {
         var inner = '<h3>' + escapeHtml(s.title) + '</h3><p>' + multiline(s.body) + '</p>';
+        if (s.link && isHttpUrl(s.link.url)) {
+          inner += '<a class="step-link" href="' + escapeHtml(s.link.url) + '" target="_blank" rel="noopener">↗ ' +
+            escapeHtml(s.link.label || s.link.url) + '</a>';
+        }
         if (s.image) inner += '<img src="' + escapeHtml(s.image) + '" alt="' + escapeHtml(s.title) + '" loading="lazy">';
         if (s.code) inner += codeBlock(s.code);
         return '<li class="step">' + inner + '</li>';
@@ -249,6 +253,9 @@
       } else {
         ref.steps.forEach(function (s, i) {
           if (!s || !s.title || !s.body) errors.push('steps[' + i + ']에 title과 body가 필요합니다');
+          if (s && s.link != null && !isHttpUrl(s.link.url)) {
+            errors.push('steps[' + i + '].link.url은 http:// 또는 https://로 시작해야 합니다');
+          }
           if (s && s.image != null && !/^images\/[a-z0-9-]+\/[^:\\]+$/.test(s.image)) {
             errors.push('steps[' + i + '].image는 images/<id>/파일 형식의 상대 경로여야 합니다');
           }

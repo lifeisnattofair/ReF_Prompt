@@ -165,6 +165,20 @@ test('detailBodyHtml still shows keyword tags when there are no tips', () => {
   assert.ok(C.detailBodyHtml(B, [B]).includes('#가운뎃점'));
 });
 
+test('detailBodyHtml renders a step shortcut link under the step body', () => {
+  const r = { ...A, steps: [{ title: '사이트 열기', body: '들어갑니다', link: { label: 'tooooools.app 바로가기', url: 'https://www.tooooools.app/' } }] };
+  const html = C.detailBodyHtml(r, [r]);
+  assert.ok(html.includes('class="step-link" href="https://www.tooooools.app/" target="_blank" rel="noopener"'));
+  assert.ok(html.includes('tooooools.app 바로가기'));
+  assert.ok(html.indexOf('step-link') > html.indexOf('들어갑니다'));
+});
+
+test('step links must be http(s)', () => {
+  const bad = { ...A, steps: [{ title: 't', body: 'b', link: { label: 'x', url: 'javascript:alert(1)' } }] };
+  assert.ok(C.validate(bad).length >= 1);
+  assert.ok(!C.detailBodyHtml(bad, [bad]).includes('javascript:'));
+});
+
 test('detailBodyHtml never renders a non-http source link', () => {
   const html = C.detailBodyHtml({ ...A, source: { label: 'x', url: 'javascript:alert(1)' } }, refs);
   assert.ok(!html.includes('javascript:'));

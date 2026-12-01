@@ -232,6 +232,12 @@ pre.code code { font: inherit; }
 }
 .step h3 { margin: 3px 0 6px; font-size: 16px; font-weight: 600; }
 .step p { margin: 0; color: var(--text-2); }
+.step-link {
+  display: inline-flex; align-items: center; gap: 4px; margin-top: 10px; padding: 6px 14px; border-radius: 999px;
+  font-size: 13px; font-weight: 600; text-decoration: none; color: var(--rose-text);
+  background: var(--rose-soft); border: 1px solid var(--rose-border); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18);
+}
+.step-link:hover { background: rgba(228, 106, 134, .32); }
 .step img { display: block; max-width: 100%; margin-top: 12px; border: 1px solid var(--line); border-radius: var(--radius-sm); }
 .related { list-style: none; padding: 0; display: grid; gap: 8px; }
 .related a { color: var(--rose-text); }

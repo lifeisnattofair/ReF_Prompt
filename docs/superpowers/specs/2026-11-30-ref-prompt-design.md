@@ -103,7 +103,8 @@ window.REFERENCES = [
         title: "플러그인 설치",
         body: "Claude Code 메시지 창에 아래 명령어를 입력합니다.",
         code: "/plugin install superpowers@claude-plugins-official",   // 선택, 복사 버튼 자동
-        image: "images/superpowers/step1.png"                            // 선택
+        image: "images/superpowers/step1.png",                           // 선택
+        link: { label: "○○ 바로가기", url: "https://..." }              // 선택, 단계 아래 바로가기 버튼(2026-12-01 추가)
       }
     ],
     tips: ["…"],

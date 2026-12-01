@@ -78,6 +78,7 @@ window.REFERENCES = [
     steps: [
       {
         title: '스타일 찾기',
+        link: { label: 'styles.refero.design 바로가기', url: 'https://styles.refero.design/' },
         body: 'styles.refero.design에서 검색창에 브랜드 이름이나 분위기를 입력합니다.\n상단 카테고리 칩으로 좁히거나 Trending, Popular, Newest로 정렬해 둘러봅니다.'
       },
       {
@@ -121,6 +122,7 @@ window.REFERENCES = [
     steps: [
       {
         title: '분류에서 고르기',
+        link: { label: 'texturelabs.org 바로가기', url: 'https://texturelabs.org/' },
         body: '첫 화면에서 Recommended, Newest, Most Popular로 정렬하거나 Paper, Grunge, Fabric, Wood, Sky 같은 카테고리와 컬렉션을 고릅니다.'
       },
       {
@@ -161,6 +163,7 @@ window.REFERENCES = [
     steps: [
       {
         title: '라이브러리 둘러보기',
+        link: { label: 'scrollshaders.com 바로가기', url: 'https://scrollshaders.com/' },
         body: 'Shaders, Components, Stills 메뉴에서 움직이는 미리보기를 보고, 전체화면으로 열거나 색상 필터로 좁혀 봅니다. 여기까지는 가입 없이 됩니다.'
       },
       {
@@ -350,6 +353,7 @@ window.REFERENCES = [
     steps: [
       {
         title: '앱 설치',
+        link: { label: 'Orca 다운로드 바로가기', url: 'https://orca.dev/download' },
         body: 'Windows는 orca.dev/download에서 설치 파일을 받습니다. macOS는 Homebrew로 설치할 수 있습니다(이름이 같은 다른 앱이 있어 전체 이름을 써야 합니다).',
         code: 'brew install --cask stablyai/orca/orca'
       },
@@ -520,6 +524,7 @@ window.REFERENCES = [
     steps: [
       {
         title: '사이트 열고 효과 고르기',
+        link: { label: 'tooooools.app 바로가기', url: 'https://www.tooooools.app/' },
         body: '첫 화면에서 Effects(디더링, 점묘, 도트, 패턴, CRT, ASCII 등)나 Animate(slide, stack) 도구를 고릅니다.'
       },
       {
@@ -568,6 +573,7 @@ window.REFERENCES = [
       },
       {
         title: 'Tailwind 설치',
+        link: { label: 'Tailwind 설치 문서 바로가기', url: 'https://tailwindcss.com/docs/installation' },
         code: 'npm install tailwindcss @tailwindcss/vite',
         body: 'Tailwind와 Vite 플러그인을 함께 설치합니다.'
       },
@@ -610,6 +616,7 @@ window.REFERENCES = [
     steps: [
       {
         title: '도구 고르기',
+        link: { label: 'free.ai 바로가기', url: 'https://free.ai/' },
         body: '채팅, 이미지, 동영상, 음성, 코드, 번역 등 필요한 도구를 고릅니다. 가입 없이 하루 6,000 토큰까지 쓸 수 있다고 안내합니다.'
       },
       {
@@ -644,10 +651,12 @@ window.REFERENCES = [
     steps: [
       {
         title: '갤러리 둘러보기',
+        link: { label: 'liquidglassdesign.com 바로가기', url: 'https://liquidglassdesign.com/' },
         body: '첫 화면에서 All, UI Design, Art, Video로 걸러 원하는 분위기를 찾습니다.'
       },
       {
         title: '스타일 프롬프트 복사',
+        link: { label: 'Prompts 페이지 바로가기', url: 'https://liquidglassdesign.com/prompts' },
         body: 'Prompts 메뉴의 카드에서 Copy를 눌러 프롬프트를 복사합니다. 이미지 생성용 표기(Negative, --ar 등)가 섞여 있으니 코드에 쓸 때는 색, 블러, 테두리 같은 묘사만 골라 씁니다.'
       },
       {
@@ -657,6 +666,7 @@ window.REFERENCES = [
       },
       {
         title: '진짜 굴절 효과가 필요하면',
+        link: { label: 'samasante/liquid-glass 바로가기', url: 'https://github.com/samasante/liquid-glass' },
         body: 'Resources 메뉴의 Real liquid glass for the web(React 컴포넌트, MIT)은 뒤의 화면을 실제로 굴절시킵니다.',
         code: 'https://github.com/samasante/liquid-glass 의 README를 읽고, 우리 React 프로젝트에 설치해서 히어로 섹션 위에 렌즈 효과를 올려줘.'
       }
@@ -685,6 +695,7 @@ window.REFERENCES = [
     steps: [
       {
         title: 'Penpot 준비',
+        link: { label: 'Penpot 클라우드 바로가기', url: 'https://design.penpot.app/' },
         body: '클라우드는 design.penpot.app에서 바로 씁니다. 내 서버에 설치하려면 penpot.app/self-host 안내에 따라 Docker 등으로 설치합니다.'
       },
       {
@@ -768,6 +779,7 @@ window.REFERENCES = [
     steps: [
       {
         title: '아이콘 찾기',
+        link: { label: 'Lucide 아이콘 검색 바로가기', url: 'https://lucide.dev/icons/' },
         body: 'lucide.dev/icons에서 검색해 아이콘 이름을 확인합니다. 이름을 정확히 알려 주면 Claude가 실수하지 않습니다.'
       },
       {
@@ -852,6 +864,7 @@ window.REFERENCES = [
       },
       {
         title: '컴포넌트 추가',
+        link: { label: 'Magic UI 컴포넌트 목록 바로가기', url: 'https://magicui.design/docs' },
         body: '원하는 컴포넌트를 magicui.design/docs에서 고르고 이름을 바꿔 추가합니다. 코드가 프로젝트 안으로 복사됩니다.',
         code: 'pnpm dlx shadcn@latest add @magicui/globe'
       },
@@ -885,6 +898,7 @@ window.REFERENCES = [
     steps: [
       {
         title: '웹에서 둘러보기',
+        link: { label: 'terminalthemes.com 바로가기', url: 'https://terminalthemes.com/' },
         body: 'terminalthemes.com(베타)이나 저장소 README의 스크린샷 목록에서 마음에 드는 테마 이름을 찾습니다.'
       },
       {
@@ -1021,6 +1035,7 @@ window.REFERENCES = [
     steps: [
       {
         title: 'Obsidian 설치와 vault 만들기',
+        link: { label: 'Obsidian 다운로드 바로가기', url: 'https://obsidian.md/' },
         body: 'obsidian.md에서 앱을 설치하고 vault(노트 폴더)를 만듭니다. 노트는 내 컴퓨터에 일반 .md 파일로 저장되어, 에이전트를 바꿔도 그대로 남습니다.'
       },
       {
@@ -1124,6 +1139,47 @@ window.REFERENCES = [
       '처음 설정은 이렇게 맡겨도 됩니다: "이 폴더를 읽고, 내 업무와 자주 만나는 사람, 묻지 않고 절대 하면 안 되는 일에 대해 짧은 질문 10개로 인터뷰해줘. 그다음 CLAUDE.md와 memory/people 첫 파일들을 써서 저장 전에 보여줘."',
       '하루 마무리 요청: "오늘 결정한 것, 약속한 것, 아직 열린 일을 memory/에 저장하고 내일 할 일을 세 줄로 알려줘."',
       'CLAUDE.md 수정 금지 규칙은 파일 편집 도구만 막습니다. 셸 명령과 설정 변경도 승인 대상으로 두고, /permissions로 최종 규칙을 확인하세요.'
+    ],
+    createdAt: '2026-12-01',
+    updatedAt: '2026-12-01'
+  },
+  {
+    id: 'claude-video-tools',
+    kind: 'tip',
+    categories: ['video'],
+    title: 'Claude로 영상 만들 때 도구 고르기',
+    summary: '결과물의 차이는 프롬프트가 아니라 Claude에게 어떤 도구로 만들게 하느냐에 있습니다',
+    keywords: ['영상 제작', '영상 만들기', '애니메이션', '모션그래픽', 'Python', '파이썬', 'matplotlib', '그래프 애니메이션', '도표', 'Remotion', '리모션', '템플릿 영상', '영상 대량 생성', 'Three.js', '쓰리js', '3D', 'WebGL', '인터랙티브', 'Blender', '블렌더', '렌더링', '조명', 'PowerPoint 같은 영상'],
+    prerequisites: [
+      '같은 요청이라도 Claude가 어떤 도구로 만드느냐에 따라 애니메이션 영화처럼도, PowerPoint처럼도 보입니다. 만들고 싶은 결과에 맞는 도구를 요청에 직접 적으세요.',
+      '각 도구는 내 컴퓨터에 설치되어 있어야 합니다(Python, Node.js, Blender 등). Claude Code에 설치부터 맡겨도 됩니다.'
+    ],
+    steps: [
+      {
+        title: 'Python: 그래프와 도표 애니메이션',
+        body: '단순한 2D 도형을 움직이는 데 적합합니다. 데이터가 변하는 그래프, 도표, 설명용 다이어그램 애니메이션에 이상적입니다.',
+        code: 'Python(matplotlib 애니메이션)으로 월별 매출이 막대그래프로 하나씩 올라오는 10초짜리 MP4를 만들어줘. 데이터는 sales.csv를 써줘.'
+      },
+      {
+        title: 'Remotion: 깔끔한 벡터 애니메이션, 대량 생성',
+        body: 'React 코드로 영상을 만드는 도구라 결과가 깔끔합니다. 같은 템플릿에 내용만 바꿔 영상 100개를 뽑아야 한다면 이것을 고르세요.',
+        code: 'Remotion으로 제목, 부제, 로고가 차례로 등장하는 15초 인트로 템플릿을 만들고, titles.json의 항목마다 영상을 한 개씩 렌더링해줘.'
+      },
+      {
+        title: 'Three.js: 브라우저에서 실시간 3D',
+        body: '브라우저에서 바로 돌아가는 3D 장면입니다. 게임이나 마우스로 조작하는 인터랙티브 장면에 적합합니다. 영상 파일이 필요하면 화면 녹화를 따로 해야 합니다.',
+        code: 'Three.js로 천천히 회전하는 행성과 별 배경이 있는 인터랙티브 3D 장면을 만들어줘. 마우스로 시점을 돌릴 수 있게 하고, 브라우저에서 바로 열 수 있는 HTML 하나로.'
+      },
+      {
+        title: 'Blender: 실제 조명 계산, 가장 예쁜 결과',
+        body: '빛을 실제처럼 계산해 가장 사실적이고 예쁩니다. 대신 렌더링이 느려서 프레임당 20초 정도 걸릴 수 있습니다(장면과 컴퓨터 성능에 따라 다름). Claude는 Blender용 Python 스크립트를 써서 실행합니다.',
+        code: 'Blender Python 스크립트로 유리 구슬이 나무 테이블 위를 굴러가는 5초 장면을 만들고, blender -b로 백그라운드 렌더링해서 MP4로 저장해줘. 먼저 저해상도로 미리보기부터.'
+      }
+    ],
+    tips: [
+      '고르는 기준: 데이터 설명은 Python / 같은 형식 대량 생산은 Remotion / 조작 가능한 3D는 Three.js / 한 편의 고품질 장면은 Blender.',
+      '요청할 때 "영상 만들어줘"가 아니라 "Remotion으로", "Blender로"처럼 도구 이름을 꼭 넣으세요.',
+      'Blender는 오래 걸리므로 저해상도, 짧은 구간으로 먼저 확인한 뒤 최종 렌더링을 맡기세요.'
     ],
     createdAt: '2026-12-01',
     updatedAt: '2026-12-01'
