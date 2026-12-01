@@ -24,7 +24,16 @@ test('CATEGORIES has the four fixed categories in order', () => {
 });
 
 test('KINDS labels', () => {
-  assert.deepEqual(C.KINDS, { site: 'Site', skill: 'Git skill', prompt: 'Prompt' });
+  assert.deepEqual(C.KINDS, { site: 'Site', skill: 'Git skill', prompt: 'Prompt', tip: 'Tip' });
+});
+
+test('tip entries validate with a summary and show the Tip badge', () => {
+  const tip = { id: 't', kind: 'tip', title: '도구 고르기', summary: '요약', keywords: ['영상'], categories: ['video'], updatedAt: '2026-12-01',
+    steps: [{ title: 'Remotion', body: '벡터 애니메이션' }] };
+  assert.deepEqual(C.validate(tip), []);
+  assert.ok(C.validate({ ...tip, summary: '' }).length >= 1);
+  assert.ok(C.cardHtml(tip).includes('>Tip<'));
+  assert.ok(C.detailBodyHtml(tip, [tip]).includes('<h3>Remotion</h3>'));
 });
 
 test('empty or blank query returns all, most recent first', () => {
@@ -140,6 +149,20 @@ test('detailBodyHtml for a skill shows steps, code, tips and same-group items', 
   assert.ok(html.includes('활용 팁') && html.includes('팁 하나'));
   assert.ok(html.includes('data-ref-id="g2"') && html.includes('형제 스킬'));
   assert.ok(html.includes('href="https://github.com/x/y"'));
+});
+
+test('detailBodyHtml places keyword tags right above the tips section', () => {
+  const r = { ...A, keywords: ['슈퍼파워'], tips: ['팁 하나'], steps: [{ title: '설치', body: 'b' }] };
+  const html = C.detailBodyHtml(r, [r]);
+  const tags = html.indexOf('class="tags');
+  assert.ok(tags !== -1, 'tags present');
+  assert.ok(tags > html.indexOf('사용 방법'), 'tags after steps');
+  assert.ok(tags < html.indexOf('활용 팁'), 'tags before tips');
+  assert.ok(tags > html.indexOf('detail-title'), 'tags not at the top');
+});
+
+test('detailBodyHtml still shows keyword tags when there are no tips', () => {
+  assert.ok(C.detailBodyHtml(B, [B]).includes('#가운뎃점'));
 });
 
 test('detailBodyHtml never renders a non-http source link', () => {

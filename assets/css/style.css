@@ -186,6 +186,7 @@ h1, h2, h3 { line-height: 1.3; letter-spacing: -0.01em; }
 .badge-cat { background: var(--rose-soft); border-color: var(--rose-border); color: var(--rose-text); }
 
 .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.tags-bottom { margin: 32px 0 0; }
 .tag { font-size: 13px; color: var(--rose-text); text-decoration: none; }
 .tag:hover { text-decoration: underline; }
 

@@ -10,7 +10,8 @@
     { id: 'image-gen', label: '이미지 생성' }
   ];
 
-  var KINDS = { site: 'Site', skill: 'Git skill', prompt: 'Prompt' };
+  // tip: know-how / comparisons that are not a site, repo or single prompt
+  var KINDS = { site: 'Site', skill: 'Git skill', prompt: 'Prompt', tip: 'Tip' };
 
   var WEIGHTS = { title: 8, keywords: 5, summary: 3, body: 1 };
 
@@ -173,11 +174,6 @@
     html += '<h1 class="detail-title">' + escapeHtml(ref.title) + '</h1>';
     var summary = shownSummary(ref);
     if (summary) html += '<p class="lead">' + multiline(summary) + '</p>';
-    if (ref.keywords && ref.keywords.length) {
-      html += '<div class="tags">' + ref.keywords.map(function (k) {
-        return '<a class="tag" href="list.html?q=' + encodeURIComponent(k) + '">#' + escapeHtml(k) + '</a>';
-      }).join('') + '</div>';
-    }
     if (ref.source && isHttpUrl(ref.source.url)) {
       html += '<a class="source-link" href="' + escapeHtml(ref.source.url) + '" target="_blank" rel="noopener">↗ ' +
         escapeHtml(ref.source.label || ref.source.url) + '</a>';
@@ -187,12 +183,18 @@
     }
     if (ref.prerequisites && ref.prerequisites.length) html += section('시작하기 전에', listItems(ref.prerequisites));
     if (ref.steps && ref.steps.length) {
-      html += section('사용 방법', '<ol class="steps">' + ref.steps.map(function (s) {
+      html += section(ref.kind === 'tip' ? '한눈에 정리' : '사용 방법', '<ol class="steps">' + ref.steps.map(function (s) {
         var inner = '<h3>' + escapeHtml(s.title) + '</h3><p>' + multiline(s.body) + '</p>';
         if (s.image) inner += '<img src="' + escapeHtml(s.image) + '" alt="' + escapeHtml(s.title) + '" loading="lazy">';
         if (s.code) inner += codeBlock(s.code);
         return '<li class="step">' + inner + '</li>';
       }).join('') + '</ol>');
+    }
+    // keyword tags sit right above the tips (or at the end when there are none)
+    if (ref.keywords && ref.keywords.length) {
+      html += '<div class="tags tags-bottom">' + ref.keywords.map(function (k) {
+        return '<a class="tag" href="list.html?q=' + encodeURIComponent(k) + '">#' + escapeHtml(k) + '</a>';
+      }).join('') + '</div>';
     }
     if (ref.tips && ref.tips.length) html += section('활용 팁', listItems(ref.tips));
     var related = sameGroup(all || [], ref);
