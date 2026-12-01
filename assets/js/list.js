@@ -12,7 +12,6 @@
   var input = document.getElementById('q');
   var cardsEl = document.getElementById('cards');
   var emptyEl = document.getElementById('empty');
-  var countEl = document.getElementById('count');
 
   var base = all;
   var baseTitle = '전체';
@@ -50,9 +49,6 @@
     cardsEl.innerHTML = C.toColumns(list, columnCount()).map(function (col) {
       return '<div class="cards-col">' + col.map(function (r) { return C.cardHtml(r, query); }).join('') + '</div>';
     }).join('');
-    // search results show no count; category/all lists do
-    countEl.textContent = list.length && !query.trim() ? list.length + '개' : '';
-    countEl.hidden = !countEl.textContent;
     if (!list.length) {
       emptyEl.hidden = false;
       emptyEl.innerHTML = badCat

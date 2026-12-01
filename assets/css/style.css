@@ -136,7 +136,6 @@ h1, h2, h3 { line-height: 1.3; letter-spacing: -0.01em; }
 }
 .search::placeholder { color: var(--text-3); }
 .search:focus { border-color: rgba(255, 190, 205, .55); box-shadow: var(--glass-shadow), 0 0 0 3px var(--rose-soft); }
-.result-count { font-size: 13px; color: var(--text-3); margin: 0; }
 
 /* masonry: list.js deals cards into .cards-col columns (3 / 2 / 1 by width) */
 .cards { display: flex; align-items: flex-start; gap: 16px; }
