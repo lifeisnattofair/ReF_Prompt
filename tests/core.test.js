@@ -24,7 +24,7 @@ test('CATEGORIES has the four fixed categories in order', () => {
 });
 
 test('KINDS labels', () => {
-  assert.deepEqual(C.KINDS, { site: '사이트', skill: 'Git skill', prompt: '프롬프트' });
+  assert.deepEqual(C.KINDS, { site: 'Site', skill: 'Git skill', prompt: 'Prompt' });
 });
 
 test('empty or blank query returns all, most recent first', () => {
@@ -152,6 +152,13 @@ test('cardHtml shows kind and category badges', () => {
   assert.ok(html.includes('Git skill'));
   assert.ok(html.includes('기획'));
   assert.ok(html.includes('디자인'));
+});
+
+test('toColumns deals items left to right across columns (masonry order)', () => {
+  assert.deepEqual(C.toColumns([1, 2, 3, 4, 5, 6, 7], 3), [[1, 4, 7], [2, 5], [3, 6]]);
+  assert.deepEqual(C.toColumns([1, 2], 3), [[1], [2], []]);
+  assert.deepEqual(C.toColumns([1, 2, 3], 1), [[1, 2, 3]]);
+  assert.deepEqual(C.toColumns([], 2), [[], []]);
 });
 
 test('validate accepts good entries', () => {

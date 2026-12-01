@@ -10,7 +10,7 @@
     { id: 'image-gen', label: '이미지 생성' }
   ];
 
-  var KINDS = { site: '사이트', skill: 'Git skill', prompt: '프롬프트' };
+  var KINDS = { site: 'Site', skill: 'Git skill', prompt: 'Prompt' };
 
   var WEIGHTS = { title: 8, keywords: 5, summary: 3, body: 1 };
 
@@ -204,6 +204,15 @@
     return html;
   }
 
+  // Masonry order: item i goes to column i % n, so reading left to right follows the list order
+  // while each column keeps its own height.
+  function toColumns(items, n) {
+    var cols = [];
+    for (var c = 0; c < n; c++) cols.push([]);
+    items.forEach(function (item, i) { cols[i % n].push(item); });
+    return cols;
+  }
+
   function isHttpUrl(url) {
     return typeof url === 'string' && /^https?:\/\//i.test(url);
   }
@@ -260,6 +269,7 @@
     badgesHtml: badgesHtml,
     cardHtml: cardHtml,
     detailBodyHtml: detailBodyHtml,
+    toColumns: toColumns,
     isHttpUrl: isHttpUrl,
     validate: validate
   };

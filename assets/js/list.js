@@ -38,9 +38,18 @@
     document.title = t + ' | ReF_Prompt';
   }
 
+  // Masonry: 3 columns on PC, 2 on tablet, 1 on mobile; each column has its own height.
+  var wide = window.matchMedia('(min-width: 1200px)');
+  var mid = window.matchMedia('(min-width: 768px)');
+  function columnCount() { return wide.matches ? 3 : mid.matches ? 2 : 1; }
+  var lastQuery = q;
+
   function render(query) {
+    lastQuery = query;
     var list = C.search(base, query);
-    cardsEl.innerHTML = list.map(function (r) { return C.cardHtml(r, query); }).join('');
+    cardsEl.innerHTML = C.toColumns(list, columnCount()).map(function (col) {
+      return '<div class="cards-col">' + col.map(function (r) { return C.cardHtml(r, query); }).join('') + '</div>';
+    }).join('');
     // search results show no count; category/all lists do
     countEl.textContent = list.length && !query.trim() ? list.length + '개' : '';
     countEl.hidden = !countEl.textContent;
@@ -97,6 +106,11 @@
     if (input.value.trim()) p.set('q', input.value); else p.delete('q');
     var qs = p.toString();
     history.replaceState(null, '', location.pathname + (qs ? '?' + qs : ''));
+  });
+
+  // Re-deal the cards only when the column count actually changes (resize, rotation, zoom).
+  window.addEventListener('resize', function () {
+    if (cardsEl.querySelectorAll('.cards-col').length !== columnCount()) render(lastQuery);
   });
 
   render(q);

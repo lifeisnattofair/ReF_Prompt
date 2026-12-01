@@ -85,8 +85,9 @@ h1, h2, h3 { line-height: 1.3; letter-spacing: -0.01em; }
 .search:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
 .result-count { font-size: 13px; color: var(--text-3); margin: 0; }
 
-.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
-@media (max-width: 1199px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* masonry: list.js deals cards into .cards-col columns (3 / 2 / 1 by width) */
+.cards { display: flex; align-items: flex-start; gap: 16px; }
+.cards-col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
 .card {
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
   transition: border-color .15s, box-shadow .15s;
@@ -125,9 +126,8 @@ h1, h2, h3 { line-height: 1.3; letter-spacing: -0.01em; }
 .badges { display: flex; flex-wrap: wrap; gap: 6px; }
 .badge { font-size: 12px; line-height: 1; padding: 5px 8px; border-radius: 999px; border: 1px solid var(--border); color: var(--text-2); background: var(--surface); }
 .badge-kind { font-weight: 600; }
-.badge-skill { background: #eef0ff; border-color: #dfe2fb; color: #4a50a8; }
-.badge-site { background: #fff3e8; border-color: #f6e1cc; color: #9a5a1c; }
-.badge-prompt { background: var(--accent-soft); border-color: #cfe6e8; color: var(--accent-text); }
+/* kind badges (Site / Git skill / Prompt): one neutral style for all kinds */
+.badge-kind { background: #f1f1ef; border-color: #e2e1dc; color: #3d4040; }
 .badge-cat { background: var(--rose-soft); border-color: var(--rose-border); color: var(--rose-text); }
 
 .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
@@ -189,7 +189,6 @@ pre.code code { font: inherit; }
   .sidebar { display: none; position: static; width: 100%; height: auto; border-right: 0; border-bottom: 1px solid var(--border); }
   .sidebar.open { display: block; }
   .main { padding: 24px 16px 60px; }
-  .cards { grid-template-columns: 1fr; }
   .detail h1, .detail-title { font-size: 22px; }
   .modal-body { padding: 20px 18px 24px; }
 }
