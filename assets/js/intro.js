@@ -30,6 +30,13 @@
   });
   intro.addEventListener('click', skip);
   document.addEventListener('keydown', skip, { once: true });
+
+  // Start once the script font is ready so the words never flash in a fallback font,
+  // but never wait more than 700ms for it.
+  function play() { intro.classList.add('intro-play'); }
+  var fontReady = document.fonts && document.fonts.load ? document.fonts.load('40px "Great Vibes"') : Promise.resolve();
+  Promise.race([fontReady, new Promise(function (r) { setTimeout(r, 700); })]).then(play, play);
+
   // safety net in case animation events never fire (e.g. animations disabled)
-  setTimeout(finish, 4000);
+  setTimeout(finish, 4500);
 })();
