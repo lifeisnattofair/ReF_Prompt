@@ -129,9 +129,10 @@
     return out;
   }
 
-  function badgesHtml(ref) {
+  // kindOnly: list cards show just Site / Git skill / Prompt; the dialog and detail page add category badges.
+  function badgesHtml(ref, kindOnly) {
     var html = '<span class="badge badge-kind badge-' + escapeHtml(ref.kind) + '">' + escapeHtml(KINDS[ref.kind] || ref.kind) + '</span>';
-    (ref.categories || []).forEach(function (c) {
+    if (!kindOnly) (ref.categories || []).forEach(function (c) {
       var label = categoryLabel(c);
       if (label) html += '<span class="badge badge-cat">' + escapeHtml(label) + '</span>';
     });
@@ -153,7 +154,7 @@
     var summary = shownSummary(ref);
     return '<article class="card" data-id="' + id + '" data-kind="' + escapeHtml(ref.kind) + '">' +
       '<button type="button" class="card-toggle" data-ref-id="' + id + '" aria-haspopup="dialog">' +
-      '<span class="card-head"><span class="card-title">' + highlight(ref.title, query) + '</span>' + badgesHtml(ref) + '</span>' +
+      '<span class="card-head"><span class="card-title">' + highlight(ref.title, query) + '</span>' + badgesHtml(ref, true) + '</span>' +
       (summary ? '<span class="card-desc">' + highlight(summary, query) + '</span>' : '') +
       '</button>' +
       '</article>';

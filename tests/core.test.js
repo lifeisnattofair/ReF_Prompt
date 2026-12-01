@@ -147,10 +147,16 @@ test('detailBodyHtml never renders a non-http source link', () => {
   assert.ok(!html.includes('javascript:'));
 });
 
-test('cardHtml shows kind and category badges', () => {
+test('cardHtml shows only the kind badge, no category badges', () => {
   const html = C.cardHtml(A);
   assert.ok(html.includes('Git skill'));
-  assert.ok(html.includes('기획'));
+  assert.ok(!html.includes('badge-cat'));
+  assert.ok(!html.includes('디자인'));
+});
+
+test('detailBodyHtml still shows category badges', () => {
+  const html = C.detailBodyHtml(A, refs);
+  assert.ok(html.includes('badge-cat'));
   assert.ok(html.includes('디자인'));
 });
 
