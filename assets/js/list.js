@@ -28,7 +28,7 @@
     }
   }
 
-  UI.renderSidebar(document.getElementById('sidebar'), { activeCat: badCat ? null : cat, itemsOpenModal: true });
+  UI.renderSidebar(document.getElementById('sidebar'), { activeCat: badCat ? null : cat });
   UI.initMobileMenu();
 
   function setTitle(query) {

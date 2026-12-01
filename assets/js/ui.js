@@ -6,29 +6,18 @@
 
   function refs() { return root.REFERENCES || []; }
 
+  // One level only: 전체 + the four categories, each with its item count.
   function renderSidebar(el, opts) {
     opts = opts || {};
     var all = refs();
     var html = '<a class="logo" href="index.html">ReF<span>_</span>Prompt</a>';
     html += '<ul class="nav">';
-    html += '<li class="nav-item' + (!opts.activeCat && !opts.activeId ? ' active' : '') + '">' +
+    html += '<li class="nav-item' + (!opts.activeCat ? ' active' : '') + '">' +
       '<a href="list.html">전체<span class="nav-count">' + all.length + '</span></a></li>';
     C.CATEGORIES.forEach(function (cat) {
-      var items = C.sortRecent(C.byCategory(all, cat.id));
-      var active = opts.activeCat === cat.id;
-      html += '<li class="nav-item' + (active ? ' active' : '') + '">' +
+      html += '<li class="nav-item' + (opts.activeCat === cat.id ? ' active' : '') + '">' +
         '<a href="list.html?cat=' + encodeURIComponent(cat.id) + '">' + esc(cat.label) +
-        '<span class="nav-count">' + items.length + '</span></a>';
-      if (active && items.length) {
-        html += '<ul class="nav-sub">';
-        items.forEach(function (r) {
-          html += '<li><a href="detail.html?id=' + encodeURIComponent(r.id) + '"' +
-            (opts.itemsOpenModal ? ' data-ref-id="' + esc(r.id) + '"' : '') +
-            (r.id === opts.activeId ? ' class="current"' : '') + '>' + esc(r.title) + '</a></li>';
-        });
-        html += '</ul>';
-      }
-      html += '</li>';
+        '<span class="nav-count">' + C.byCategory(all, cat.id).length + '</span></a></li>';
     });
     html += '</ul>';
     el.innerHTML = html;

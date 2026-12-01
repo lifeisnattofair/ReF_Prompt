@@ -9,8 +9,7 @@
   var el = document.getElementById('detail');
 
   UI.renderSidebar(document.getElementById('sidebar'), {
-    activeCat: ref && ref.categories ? ref.categories[0] : null,
-    activeId: ref ? ref.id : null
+    activeCat: ref && ref.categories ? ref.categories[0] : null
   });
   UI.initMobileMenu();
 
