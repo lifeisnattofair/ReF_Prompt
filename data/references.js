@@ -1183,5 +1183,105 @@ window.REFERENCES = [
     ],
     createdAt: '2026-12-01',
     updatedAt: '2026-12-01'
+  },
+  {
+    id: 'tone-report-style',
+    kind: 'prompt',
+    categories: ['planning'],
+    title: '문체 수정',
+    keywords: ['문체 수정', '문체', '톤', '보고서 톤', '브리핑 톤', '건조한 문장', '비유 제거', '에세이 표현', '글 다듬기', '교정', 'AI 티', '보고서'],
+    prompt: '비유적이거나 에세이 같은 표현을 모두 빼고, 건조하고 명확한 보고서·브리핑 톤으로 전면 수정해 주세요.',
+    createdAt: '2026-12-01',
+    updatedAt: '2026-12-01'
+  },
+  {
+    id: 'large-brainstorm',
+    kind: 'prompt',
+    categories: ['planning'],
+    title: '브레인스토밍',
+    keywords: ['브레인스토밍', 'brainstorming', '대규모 브레인스토밍', '아이디어', '아이디어 발상', '서브 에이전트', 'subagent', 'haiku', '병렬', '상위 20건', '아이디어 선별', '기획'],
+    prompt: '대규모 브레인 스토밍을 진행하고 싶습니다. 목표: {주제}에 어떤 아이디어를 낼 수 있을지? 서브 에이전트(모델은 haiku 5.5 low)를 이용해서 분야별로 아이디어를 300개씩 내게 하고, 거기에서 당신이 상위 20건을 뽑아서 알려 주세요.',
+    createdAt: '2026-12-01',
+    updatedAt: '2026-12-01'
+  },
+  {
+    id: 'release-quality-mockup',
+    kind: 'prompt',
+    categories: ['design'],
+    title: '퀄리티 높은 시안 생성',
+    keywords: ['시안', '디자인 시안', '퀄리티', '완성도', '출시 수준', '프로덕션 레벨', 'AI slop', 'AI 슬롭', 'AI 티', '반응형', 'HTML 시안', '프로토타입', '디자인 요소', '가독성', '심미성'],
+    prompt: '시안은 완성 전의 프로토타입 같은 느낌이 아니라, 바로 출시 가능한 레벨의 디자인과 완성도를 갖춰야 합니다. AI slop 느낌을 줄이고, 필요할 경우 반응형으로 시안(html)을 작업합니다. 디자인 요소는 단순히 선과 도형을 조합해서 생성하는 게 아니라 하나씩 특성, 용도, 가독성, 심미성 등을 고려해서 작업합니다.',
+    createdAt: '2026-12-01',
+    updatedAt: '2026-12-01'
+  },
+  {
+    id: 'whitespace-rule',
+    kind: 'prompt',
+    categories: ['design'],
+    title: '여백 보완',
+    keywords: ['여백', '여백 보완', '빈 공간', '공백', '세컨더리 라벨', '불필요한 설명', '채우기 방지', '공통 규칙', 'CLAUDE.md', '레이아웃', 'whitespace'],
+    prompt: '여백에 대한 보완을 요청했을 때 불필요한 설명이나 세컨더리 라벨으로 빈 공간을 채우려고 하는 경우가 발생하지 않도록 공통 규칙에 넣어 주세요.',
+    createdAt: '2026-12-01',
+    updatedAt: '2026-12-01'
+  },
+  {
+    id: 'human-readability',
+    kind: 'prompt',
+    categories: ['design'],
+    title: '가독성',
+    keywords: ['가독성', 'readability', '시각 보완', '사람 기준', '기계적 통일성', '통일성', '디자인 판단', '레이아웃', '타이포그래피', '정렬'],
+    prompt: '시각적인 부분을 보완할 때에는 기계적 통일성보다는 사람 기준에서의 가독성을 기준으로 판단합니다.',
+    createdAt: '2026-12-01',
+    updatedAt: '2026-12-01'
+  },
+  {
+    id: 'ai-slop-line',
+    kind: 'prompt',
+    categories: ['design'],
+    title: 'AI slop line',
+    keywords: ['AI slop', 'AI 슬롭', 'AI slop line', 'AI 티', '포인트 컬러', '두꺼운 선', '강조선', '액센트 바', 'accent bar', '시선 분산', '도형', '카드 디자인'],
+    prompt: '도형 옆에 포인트 컬러로 두꺼운 선 배치하는 것 → AI티가 많이 나고, 시선이 분산됩니다. 제거',
+    createdAt: '2026-12-01',
+    updatedAt: '2026-12-01'
+  },
+  {
+    id: 'no-mechanical-links',
+    kind: 'prompt',
+    categories: ['design', 'planning'],
+    title: '기계적 연결 방지',
+    keywords: ['기계적 연결', '페이지 연결', '목차', '과도한 매칭', '상호 링크', 'AI 티', 'AI스러움', 'PPT', '문서 구성', '웹 문서', '슬라이드'],
+    prompt: '페이지 연결은 목차로 충분합니다. 페이지 간 연결 또는 과도한 매칭은 ai스러우니 최대한 지양해 주세요.',
+    createdAt: '2026-12-01',
+    updatedAt: '2026-12-01'
+  },
+  {
+    id: 'ppt-layout-variety',
+    kind: 'prompt',
+    categories: ['design', 'planning'],
+    title: 'PPT에서 반복되는 포맷 방지',
+    keywords: ['PPT', '파워포인트', '슬라이드', '프레젠테이션', '반복 포맷', '레이아웃 다양화', '배치', '핵심 문장', '큰 글씨', '포트폴리오', '자기소개', '역량', '포부', '스킬'],
+    prompt: '모든 페이지에서 동일한 포맷을 사용할 필요는 없습니다. 필요한 경우, 또는 시각적으로 부족한 부분을 보완해야 하는 경우 다른 배치를 고려해 주세요.(예: 페이지의 핵심인 나의 역량, 포부, 스킬 등을 한 문장으로 전달하고 싶을 경우 해당 문장을 정돈해서 우측 영역의 상단, 중앙, 하단에 큰 글씨로 표시함 등)',
+    createdAt: '2026-12-01',
+    updatedAt: '2026-12-01'
+  },
+  {
+    id: 'dash-fix',
+    kind: 'prompt',
+    categories: ['planning'],
+    title: '대시 보완',
+    keywords: ['대시', 'dash', 'em dash', '엠대시', '줄표', '하이픈', 'hyphen', '문장 부호', 'AI 티', '교정', '문장 다듬기'],
+    prompt: '\'—\' 대신 \'-\'를 사용합니다.',
+    createdAt: '2026-12-01',
+    updatedAt: '2026-12-01'
+  },
+  {
+    id: 'live-site-extension',
+    kind: 'prompt',
+    categories: ['design', 'planning'],
+    title: '공개된 운영 사이트 수정/보완',
+    keywords: ['운영 사이트', '기존 사이트', '사이트 수정', '사이트 보완', '메뉴 추가', '페이지 추가', '프로토타입', '단독 HTML', '목업', 'mockup', 'GNB', '디자인 일관성', '홈페이지 리뉴얼', '기획 시안'],
+    prompt: '{URL} 이 홈페이지의 기존 디자인, 구조를 그대로 사용하되, 요구사항을 반영한 메뉴/페이지를 추가하고 싶습니다. 사이트에서 html, css 등 작업에 필요한 파일을 내려받고, 최종 작업물은 단독으로 동작하는 html 형태의 프로토타입으로 만들어 주세요. 단, 실행했을 때 실제 사이트처럼 보이도록 ‘목업 데이터입니다.’ 등의 설명이나 별도의 설명용 UI는 넣지 않습니다. GNB 메뉴는 추가하는 메뉴만 연결합니다.(기존 메뉴는 필요 이상으로 연결하지 않음, 기존 페이지를 표시해야 할 경우 데이터는 확인에 필요한 정도로만 목업에 포함시킴) 신규로 추가하는 페이지의 버튼, 폰트 등은 기존의 디자인과 일관성을 유지하되, 요구사항에 따라 보완해 주세요.',
+    createdAt: '2026-12-01',
+    updatedAt: '2026-12-01'
   }
 ];
