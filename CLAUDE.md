@@ -1,6 +1,6 @@
 # ReF_Prompt 작업 안내 (Claude Code용)
 
-프롬프트, Git skill, 사이트, 노하우(Tip)를 키워드로 찾아 바로 복사하는 공개 아카이브.
+프롬프트, Git skill, 사이트, 노하우(Tip), 사례(Case)를 키워드로 찾아 바로 복사하는 공개 아카이브.
 
 - 사이트: https://lifeisnattofair.github.io/ReF_Prompt/
 - 저장소: https://github.com/lifeisnattofair/ReF_Prompt (main 브랜치 루트를 GitHub Pages로 게시, push하면 1~2분 뒤 반영)
@@ -10,7 +10,7 @@
 ## 구조
 
 - `index.html` 메인(인트로 + 사진 배경 + 검색창), `list.html` 목록/검색 결과(카드 클릭 시 상세 모달), `detail.html?id=` 공유용 상세
-- `data/references.js` 모든 레퍼런스(`window.REFERENCES`). 종류 `site` / `skill`(GitHub 저장소) / `prompt` / `tip`, 유형 `design` / `planning` / `video` / `image-gen`(여러 개 가능)
+- `data/references.js` 모든 레퍼런스(`window.REFERENCES`). 종류 `site` / `skill`(GitHub 저장소) / `prompt` / `tip` / `case`(다른 곳의 사례), 유형 `design` / `planning` / `video` / `image-gen`(여러 개 가능)
 - `assets/js/core.js` 검색, 검증, HTML 생성(순수 함수, 테스트 대상) / `ui.js` 사이드바, 복사 버튼 / `list.js`, `detail.js`, `index.js`, `intro.js`
 - `assets/css/style.css` 리퀴드 글래스 테마 / `tests/` Node 내장 테스트 / `scripts/serve.js` 미리보기 서버
 

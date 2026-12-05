@@ -11,7 +11,10 @@
   ];
 
   // tip: know-how / comparisons that are not a site, repo or single prompt
-  var KINDS = { site: 'Site', skill: 'Git skill', prompt: 'Prompt', tip: 'Tip' };
+  // case: someone else's real-world example (how it works, results, an optional prompt to apply it)
+  var KINDS = { site: 'Site', skill: 'Git skill', prompt: 'Prompt', tip: 'Tip', case: 'Case' };
+  var STEPS_TITLE = { tip: '한눈에 정리', case: '작동 방식' };
+  var TIPS_TITLE = { case: '결과와 시사점' };
 
   var WEIGHTS = { title: 8, keywords: 5, summary: 3, body: 1 };
 
@@ -183,7 +186,7 @@
     }
     if (ref.prerequisites && ref.prerequisites.length) html += section('시작하기 전에', listItems(ref.prerequisites));
     if (ref.steps && ref.steps.length) {
-      html += section(ref.kind === 'tip' ? '한눈에 정리' : '사용 방법', '<ol class="steps">' + ref.steps.map(function (s) {
+      html += section(STEPS_TITLE[ref.kind] || '사용 방법', '<ol class="steps">' + ref.steps.map(function (s) {
         var inner = '<h3>' + escapeHtml(s.title) + '</h3><p>' + multiline(s.body) + '</p>';
         if (s.link && isHttpUrl(s.link.url)) {
           inner += '<a class="step-link" href="' + escapeHtml(s.link.url) + '" target="_blank" rel="noopener">↗ ' +
@@ -200,7 +203,10 @@
         return '<a class="tag" href="list.html?q=' + encodeURIComponent(k) + '">#' + escapeHtml(k) + '</a>';
       }).join('') + '</div>';
     }
-    if (ref.tips && ref.tips.length) html += section('활용 팁', listItems(ref.tips));
+    if (ref.tips && ref.tips.length) html += section(TIPS_TITLE[ref.kind] || '활용 팁', listItems(ref.tips));
+    if (ref.kind === 'case' && ref.prompt) {
+      html += section('응용 프롬프트', '<div class="prompt-block">' + codeBlock(ref.prompt) + '</div>');
+    }
     var related = sameGroup(all || [], ref);
     if (related.length) {
       html += section('같은 저장소의 다른 스킬', '<ul class="related">' + related.map(function (r) {

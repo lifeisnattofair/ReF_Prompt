@@ -288,7 +288,7 @@ window.REFERENCES = [
     categories: ['planning'],
     title: '프로젝트→지식그래프',
     summary: '코드, 문서, PDF 폴더를 질문할 수 있는 지식그래프로 변환',
-    keywords: ['Graphify', '지식그래프', 'knowledge graph', '코드베이스 분석', '프로젝트 이해', 'Obsidian', '토큰 절약'],
+    keywords: ['Graphify', '지식그래프', '지식 지도', '지식지도', 'knowledge map', 'knowledge graph', '코드베이스 분석', '프로젝트 이해', 'Obsidian', '토큰 절약'],
     source: { label: 'Graphify-Labs/graphify', url: 'https://github.com/Graphify-Labs/graphify' },
     group: 'Graphify-Labs/graphify',
     prerequisites: [
@@ -334,7 +334,7 @@ window.REFERENCES = [
       '서버 없이 내 컴퓨터에서 실행됩니다. 문서와 이미지 분석에는 Claude 토큰이 쓰일 수 있습니다.'
     ],
     createdAt: '2026-11-30',
-    updatedAt: '2026-11-30'
+    updatedAt: '2026-12-06'
   },
   {
     id: 'orca',
@@ -2013,6 +2013,403 @@ window.REFERENCES = [
       '눈으로 보는 재구성이라, 진행 중에는 페이지 애니메이션이 멈추고 첫 화면에서 먼 동영상이나 캔버스는 빈 자리로 보입니다.',
       '스토어 설명에 따르면 데이터를 수집하거나 서버로 보내지 않고, 누른 탭에서만 동작합니다.'
     ],
+    createdAt: '2026-12-06',
+    updatedAt: '2026-12-06'
+  },
+  {
+    id: 'learn-your-way',
+    kind: 'case',
+    categories: ['planning', 'image-gen'],
+    title: 'AI로 교과서를 학생 맞춤형으로 재구성한 사례 (Google Learn Your Way)',
+    summary: 'Google Research가 교과서 PDF를 학생의 학년과 관심사에 맞게 다시 쓰고, 몰입형 글, 퀴즈, 슬라이드, 오디오 수업, 마인드맵으로 바꿔 보여 준 연구 실험. 60명 대상 비교 실험에서 3~5일 뒤 기억 점수가 78% 대 67%였습니다.',
+    keywords: [
+      'Learn Your Way', '런 유어 웨이', 'Google', '구글', 'Google Research', 'Google Labs', 'LearnLM', 'Gemini', '제미나이',
+      '교육', '에듀테크', 'edtech', 'AI 교육', '교과서', 'textbook', '개인화', '맞춤형 학습', 'personalization', '학습 자료',
+      '자료 변환', '콘텐츠 재구성', '멀티모달', '이중 부호화', 'dual coding', '마인드맵', '퀴즈', '슬라이드', '오디오 수업', '팟캐스트',
+      '교안', '강의 자료', '온보딩 자료', '사내 교육', '사례', '케이스 스터디', 'case study'
+    ],
+    source: { label: 'Google Research 블로그 (2025-09-16)', url: 'https://research.google/blog/learn-your-way-reimagining-textbooks-with-generative-ai/' },
+    steps: [
+      {
+        title: '학년과 관심사 고르기',
+        link: { label: 'Learn Your Way 바로가기', url: 'https://learnyourway.withgoogle.com/' },
+        body: '학생이 자기 학년과 관심사(스포츠, 음악, 음식 등)를 고릅니다. 출발점은 교과서 PDF입니다.'
+      },
+      {
+        title: '원문을 학년에 맞게 다시 쓰고 예시를 바꾸기',
+        body: '다루는 범위는 그대로 두고 난이도만 학년에 맞춥니다. 그다음 일반적인 예시를 학생 관심사에 맞는 예시로 바꿉니다. 이렇게 만든 글이 이후 모든 형식의 바탕이 되어 개인화가 끝까지 이어집니다.'
+      },
+      {
+        title: '여러 형식으로 동시에 만들기',
+        body: '같은 내용을 여러 형식으로 오가며 보면 이해가 단단해진다는 이중 부호화(dual coding) 이론을 따릅니다. 마인드맵, 타임라인은 Gemini로 바로 만들고, 내레이션 슬라이드처럼 복잡한 것은 여러 AI 에이전트를 엮은 단계별 흐름으로 만듭니다. 교육용 그림은 일반 이미지 모델로 부족해서 따로 미세조정한 모델을 썼습니다.'
+      },
+      {
+        title: '학생에게 보이는 5가지 형식',
+        body: '몰입형 글(이미지와 중간 질문이 섞인 짧은 단락), 단원별 퀴즈, 슬라이드와 내레이션, 오디오 수업(AI 교사와 학생의 대화로, 학생의 오해를 교사가 바로잡는 장면 포함), 마인드맵. 퀴즈에서 틀린 부분은 다시 볼 곳으로 안내합니다.'
+      }
+    ],
+    tips: [
+      '비교 실험: 시카고 지역 15~18세 학생 60명을 무작위로 나눠, 최대 40분 동안 같은 교과서 내용을 Learn Your Way와 일반 PDF 리더로 공부하게 했습니다.',
+      '결과: 바로 본 시험에서 평균 9% 높았고, 3~5일 뒤 기억 시험은 78% 대 67%였습니다. "시험 보기가 편해졌다"는 응답은 100% 대 70%, "앞으로도 쓰고 싶다"는 93% 대 67%였습니다.',
+      '전문가 평가: OpenStax 교재 10종을 바꿔 교육 전문가 3명이 정확성, 포괄성 등을 평가했고 모든 기준에서 평균 0.85 이상이었습니다.',
+      '아직 Google Labs의 연구 실험이며, 공개된 것은 예시 수업 몇 개입니다. 실험 규모(60명, 한 주제)도 작으니 수치는 참고용으로 봅니다.',
+      '내 작업에 가져올 점: (1) 원문을 먼저 대상에 맞게 한 번 다시 쓰고 그 글로 다른 형식을 만들기, (2) 같은 내용을 글, 그림, 퀴즈, 음성 등 여러 형식으로 주고 고르게 하기, (3) 퀴즈로 약한 곳을 찾아 다시 보게 하기.'
+    ],
+    prompt: `아래 자료를 [대상: 예) 입사 1주차 신입, 중학교 2학년]에게 맞게 바꿔 줘.
+  대상의 관심사: [예) 게임, 요리]
+  
+  1. 다루는 범위는 그대로 두고, 대상 수준에 맞는 말로 다시 써 줘.
+  2. 일반적인 예시는 대상의 관심사에 맞는 예시로 바꿔 줘.
+  3. 1~2번 결과를 바탕으로 다음을 만들어 줘.
+     - 짧은 단락으로 나눈 본문(단락마다 확인 질문 1개)
+     - 단원별 퀴즈 5문항(정답과 해설 포함)
+     - 핵심 개념 마인드맵(들여쓰기 목록)
+     - 선생님과 학생이 나누는 5분 분량 대화 대본(학생이 흔히 하는 오해 1개를 선생님이 바로잡는 장면 포함)
+  
+  [자료 붙여넣기]`,
+    createdAt: '2026-12-06',
+    updatedAt: '2026-12-06'
+  },
+  {
+    id: 'elicit',
+    kind: 'site',
+    categories: ['planning'],
+    title: '논문 검색과 핵심 결과 표 정리 (Elicit)',
+    summary: '1억 3,800만 편 넘는 학술 논문을 질문으로 검색하고, 논문마다 핵심 결과를 뽑아 표와 보고서로 정리해 주는 연구용 AI. 논문을 하나씩 열어 읽던 일을 줄여 줍니다.',
+    keywords: [
+      'Elicit', '엘리싯', '일리싯', '연구 AI', 'AI 리서치', 'research', '리서치', '논문', '논문 검색', '학술 검색', 'paper search', '학술 논문',
+      '문헌 조사', '문헌 검토', '선행 연구', 'literature review', '체계적 문헌고찰', 'systematic review', '데이터 추출', '핵심 결과', '요약', '표 정리',
+      '근거', '인용', '출처', '임상시험', '보고서', '연구 보고서', '대학원', '논문 작성', '기획 근거', '시장 조사', '자료 조사'
+    ],
+    source: { label: 'Elicit', url: 'https://elicit.com/' },
+    prerequisites: [
+      '회원가입이 필요합니다. 무료 플랜이 있고, 더 강력한 기능은 유료 플랜입니다.',
+      '화면과 결과는 영어 중심입니다. 질문도 영어로 쓰는 편이 검색이 잘 됩니다.'
+    ],
+    steps: [
+      {
+        title: '가입하고 시작하기',
+        link: { label: 'Elicit 바로가기', url: 'https://elicit.com/' },
+        body: '사이트에서 Sign up으로 가입합니다.'
+      },
+      {
+        title: '연구 질문으로 논문 찾기',
+        body: '키워드가 아니라 궁금한 질문을 문장으로 씁니다(예: "Does remote work affect employee productivity?"). 의미 기반 검색이라 정확한 키워드를 몰라도 관련 논문이 나옵니다. 학술 논문 1억 3,800만 편과 임상시험 54만 5,000건을 검색합니다.'
+      },
+      {
+        title: '표로 핵심 결과 뽑기',
+        body: '찾은 논문들에서 뽑고 싶은 항목(연구 대상, 표본 수, 주요 결과 등)을 열로 정하면 논문마다 내용을 채운 표가 만들어집니다. AI가 쓴 내용에는 원문 문장 단위 인용이 붙어서 바로 확인할 수 있습니다.'
+      },
+      {
+        title: '보고서로 정리하고 저장하기',
+        body: 'Reports로 질문에 대한 인용 포함 연구 요약을 만들 수 있고, 어떤 논문과 어떤 정보를 넣을지 고칠 수 있습니다. 찾은 자료는 Library에 모아 다음 작업에 다시 씁니다.'
+      }
+    ],
+    tips: [
+      '수십 편을 훑어 "결과만" 비교해야 할 때 특히 좋습니다. 한 번에 최대 1,000편을 찾고 2만 개 데이터 포인트까지 분석한다고 안내합니다.',
+      '체계적 문헌고찰의 선별과 데이터 추출을 자동화할 수 있고, 공식 사이트에 따르면 최대 80% 시간을 줄였다는 사용자 보고가 있습니다.',
+      'AI가 뽑은 값은 인용된 원문 문장을 눌러 꼭 확인합니다. 논문이나 보고서에 쓸 숫자는 원문 대조가 필수입니다.',
+      'Routines로 주제를 등록해 두면 새로 나온 연구를 찾아 정리해 줍니다(유료 기능일 수 있음).'
+    ],
+    createdAt: '2026-12-06',
+    updatedAt: '2026-12-06'
+  },
+  {
+    id: 'qwen-chat',
+    kind: 'site',
+    categories: ['planning', 'image-gen', 'video'],
+    title: '무료로 쓰는 올인원 AI 챗봇 (Qwen)',
+    summary: '알리바바 클라우드의 Qwen 모델로 만든 AI 어시스턴트. 글쓰기, 코딩, 웹페이지 만들기, 심층 조사, 이미지와 영상 생성까지 한곳에서 무료로 써 볼 수 있습니다.',
+    keywords: [
+      'Qwen', '큐웬', '첸', '퀜', '치엔', '通义千问', '통이첸원', 'Qwen Chat', 'Qwen Studio', '큐웬 스튜디오', 'Alibaba', '알리바바', '중국 AI',
+      'AI 챗봇', '챗봇', 'chatbot', '무료', '무료 AI', '무료 챗봇', 'ChatGPT 대안', '챗GPT 대안', '올인원', '글쓰기', '코딩', '웹 개발', 'Web Dev', '웹페이지 생성',
+      '이미지 생성', '이미지 편집', '영상 생성', '비디오 생성', '심층 조사', 'Deep Research', '딥 리서치', '검색', '멀티모달', '문서 요약', 'API'
+    ],
+    source: { label: 'Qwen', url: 'https://qwen.ai/' },
+    prerequisites: [
+      '웹, iOS, Android, macOS, Windows에서 쓸 수 있습니다. 기록 저장 등을 위해 로그인이 필요할 수 있습니다.',
+      '중국 기업(알리바바 클라우드) 서비스입니다. 회사 내부 자료나 개인정보는 넣기 전에 이용 정책을 확인합니다.'
+    ],
+    steps: [
+      {
+        title: '채팅 열기',
+        link: { label: 'Qwen 채팅 바로가기', url: 'https://chat.qwen.ai/' },
+        body: '웹에서 바로 열거나, qwen.ai 아래쪽 "Qwen 사용해 보기"에서 휴대폰, 데스크톱 앱을 받습니다.'
+      },
+      {
+        title: '입력창 아래에서 기능 고르기',
+        body: '보통 대화(글쓰기, 코딩, 요약) 외에 공식 사이트가 소개하는 검색, 웹 개발, 산출물, 심층 조사, 이미지 생성, 비디오 생성 기능이 있습니다. 하고 싶은 일에 맞는 것을 누르고 요청을 씁니다.'
+      },
+      {
+        title: '결과 다듬기',
+        body: '웹 개발은 원하는 화면을 말로 설명하면 동작하는 웹페이지 코드를 만들어 보여 줍니다. 이미지 생성은 새로 만들기뿐 아니라 올린 이미지 수정, 스타일 바꾸기도 됩니다. 마음에 들 때까지 이어서 고쳐 달라고 요청합니다.'
+      }
+    ],
+    tips: [
+      '여러 AI 도구를 나눠 쓰던 일(글, 코드, 이미지, 영상)을 한 화면에서 먼저 시험해 보기 좋습니다.',
+      '심층 조사(Deep Research)는 여러 단계로 웹을 검색해 보고서로 정리해 줍니다. 긴 조사를 맡길 때 씁니다.',
+      '사진, 차트, 오디오, 영상을 올려 내용을 해석하게 할 수도 있습니다.',
+      '개발에 붙여 쓰려면 OpenAI API와 같은 형식의 Qwen API가 따로 있습니다.'
+    ],
+    createdAt: '2026-12-06',
+    updatedAt: '2026-12-06'
+  },
+  {
+    id: 'ai-ui-design-team',
+    kind: 'case',
+    categories: ['design', 'planning'],
+    title: 'AI를 또 하나의 디자인 팀으로 쓰는 UI 디자인 사례',
+    summary: 'Figma로 관리하던 디자인 가이드와 레거시 디자인 시스템을 AI가 읽기 쉬운 공통 문서로 바꾸고, 디자인 담당 AI와 개발 담당 AI가 같은 문서와 기획 spec을 보게 한 팀의 작업 방식. 디자이너는 피드백, 세밀한 조정, 최종 결정을 맡습니다.',
+    keywords: [
+      'AI 디자인', 'UI 디자인', 'UI', 'UX', '디자인 시스템', 'design system', '디자인 가이드', '레거시 디자인 시스템', '디자인 토큰', 'design token',
+      '컬러', '텍스트 스타일', '타이포그래피', '컴포넌트', 'component', '파츠', '공통 문서', 'AI가 읽는 문서', '규칙 문서', '약속',
+      '디자이너 개발자 협업', '디자인 핸드오프', 'handoff', '개발 전달', 'Figma', '피그마', '피그마 없이', 'spec', '스펙 문서', '기획서', 'Flow', '플로우 코드', '화면 정의서',
+      '앱 서비스', '버전 관리', '일관성', '충돌', 'conflict', '디자인 AI', '개발 AI', '에이전트 협업', 'CLAUDE.md', '사례', '케이스 스터디', 'case study'
+    ],
+    steps: [
+      {
+        title: '팀의 "약속"을 AI가 읽는 공통 문서로 옮기기',
+        body: '어떤 상황에 어떤 컬러와 텍스트 스타일을 쓰는지, 어떤 파츠가 모여 어떤 컴포넌트가 되고 그 컴포넌트를 어디에 쓰는지를 팀 저장소에 AI가 읽기 쉬운 문서로 저장합니다. 세세한 예외와 분기 사항까지 적어 둡니다.'
+      },
+      {
+        title: '디자인 AI와 개발 AI가 같은 문서를 보기',
+        body: '이 공통 문서를 디자인 담당 AI와 개발 담당 AI가 함께 보고, 항상 최신 내용으로 공유합니다. 그래서 Figma 같은 협업 도구를 거치지 않아도 디자이너의 의도가 개발 쪽에 그대로 전달됩니다.'
+      },
+      {
+        title: '기획 spec과 Flow 코드를 함께 보게 하기',
+        body: 'AI들이 기획팀이 운영하는 spec 문서도 보게 합니다. 기존 Figma 가이드 내용과 Flow별 코드를 붙여, 어떤 Flow의 어떤 화면, 어떤 기능인지 AI가 바로 알게 합니다. 과거 버전부터 지금, 앞으로 만들 버전까지 규칙을 벗어나지 않고, 예전에 만든 영역과 생길 수 있는 충돌을 미리 찾습니다.'
+      },
+      {
+        title: '디자이너는 피드백과 결정만',
+        body: 'AI가 디자인한 결과에 디자이너가 피드백을 주고, 세밀하게 조정한 뒤 최종 결정만 해서 개발 담당 AI에게 보냅니다.'
+      }
+    ],
+    tips: [
+      '전환한 뒤에는 새 spec 디자인을 시작하거나 기존 디자인을 개선할 때, 적은 노력으로 결과를 시뮬레이션해 보고 성과를 측정해 볼 수 있다고 합니다.',
+      '핵심은 도구가 아니라 문서입니다. 사람끼리 말로만 지키던 규칙(컬러, 스타일, 컴포넌트 조합, 예외)을 글로 써 두어야 AI도 같은 팀원처럼 지킵니다.',
+      'Flow마다 코드(예: 화면 ID)를 붙여 두면 AI에게 "어느 화면 이야기인지"를 짧고 정확하게 가리킬 수 있습니다.',
+      '구체적인 도구 이름, 문서 형식, 수치 성과는 원문에 나오지 않습니다.'
+    ],
+    prompt: `우리 팀 디자인 가이드를 AI가 읽기 쉬운 공통 문서로 바꿔 줘.
+  아래 자료(디자인 가이드, 컴포넌트 목록, 기획 spec)를 읽고 다음 순서로 정리해 줘.
+  
+  1. 컬러: 토큰 이름, 값, 쓰는 상황, 쓰면 안 되는 상황
+  2. 텍스트 스타일: 이름, 크기/굵기/줄간격, 쓰는 자리
+  3. 컴포넌트: 어떤 파츠로 이루어지는지, 상태(기본, 눌림, 비활성 등), 어느 화면에서 쓰는지
+  4. 예외와 분기: 위 규칙을 깨도 되는 경우와 그 이유
+  5. Flow 코드표: Flow 코드, 화면 이름, 기능, 해당 화면이 쓰는 컴포넌트
+  
+  자료끼리 서로 다르거나 빠진 부분은 고치지 말고 맨 끝에 "확인 필요" 목록으로 따로 적어 줘.
+  
+  [자료 붙여넣기]`,
+    createdAt: '2026-12-06',
+    updatedAt: '2026-12-06'
+  },
+  {
+    id: 'allo-font',
+    kind: 'site',
+    categories: ['design'],
+    title: '굵기와 둥글기를 조절하는 무료 오픈소스 폰트 (Allo)',
+    summary: 'Inter 4.1에서 출발해 모든 글자를 다시 그린 영문 가변 서체. 굵기(100~900), 둥글기(0~100), 광학 크기를 조절할 수 있고, SIL OFL이라 상업용으로도 무료입니다.',
+    keywords: [
+      'Inter 기반', '베리어블 서체', '굵기, 둥글기 조절', '굵기 조절', '둥글기 조절', 'OFL', '상업용 무료',
+      'Allo', '알로', 'Allo font', 'Josh Puckett', '폰트', '서체', 'font', 'typeface', '오픈소스 폰트', '무료 폰트', 'free font', '상업용 폰트', '상업적 이용',
+      'Inter', '인터', '가변 폰트', '가변 서체', '베리어블 폰트', 'variable font', 'weight', 'roundness', '라운드 폰트', '둥근 폰트', '광학 크기', 'optical size',
+      'SIL Open Font License', '산세리프', 'sans-serif', '영문 폰트', 'UI 폰트', '웹폰트', 'webfont', 'woff2', 'npm', '로고', '포스터', '앱 디자인', '타이포그래피'
+    ],
+    source: { label: 'Allo', url: 'https://allo.joshpuckett.me/' },
+    prerequisites: [
+      '라틴 문자와 키릴 문자 등 70개 넘는 언어를 지원합니다. 한글은 들어 있지 않아서, 한글은 다른 폰트와 섞어 씁니다.'
+    ],
+    steps: [
+      {
+        title: '사이트에서 미리 써 보기',
+        link: { label: 'Allo 바로가기', url: 'https://allo.joshpuckett.me/' },
+        body: '사이트에서 글자를 직접 입력하고 굵기와 둥글기를 끌어서 바꿔 볼 수 있습니다. 둥글기는 0이 각진 모양, 50이 기본(친근한 모양), 100이 가장 둥근 모양입니다.'
+      },
+      {
+        title: '내려받아 컴퓨터에 설치',
+        link: { label: 'Allo 다운로드(zip)', url: 'https://allo.joshpuckett.me/downloads/Allo-1.2.3.zip' },
+        body: 'zip(약 6MB)을 풀면 fonts/otf에 굵기 9종과 각각의 기울임꼴(18개), fonts/variable에 가변 폰트(Allo Variable)가 있습니다. Windows는 파일을 선택하고 오른쪽 클릭 → 설치, Mac은 더블클릭 → 설치. 피그마 등 가변 폰트를 지원하는 앱에서는 Allo Variable을 쓰면 둥글기까지 조절됩니다.'
+      },
+      {
+        title: '웹사이트에 쓰기',
+        body: 'npm 프로젝트면 아래처럼 설치하고, 앱 시작 파일에 import "allo-font"; 를 한 번 넣은 뒤 CSS에서 글꼴을 지정합니다. 둥글기는 font-variation-settings로 바꿉니다. npm 없이 쓰려면 zip의 fonts/webfonts에 있는 woff2 파일을 @font-face로 연결합니다.',
+        code: 'npm i allo-font\n\n/* CSS */\nbody { font-family: "Allo", system-ui, sans-serif; }\n.round { font-variation-settings: "ROND" 100; }'
+      }
+    ],
+    tips: [
+      '개인, 상업 용도 모두 무료입니다(앱, 웹사이트, 인쇄, 영상, 로고, 제품). 다만 폰트 파일만 따로 파는 것은 안 되고, 파일을 같이 배포할 때는 OFL.txt를 함께 넣습니다.',
+      '광학 크기는 브라우저에서 글자 크기에 맞춰 자동으로 바뀝니다. 작은 본문은 읽기 쉽게, 큰 제목은 촘촘하게 보입니다.',
+      '숫자 폭이 같은 표 숫자(tabular figures), 분수, 화살표(->를 치면 →), 아이콘 기호, 대체 글자(stylistic sets)가 들어 있어 UI와 대시보드에 쓰기 좋습니다.',
+      '웹에서 용량을 줄이려면 둥글기를 50으로 고정한 allo-font/friendly(약 절반 크기)를 import합니다.',
+      '원본 소스와 이슈는 GitHub(joshpuckett/allo)에 있습니다.'
+    ],
+    createdAt: '2026-12-06',
+    updatedAt: '2026-12-06'
+  },
+  {
+    id: 'recollect',
+    kind: 'site',
+    categories: ['design', 'planning'],
+    title: '여러 플랫폼 북마크를 한곳에 모으는 큐레이션 앱 (Recollect)',
+    summary: '링크, 이미지, 영상, 문서를 한 번에 저장하고, X(트위터)와 인스타그램 북마크까지 가져와 무드보드처럼 모아 보는 북마크 큐레이션 서비스. 무료로 북마크와 컬렉션을 무제한 만들 수 있습니다.',
+    keywords: [
+      '무료', '트위터', '인스타그램', '핀터레스트', 'MCP',
+      'Recollect', '리콜렉트', '북마크', 'bookmark', '북마크 관리', '북마크 정리', '큐레이션', 'curation', '레퍼런스 수집', '레퍼런스 정리', '자료 수집', '스크랩',
+      '무드보드', 'moodboard', '영감', 'X', 'X 북마크', '트위터 북마크', 'Twitter', '인스타 저장', 'Instagram', 'Pinterest', '저장한 게시물',
+      'Raindrop', '레인드롭', '레인드롭 대안', '크롬 확장', 'Chrome extension', 'iOS', 'Android', '컬렉션', '공유 컬렉션', '자동 분류', '자동 태그',
+      'AI 요약', '이미지 텍스트 검색', 'OCR', '스크린샷 검색', '색으로 검색', '비슷한 이미지 검색'
+    ],
+    source: { label: 'Recollect', url: 'https://recollect.so/' },
+    prerequisites: [
+      '회원가입(로그인)이 필요합니다. 무료 플랜과 Pro 플랜(월 $4.99 / 연 $49.99)이 있습니다.'
+    ],
+    steps: [
+      {
+        title: '앱 또는 확장 프로그램 설치',
+        link: { label: 'Recollect 크롬 확장 바로가기', url: 'https://chromewebstore.google.com/detail/recollect-%E2%80%94-save-anything/hghngcbiflcoekclkkealmlbginmloef' },
+        body: 'PC는 크롬 확장, 휴대폰은 iOS(App Store)나 Android(Google Play) 앱을 설치합니다. 웹에서는 app.recollect.so로 로그인합니다.'
+      },
+      {
+        title: '한 번에 저장하기',
+        link: { label: 'Recollect 웹 앱 바로가기', url: 'https://app.recollect.so' },
+        body: '브라우저, 휴대폰, 태블릿 어디서든 버튼 한 번으로 링크, 이미지, 영상, 문서를 저장합니다. 지금 보는 주소를 추가하거나 파일, 링크를 끌어다 놓아도 됩니다.'
+      },
+      {
+        title: 'X, 인스타그램 북마크 가져오기',
+        body: 'Sync Twitter, Sync Instagram으로 X와 인스타그램에 저장해 둔 북마크를 가져옵니다. 무료 플랜은 연결 이후 새로 저장한 것을 계속 동기화하고, 예전 기록 전체와 폴더를 가져오는 것은 Pro 기능입니다. Raindrop이나 CSV 북마크도 가져올 수 있습니다(Pro).'
+      },
+      {
+        title: '컬렉션으로 모아 보고 검색하기',
+        body: '컬렉션을 한 번 정해 두거나 X, 인스타그램 폴더를 가져오면 새 항목이 알아서 분류됩니다. AI 요약, 이미지 속 글자 인식, 사람/사물/장소/색 기준 자동 태그로 나중에 찾기 쉽습니다(자동 분류, 요약, 태그는 Pro 기능).'
+      }
+    ],
+    tips: [
+      '무료 플랜: X, 인스타그램 북마크 동기화, 북마크와 컬렉션 무제한, 공유/공개 컬렉션, iOS, iPad, Android 앱, AI 정리 300개까지.',
+      'Pro: 예전 북마크 기록 전체 가져오기, Raindrop/Chrome 가져오기, 색으로 검색, 비슷한 이미지 검색, 이미지 속 글자 검색, 자동 분류, 전체 자동 요약, 자동 태그.',
+      '디자인 레퍼런스를 SNS 여기저기에 저장해 두고 못 찾을 때, 한곳에 무드보드로 모아 보기 좋습니다. 공개 컬렉션으로 팀과 공유할 수도 있습니다.'
+    ],
+    createdAt: '2026-12-06',
+    updatedAt: '2026-12-06'
+  },
+  {
+    id: 'saaspo',
+    kind: 'site',
+    categories: ['design'],
+    title: 'SaaS 랜딩 페이지 디자인 모음 (Saaspo)',
+    summary: '잘 만든 SaaS 웹사이트의 랜딩 페이지, 가격 페이지, 히어로 섹션 등을 골라 모아 둔 디자인 영감 사이트. 페이지 종류와 분야별 필터로 원하는 레퍼런스를 빨리 찾습니다.',
+    keywords: [
+      '웹 디자인', 'UI',
+      'Saaspo', '사스포', 'SaaS', '사스', 'SaaS 랜딩 페이지', '랜딩 페이지', '랜딩페이지', 'landing page', '홈페이지', '웹사이트', '웹사이트 디자인', 'web design',
+      '디자인 영감', 'inspiration', '레퍼런스', '디자인 레퍼런스', '갤러리', '가격 페이지', '요금제 페이지', 'pricing page', '히어로 섹션', 'hero section', '첫 화면',
+      'OG 이미지', '썸네일', '다크 모드', 'dark mode', 'AI SaaS', '스타트업', 'B2B', 'Framer', 'Webflow', 'Next.js', '섹션 구성', '페이지 구조'
+    ],
+    source: { label: 'Saaspo', url: 'https://saaspo.com/' },
+    prerequisites: [
+      '둘러보기는 가입 없이 됩니다. 보드 저장, 사이트 제출 등은 무료 가입이 필요하고, 일부 기능은 유료(Pro)입니다.'
+    ],
+    steps: [
+      {
+        title: '사이트 열고 페이지 종류 고르기',
+        link: { label: 'Saaspo 바로가기', url: 'https://saaspo.com/' },
+        body: '위쪽 필터에서 Landing pages, Pricing pages, Hero sections, AI SaaS websites, OG Images, Dark mode websites 중 필요한 것을 고릅니다.'
+      },
+      {
+        title: '분야와 제작 도구로 좁혀 보기',
+        body: '카드마다 분야(AI, 금융, 개발 도구 등)와 만든 도구(Framer, Webflow, Next.js 등)가 붙어 있습니다. 마음에 드는 카드를 누르면 페이지 전체 화면을 볼 수 있습니다.'
+      },
+      {
+        title: '단계에 맞게 쓰기',
+        body: '디자인 초반에는 Landing pages로 전체 분위기를 보고, 구조를 짤 때는 Pricing pages처럼 페이지 종류별 필터로 비슷한 페이지가 어떻게 구성됐는지 비교합니다.'
+      }
+    ],
+    tips: [
+      '클라이언트 작업에도 참고용으로 써도 된다고 안내하지만, 디자인을 그대로 베끼지는 말라고 합니다.',
+      '아래쪽 메뉴에 MCP, Boards 항목이 있어 AI 도구 연결이나 모아 보기 기능을 제공합니다(자세한 내용은 사이트에서 확인).',
+      '내 서비스를 올리고 싶으면 무료 가입 후 제출할 수 있습니다. 무료는 답변까지 1~2개월 걸릴 수 있습니다.'
+    ],
+    createdAt: '2026-12-06',
+    updatedAt: '2026-12-06'
+  },
+  {
+    id: 'app-store-compliance',
+    kind: 'skill',
+    categories: ['planning'],
+    title: '앱 제출 전 심사 거절 원인 미리 점검 (App Store Compliance)',
+    summary: 'App Store와 Google Play 심사에서 자주 거절되는 원인 128가지와 해결법을 정리하고, 내 앱 폴더를 스캔해 제출 전에 위험을 알려 주는 점검 도구이자 AI 코딩 도구용 스킬. 승인을 보장하지는 않습니다.',
+    keywords: [
+      '앱스토어', '플레이스토어', '개인정보', '권한', '결제 정책',
+      'App Store', '애플 앱스토어', 'Google Play', '구글 플레이', '플레이 스토어', '앱 심사', '심사 거절', '리젝', 'rejection', '앱 제출', '출시 전 점검', '제출 전 테스트',
+      'iOS', '안드로이드', 'Android', 'Xcode', 'Expo', 'React Native', 'Flutter', '개인정보 처리', 'privacy manifest', '프라이버시 매니페스트', 'Data safety', '데이터 보안 섹션',
+      '앱 권한', 'permission', '인앱 결제', 'in-app purchase', 'IAP', '결제', '데모 계정', '계정 삭제', '이의 신청', 'appeal', '규제', 'EU AI Act', 'DSA', 'COPPA', '연령 제한',
+      'Claude Code', '스킬', 'skill', '훅', 'hook', '/app-store-audit', 'app-store-compliance'
+    ],
+    source: { label: 'GitHub mjmirza/app-store-compliance', url: 'https://github.com/mjmirza/app-store-compliance' },
+    prerequisites: [
+      'git과 bash가 필요합니다. Windows는 Git Bash에서 실행합니다.',
+      'iOS(Xcode 프로젝트) 또는 Android 앱 폴더. Expo 앱은 app.json도 읽습니다.'
+    ],
+    steps: [
+      {
+        title: '한 번만 점검하기 (설치 없음)',
+        link: { label: 'App Store Compliance 저장소 바로가기', url: 'https://github.com/mjmirza/app-store-compliance' },
+        body: '두 명령으로 끝납니다. 첫 줄은 점검 자료를 내려받고, 둘째 줄은 내 앱을 스캔합니다. 앱에 아무것도 설치하거나 바꾸지 않습니다. 경로는 내 앱 폴더로만 바꿉니다(터미널에 폴더를 끌어다 놓아도 됩니다).',
+        code: 'git clone https://github.com/mjmirza/app-store-compliance ~/repositories/app-store-compliance\nbash ~/repositories/app-store-compliance/agent-os/hooks/app-store-compliance-guard.sh "/path/to/your/app"'
+      },
+      {
+        title: '결과 읽기',
+        body: 'BLOCKED는 치명적인 거절 위험이 있다는 뜻입니다. [CRITICAL] 줄 아래 fix. 줄대로 고치고 다시 실행합니다. CLEAR는 코드에서 치명적 위험이 없다는 뜻일 뿐 승인이 아니므로, 체크리스트(docs/PRE-SUBMISSION-CHECKLIST.md)로 계정과 스토어 정보도 확인합니다. Rule pack STALE이 보이면 git pull로 규칙을 갱신합니다.'
+      },
+      {
+        title: 'Claude Code에 플러그인으로 설치',
+        body: '제출 명령을 실행할 때마다 자동으로 점검하게 하려면 플러그인으로 설치합니다(Claude Code 2.1.275 이상). 점검 훅과 스킬이 함께 들어가며, 설치 후 Claude Code를 다시 시작합니다. 다른 도구(Codex, Gemini CLI, Cursor 등)는 저장소의 scripts/install.sh --tool <이름>을 씁니다.',
+        code: '/plugin install app-store-compliance --marketplace mjmirza/app-store-compliance'
+      },
+      {
+        title: '스킬 이름을 넣어 점검 요청',
+        body: '설치된 스킬이 많으면 이름을 붙이지 않은 요청에는 이 스킬이 쓰이지 않을 수 있습니다. 슬래시 명령이나 스킬 이름을 넣어 요청합니다.',
+        code: '/app-store-compliance:app-store-audit\n\n또는: app-store-compliance 스킬로 이 앱을 App Store와 Google Play 제출 전에 점검해 줘. 치명/높음/중간 순으로 정리하고, 개인정보 매니페스트, 데모 계정, 인앱 결제, 권한, 계정 삭제를 꼭 확인해 줘.'
+      }
+    ],
+    tips: [
+      '최근 거절 원인 1, 2위로 꼽는 두 가지를 먼저 봅니다: 실제 서버에 연결된 데모 계정, 그리고 앱이 실제로 하는 일(모든 SDK 포함)과 일치하는 개인정보 신고.',
+      '이미 거절당했다면 docs/MISTAKE-PATTERNS.md의 이의 신청(appeal) 가이드부터 봅니다. 개발자가 아니면 체크리스트 문서만 따라가도 됩니다.',
+      '스캔은 개발자 계정 상태, 약관 동의, 패키지명 등록처럼 콘솔 안의 상태는 볼 수 없습니다. 이 부분은 체크리스트로 사람이 확인합니다.',
+      'EU AI Act, DSA, COPPA, 연령 관련 법 등 117개 규제 마감일을 추적해 출시 지역에 맞는 것을 알려 줍니다.',
+      '웹 문서로 읽으려면 mjmirza.github.io/app-store-compliance 에서 볼 수 있습니다. 라이선스는 OpenRoots ORA 2.3입니다.'
+    ],
+    createdAt: '2026-12-06',
+    updatedAt: '2026-12-06'
+  },
+  {
+    id: 'award-quality-loop',
+    kind: 'prompt',
+    categories: ['design'],
+    title: '수상작 기준으로 디자인을 반복 개선하게 하는 문장',
+    summary: 'Claude Code나 Codex로 디자인이 뛰어난 웹사이트를 한 번에 만들고 싶을 때, 요청 마지막에 붙이는 문장. 수상작 수준을 기준으로 직접 화면을 보고 고치기를 반복하게 합니다.',
+    keywords: [
+      '웹 디자인', 'UI',
+      '디자인 개선', '디자인 퀄리티', '퀄리티 업', '고퀄리티', '웹사이트 제작', '홈페이지 제작', '랜딩 페이지', 'Claude Code', '클로드 코드', 'Codex', '코덱스',
+      'awwwards', '어워즈', 'Webby Awards', '웨비 어워드', 'FWA', '수상작', '어워드', '반복 개선', '자체 검토', '셀프 리뷰', '화면 확인', '스크린샷 확인',
+      '여백', '가독성', '타이포그래피', '모바일', '스마트폰', '반응형', 'responsive', '마지막 문장', '프롬프트 끝'
+    ],
+    prompt: 'awwwards, Webby Awards, FWA에서 수상을 노릴 수 있는 퀄리티를 기준으로 삼아 주세요. 직접 화면을 확인하고, 그 기준에 못 미치는 부분을 고친 뒤 다시 확인하세요. 기준에 도달할 때까지 이 개선을 반복해 주세요. 여백의 처리 방식, 글자의 가독성, 스마트폰 너비에서의 레이아웃도 점검 대상입니다.',
+    createdAt: '2026-12-06',
+    updatedAt: '2026-12-06'
+  },
+  {
+    id: 'motion-ffmpeg-frames',
+    kind: 'prompt',
+    categories: ['design', 'video'],
+    title: '모션 구현 프롬프트 (ffmpeg로 프레임 분석)',
+    summary: '따라 만들고 싶은 사이트나 영상의 모션을 AI가 ffmpeg로 프레임 단위로 쪼개 보고, 같은 움직임을 만드는 법을 배우게 하는 요청. {사이트 등 정보} 자리에 참고할 사이트 주소나 영상 파일을 넣습니다.',
+    keywords: [
+      '모션', '모션 구현', '모션 따라 만들기', '애니메이션', 'animation', '인터랙션', '인터랙티브', '스크롤 애니메이션', '트랜지션', 'transition', '마이크로 인터랙션',
+      'ffmpeg', 'FFmpeg', '에프에프엠펙', '프레임', '프레임 분석', '프레임 추출', '화면 녹화', '영상 분석', '레퍼런스 분석', '모션 분석',
+      '웹 디자인', 'UI', 'CSS 애니메이션', 'GSAP', 'Framer Motion', 'Claude Code', '클로드 코드', 'Codex'
+    ],
+    prompt: '{사이트 등 정보}\n“ffmpeg”로 프레임을 분석하게 해서, 이런 모션 만드는 법을 배우세요.',
     createdAt: '2026-12-06',
     updatedAt: '2026-12-06'
   }

@@ -24,7 +24,20 @@ test('CATEGORIES has the four fixed categories in order', () => {
 });
 
 test('KINDS labels', () => {
-  assert.deepEqual(C.KINDS, { site: 'Site', skill: 'Git skill', prompt: 'Prompt', tip: 'Tip' });
+  assert.deepEqual(C.KINDS, { site: 'Site', skill: 'Git skill', prompt: 'Prompt', tip: 'Tip', case: 'Case' });
+});
+
+test('case entries validate with a summary, show the Case badge and case section titles', () => {
+  const cs = { id: 'k', kind: 'case', title: '교과서 재구성 사례', summary: '요약', keywords: ['교육'], categories: ['planning'],
+    updatedAt: '2026-12-06', steps: [{ title: '관심사 묻기', body: 'b' }], tips: ['결과 하나'], prompt: '내 자료를 바꿔 줘' };
+  assert.deepEqual(C.validate(cs), []);
+  assert.ok(C.validate({ ...cs, summary: '' }).length >= 1);
+  assert.ok(C.cardHtml(cs).includes('>Case<'));
+  const html = C.detailBodyHtml(cs, [cs]);
+  assert.ok(html.includes('작동 방식'), 'steps are titled 작동 방식');
+  assert.ok(html.includes('결과와 시사점'), 'tips are titled 결과와 시사점');
+  assert.ok(html.includes('응용 프롬프트') && html.includes('내 자료를 바꿔 줘'), 'optional prompt is shown with a copy block');
+  assert.ok(!html.includes('사용 방법') && !html.includes('활용 팁'));
 });
 
 test('tip entries validate with a summary and show the Tip badge', () => {
