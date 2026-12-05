@@ -1926,5 +1926,94 @@ window.REFERENCES = [
     ],
     createdAt: '2026-12-06',
     updatedAt: '2026-12-06'
+  },
+  {
+    id: 'east-asian-graphics-archive',
+    kind: 'site',
+    categories: ['design'],
+    title: '그래픽 디자인 아카이빙 사이트',
+    summary: '한국, 중국, 일본 등 동아시아 디자이너와 브랜드의 포스터, 패키지, 타이포그래피를 모아 둔 무료 그래픽 디자인 아카이브',
+    keywords: [
+      '그래픽 디자인 아카이빙', '그래픽 디자인', '디자인 아카이브', '아카이브', 'archive', 'East Asian Graphics Archive', 'EAGA', '동아시아 그래픽',
+      '포스터', '포스터 레퍼런스', '패키지 디자인', '패키지', '타이포그래피', '한글 타이포', '한글 디자인', '편집 디자인', '전시 포스터', '연하장', '설날', '새해',
+      '레퍼런스', '디자인 레퍼런스', '영감', 'inspiration', '한국 디자인', '중국 디자인', '일본 디자인', '대만 디자인', '디자이너', '디자인 스튜디오', '무드보드'
+    ],
+    source: { label: 'eastasiangraphicsarchive.com', url: 'https://eastasiangraphicsarchive.com/' },
+    prerequisites: [
+      '웹 브라우저만 있으면 됩니다. 가입 없이 볼 수 있습니다.',
+      '사이트는 영어로 되어 있습니다. 작품 제목은 원래 언어(한글, 한자, 일본어)도 함께 적혀 있습니다.'
+    ],
+    steps: [
+      {
+        title: '아카이브 둘러보기',
+        link: { label: 'East Asian Graphics Archive 바로가기', url: 'https://eastasiangraphicsarchive.com/' },
+        body: '첫 화면에 작품이 이미지로 쭉 나열되고, 카드마다 작품명, 디자이너(연도), 지역이 적혀 있습니다.\n위쪽 Language Filter로 작품에 쓰인 언어(Chinese, English, Japanese, Korean, Thai, Vietnamese)별로 좁혀 봅니다. 한글 디자인만 보려면 Korean을 누릅니다.'
+      },
+      {
+        title: '작품 상세 보기',
+        body: '카드를 누르면 작품 설명, 제작 연도, 매체(디지털, 인쇄 등), 쓰인 언어, 지역이 나옵니다. View Source로 원래 출처에 갈 수 있고, Next로 다음 작품을 넘겨 봅니다.'
+      },
+      {
+        title: '주제별 컬렉션 보기',
+        link: { label: 'Collections 바로가기', url: 'https://eastasiangraphicsarchive.com/collections/' },
+        body: '작품은 주제별 컬렉션으로 묶여 공개됩니다. 예를 들어 6번째 컬렉션 Tangible Delights(2025년 5월)는 과자, 음료, 생활용품 같은 동아시아 브랜드의 패키지를 모았습니다.'
+      },
+      {
+        title: '디자이너, 스튜디오 찾기',
+        link: { label: 'Creative Index 바로가기', url: 'https://eastasiangraphicsarchive.com/creative-index/' },
+        body: 'Creative Index에서 디자이너, 디자인 스튜디오, 브랜드를 이름, 유형, 지역별 표로 볼 수 있습니다. 마음에 드는 작업을 한 사람의 다른 작품을 찾을 때 씁니다.'
+      }
+    ],
+    tips: [
+      '2023년에 시작한 아카이브로, 동아시아(주로 중국, 한국, 일본)와 그 디아스포라 디자이너의 현대 그래픽 작업을 모읍니다.',
+      'About 페이지 아래 Resources에 다른 비서구권 디자인 아카이브(Adocs Korea, Gurafiku, Hong Kong Graphic Archive 등) 목록이 있어 레퍼런스를 더 넓히기 좋습니다.',
+      '작품은 각 디자이너의 저작물입니다. 분위기와 구성을 참고하는 용도로 쓰고 그대로 베끼지 않는 편이 안전합니다.'
+    ],
+    createdAt: '2026-12-06',
+    updatedAt: '2026-12-06'
+  },
+  {
+    id: 'swarm-rebuild',
+    kind: 'site',
+    categories: ['design', 'video'],
+    title: '멀티플레이어 커서가 화면 재구성',
+    summary: '아무 웹페이지나 백지로 지운 뒤, 여러 명의 커서가 상자를 그리고 글자를 치며 화면을 다시 만들어 가는 모습을 보여 주는 크롬 확장 프로그램',
+    keywords: [
+      '크롬 확장', 'UI',
+      '크롬 확장 프로그램', 'Chrome extension', '크롬', 'Chrome', 'Swarm Rebuild', '스웜 리빌드', '멀티플레이어 커서', '커서', 'cursor', '화면 재구성', '웹페이지 재구성',
+      '디자인 과정', '빌드 애니메이션', '화면 녹화', '데모 영상', '포트폴리오 영상', 'SNS 영상', '쇼츠', '릴스', '웹사이트 소개', '웹 구조 교육', '피그마 느낌', '재미'
+    ],
+    source: { label: 'Chrome 웹 스토어', url: 'https://chromewebstore.google.com/detail/swarm-rebuild/aiphljhjngikffkplkdikhbiiaolhfeo' },
+    prerequisites: [
+      'Chrome(또는 크롬 확장을 지원하는 브라우저). 가입은 필요 없습니다.',
+      'chrome:// 페이지, 크롬 웹 스토어, 브라우저 기본 PDF 뷰어에서는 동작하지 않습니다.'
+    ],
+    steps: [
+      {
+        title: '확장 프로그램 설치',
+        link: { label: 'Swarm Rebuild 설치 페이지 바로가기', url: 'https://chromewebstore.google.com/detail/swarm-rebuild/aiphljhjngikffkplkdikhbiiaolhfeo' },
+        body: '크롬 웹 스토어에서 "Chrome에 추가(Add to Chrome)"를 누릅니다. 툴바의 퍼즐 아이콘에서 고정해 두면 쓰기 편합니다.'
+      },
+      {
+        title: '아무 페이지에서 실행',
+        body: '원하는 웹페이지를 열고 툴바 아이콘을 누르거나 Alt+Shift+S를 누릅니다. 페이지가 백지로 사라지고, 이름이 붙은 커서들이 모여 상자를 그리고, 글자를 치고, 테두리를 긋고, 이미지를 드러내며 원래 모습대로 다시 만듭니다.'
+      },
+      {
+        title: '속도와 녹화 옵션',
+        body: '1, 2, 3 키로 만드는 속도(1×, 2×, 3×)를 바꿉니다. T를 누르면 커서 속도에 맞춰 자동으로 스크롤해서 화면 녹화하기 좋습니다. 직접 스크롤하면 커서들이 따라오고, 빨리 내릴수록 커서가 늘어납니다.'
+      },
+      {
+        title: '끝내기와 다시 보기',
+        body: '다 만들어지면 L(Go live)로 원래 페이지로 돌아갑니다. R은 처음부터 다시, M은 소리 끄기, Esc나 아이콘을 다시 누르면 언제든 끝납니다.'
+      }
+    ],
+    tips: [
+      '내가 만든 웹사이트를 소개하는 영상, 데모, SNS 게시물을 만들 때 쓰기 좋습니다. 웹페이지가 상자, 글자, 이미지로 이루어진다는 걸 보여 주는 교육용으로도 쓸 수 있습니다.',
+      '타자 소리, 클릭 소리, 피아노 소리가 브라우저에서 바로 만들어집니다. 녹화할 때 소리를 쓰지 않으려면 M으로 끕니다.',
+      '눈으로 보는 재구성이라, 진행 중에는 페이지 애니메이션이 멈추고 첫 화면에서 먼 동영상이나 캔버스는 빈 자리로 보입니다.',
+      '스토어 설명에 따르면 데이터를 수집하거나 서버로 보내지 않고, 누른 탭에서만 동작합니다.'
+    ],
+    createdAt: '2026-12-06',
+    updatedAt: '2026-12-06'
   }
 ];
