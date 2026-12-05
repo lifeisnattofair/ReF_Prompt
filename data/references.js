@@ -1353,5 +1353,115 @@ window.REFERENCES = [
     prompt: '완성한 뒤 스스로 AI가 만든 티가 나는 부분(그라데이션, 반복 카드, 장식용 아이콘, 일반적인 문구, 과한 둥근 모서리와 그림자)을 찾아 목록으로 보여 주고, 하나씩 고친 결과를 다시 보여 주세요.',
     createdAt: '2026-12-01',
     updatedAt: '2026-12-01'
+  },
+  {
+    id: 'concat',
+    kind: 'skill',
+    categories: ['video'],
+    title: '오픈소스 영상 편집기',
+    summary: '워터마크, 가입, 구독료 없이 내 컴퓨터에서만 돌아가는 무료 캡컷 대안. 자동 자막, 음성 분리, 배경 제거, MCP 서버 포함',
+    keywords: [
+      '캡컷 대안', '워터마크 없음', '가입 없음', '구독료 없음', '영상 서버 업로드 없음', '자동 자막', '음성 분리', '배경 제거', '4K 내보내기', '안드로이드 지원', 'MCP 서버 포함',
+      'Concat', '콘캣', '캡컷', 'CapCut', 'CapCut alternative', '오픈소스 영상 편집기', '영상 편집기', '동영상 편집', '무료 영상 편집', 'video editor', '무료', '오프라인', '로컬',
+      '자막', 'auto captions', '음성 추출', '보컬 분리', 'voice isolation', '노이즈 제거', '누끼', '배경 지우기', 'background removal', '크로마키', '그린스크린',
+      'TTS', '음성 합성', '음성 복제', 'voice cloning', '키프레임', '전환 효과', '4K', '안드로이드', 'Android', 'Windows', 'macOS', 'Linux',
+      'MCP', 'Claude Code', 'AI 에이전트 영상 편집', '영상 자동화', '쇼츠', 'Shorts', '릴스', 'Reels', '틱톡', 'TikTok', '유튜브'
+    ],
+    source: { label: 'jub0t/Concat', url: 'https://github.com/jub0t/Concat' },
+    group: 'jub0t/Concat',
+    prerequisites: [
+      'Claude Code 스킬이 아니라 영상 편집 앱입니다. Windows(x86_64), macOS(Intel, Apple silicon), Linux, Android를 지원합니다.',
+      '가입이나 결제 없이 바로 씁니다. 영상은 서버로 올라가지 않고 내 컴퓨터에서만 처리됩니다.',
+      'AI 에이전트로 편집하려면(5단계부터) Claude Code가 설치되어 있어야 합니다.'
+    ],
+    steps: [
+      {
+        title: '설치 파일 받기',
+        link: { label: 'Concat Releases 바로가기', url: 'https://github.com/jub0t/Concat/releases' },
+        body: 'Releases 페이지의 최신 버전에서 내 기기에 맞는 파일을 받습니다.\nWindows: windows-x86_64-setup.exe 또는 .msi | macOS: macos-arm64.dmg(Apple silicon) 또는 macos-x86_64.dmg(Intel) | Linux: .deb, .rpm, .AppImage | Android: android-arm64.apk\n어떤 파일인지 헷갈리면 공식 사이트(concatapp.com)가 내 기기에 맞는 파일을 골라 줍니다.'
+      },
+      {
+        title: '처음 실행할 때 경고 넘기기',
+        body: '아직 코드 서명이 안 된 빌드라 처음 실행할 때 경고가 뜰 수 있습니다.\nWindows SmartScreen이 막으면 "추가 정보" → "실행"을 누릅니다.\nmacOS가 열지 않으면 터미널에 아래 명령을 입력합니다.',
+        code: 'xattr -dr com.apple.quarantine /Applications/Concat.app'
+      },
+      {
+        title: 'AI 모델 한 번만 내려받기',
+        body: '자동 자막, 음성, 배경 제거에 쓰는 AI 모델은 설정(Settings)에서 한 번 내려받습니다. 그다음부터는 인터넷 없이도 동작합니다.'
+      },
+      {
+        title: '영상 편집하고 내보내기',
+        body: '영상을 끌어다 놓고 자르면 됩니다. 자동 자막, 음성 분리(목소리와 음악/잡음 나누기), 배경 제거, 크로마키, 키프레임, 100개 이상의 효과와 전환을 쓸 수 있습니다.\n내보내기는 H.264, HEVC, AV1 형식으로 최대 4K 60fps까지 됩니다. 워터마크는 붙지 않습니다.'
+      },
+      {
+        title: 'Claude Code에 MCP 서버 연결',
+        body: '앱 안에 MCP 서버가 들어 있어 따로 설치할 것이 없습니다. 터미널에서 아래 명령으로 Claude Code에 연결합니다(macOS 경로 예시).\nWindows는 경로를 C:\\Users\\<사용자 이름>\\AppData\\Local\\Programs\\Concat\\concat.exe(모든 사용자용 설치나 .msi는 C:\\Program Files\\Concat\\concat.exe)로, Linux(.deb, .rpm)는 /usr/bin/concat으로 바꿉니다.',
+        code: 'claude mcp add concat -- /Applications/Concat.app/Contents/MacOS/concat --mcp',
+        link: { label: 'Concat MCP 설정 문서 바로가기', url: 'https://github.com/jub0t/Concat/blob/main/docs/MCP.md' }
+      },
+      {
+        title: 'MCP 이름을 붙여 편집 요청',
+        body: 'Claude Code에서 "concat MCP로"처럼 이름을 붙여 요청합니다. 다른 도구가 많이 연결되어 있으면 이름이 없는 요청에는 Concat을 쓰지 않을 수 있습니다.\n에이전트는 프로젝트 만들기, 영상 불러오기, 자르기, 자막과 제목 넣기, 효과, 내보내기까지 할 수 있습니다.',
+        code: 'concat MCP로 새 프로젝트를 만들고 바탕화면의 interview.mp4를 불러와서 앞뒤 3초를 잘라내고, 자막을 넣은 뒤 1080p MP4로 내보내 줘. 작업이 끝나면 미리보기 프레임 한 장을 보여 줘.'
+      }
+    ],
+    tips: [
+      '아직 베타 버전이라 다듬어지지 않은 부분이 있을 수 있습니다. 문제를 찾으면 GitHub Issues에 알려 달라고 안내되어 있습니다.',
+      '에이전트는 자기 프로젝트를 따로 만들어 편집합니다. 앱 창에 열어 둔 프로젝트는 건드리지 않고, 파일은 내 사용자 폴더 안에만 씁니다.',
+      '앱을 켜 둔 채 에이전트를 쓰려면 앱의 Settings > Automation > Scripts and apps를 켭니다. 꺼져 있으면 창 없이 따로 실행됩니다.',
+      '텍스트를 음성으로 바꾸기(TTS)와 목소리 복제는 데스크톱 버전에서 됩니다.',
+      'AGPL-3.0 오픈소스입니다. 쇼츠, 릴스, 틱톡, 유튜브 영상, 튜토리얼, 팟캐스트 클립 편집에 맞춰져 있습니다.'
+    ],
+    createdAt: '2026-12-06',
+    updatedAt: '2026-12-06'
+  },
+  {
+    id: 'ppt-production-rules',
+    kind: 'prompt',
+    categories: ['design', 'planning'],
+    title: '실무용 Claude Code PPT 제작 규칙 프롬프트',
+    keywords: [
+      'PPT', '파워포인트', 'PowerPoint', '슬라이드', '프레젠테이션', '발표자료', '보고서 PPT', '실무', '제작 규칙', '규칙 목록', 'Claude Code',
+      '도형', '이미지 한 장 금지', '구성 먼저', '목차', '핵심 메시지', '한 문장', '흐름도', '공정표', '그래프', '표', '레이아웃', '레이아웃 다양화', '20%',
+      '글자 수', '220자', '400자', '글자 넘침', '자동 점검', '스크린샷', '로고', '가짜 화면', '구분선', '부제', '따옴표', '숫자 카드', '번호 표기', 'AI 티', 'AI slop'
+    ],
+    prompt: '[PPT 제작 규칙]\n- 이미지 한 장으로 만들지 않고 PowerPoint 도형과 글자로 구성, 이미지 생성은 그림과 도표에만 사용\n- 먼저 제목만 있는 전체 구성을 잡은 뒤 본문 내용 작성\n- 한 장마다 핵심 메시지를 한 문장으로 먼저 적고 그에 맞는 형태(흐름도, 공정표, 그래프, 표 등) 선택\n- 같은 레이아웃 형태는 전체의 20%를 넘지 않게 제한\n- 글자는 한 장 220자 이내, 표가 있는 페이지만 400자 이내\n- 표지와 구분 페이지를 제외하면 그림, 사진, 로고, 그래프 중 하나는 반드시 포함\n- 글자와 표만 있는 페이지는 3장 연속 금지\n- 번호는 01, 02처럼 앞에 0을 붙이지 않음\n- 왼쪽 세로선이나 불필요한 구분선 금지\n- 제목 바로 아래 같은 말을 풀어 쓴 한 줄 부제 금지\n- 강조용 따옴표 금지\n- 큰 숫자 카드만 가로로 나열하는 페이지 금지\n- 화면과 로고는 미리 모아둔 실제 스크린샷과 로고 사용, 상자나 선으로 가짜 화면 그리기 금지\n- 완성 후 글자 넘침과 글자 수를 자동 점검해 오류 0건이 될 때까지 수정\n- 수정 요청을 받으면 같은 실수를 반복하지 않도록 이 규칙 목록에 한 줄 추가',
+    createdAt: '2026-12-06',
+    updatedAt: '2026-12-06'
+  },
+  {
+    id: 'logo-letter-product',
+    kind: 'prompt',
+    categories: ['design', 'image-gen'],
+    title: '로고용 프롬프트',
+    summary: '브랜드 이름 속 한 글자를 파는 제품 모양으로 바꿔 로고를 만드는 프롬프트',
+    keywords: [
+      '로고', '디자인', '로고 디자인', 'logo', 'logo design', '브랜드 로고', '브랜딩', 'BI', '워드마크', 'wordmark', '레터링', '타이포 로고', '타이포그래피',
+      '글자 모양', '제품 모양', '한 글자', '글자 바꾸기', '심볼', '로고 프롬프트', '이미지 생성', '가게 로고', '상호', '간판', '스티커'
+    ],
+    prompt: '이름 속 한 글자를 제품 모양으로 바꿔줘',
+    steps: [
+      {
+        title: '참고 이미지 1: 스티커형 브랜드 로고',
+        body: '과자 브랜드 kriks는 i의 점을 쿠키로, 출판사 dora는 글자 위를 펼친 책과 잎으로 바꿨습니다.',
+        image: 'images/logo-letter-product/step1.webp'
+      },
+      {
+        title: '참고 이미지 2: CORKS FRESH MARKET',
+        body: 'CORKS의 O를 병 모양으로 바꿨습니다.',
+        image: 'images/logo-letter-product/step2.png'
+      },
+      {
+        title: '참고 이미지 3: 마켓, 농장, 빵집',
+        body: 'CHRISTMAS MARKET의 A를 초가 든 등으로, FARM의 A 안쪽을 우유병으로, 한글 빵의 ㅇ을 식빵 모양으로 바꿨습니다.',
+        image: 'images/logo-letter-product/step3.png'
+      }
+    ],
+    tips: [
+      '브랜드 이름과 파는 제품을 함께 적고, 바꿀 글자까지 정해 주면 결과가 더 안정적입니다. 예: "CORKS의 O를 와인병 모양으로 바꿔줘"',
+      '참고 이미지의 출처 표기는 @nono_ai_archive입니다(이미지 안 표기 기준).'
+    ],
+    createdAt: '2026-12-06',
+    updatedAt: '2026-12-06'
   }
 ];
