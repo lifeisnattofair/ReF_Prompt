@@ -1463,5 +1463,468 @@ window.REFERENCES = [
     ],
     createdAt: '2026-12-06',
     updatedAt: '2026-12-06'
+  },
+  {
+    id: 'korean-privacy-terms',
+    kind: 'skill',
+    categories: ['planning'],
+    title: '한국 법령 기반 약관 생성',
+    summary: '몇 가지 질문에 답하면 한국 법령에 맞는 개인정보처리방침, 이용약관, 동의 모달을 Next.js 프로젝트에 만들어 주는 스킬',
+    keywords: [
+      '개인정보처리방침', '이용약관', '개인정보보호',
+      '개인정보 처리방침', '약관', '약관 생성', '약관 자동 생성', '서비스 약관', '쇼핑몰 약관', '회원가입 약관', '동의서', '회원가입 동의', '동의 모달', '쿠키 배너', '쿠키 동의',
+      'privacy policy', 'terms of service', '개인정보보호법', 'PIPA', '약관규제법', '전자상거래법', 'GDPR', 'CCPA', 'APPI', '법령', '법률', '컴플라이언스',
+      'korean-privacy-terms', 'privacy-terms', 'privacy-kr', '스페시아이', 'kimlawtech', 'Next.js', 'Claude Code'
+    ],
+    source: { label: 'kimlawtech/korean-privacy-terms', url: 'https://github.com/kimlawtech/korean-privacy-terms' },
+    group: 'kimlawtech/korean-privacy-terms',
+    prerequisites: [
+      'Claude Code와 Git이 설치되어 있어야 합니다.',
+      '결과물을 넣을 Next.js 13 이상(App Router 권장) + Tailwind CSS 프로젝트. shadcn/ui와 MDX는 없으면 자동으로 설치해 줍니다.'
+    ],
+    steps: [
+      {
+        title: '스킬 설치',
+        body: '터미널에서 아래 명령을 차례로 실행합니다. 저장소를 받은 뒤 하위 스킬 7개(privacy-terms, privacy-kr 등)를 Claude Code에 등록합니다.\nWindows는 Git Bash에서 실행합니다.',
+        code: 'mkdir -p ~/.claude/skills\ncd ~/.claude/skills\ngit clone https://github.com/kimlawtech/korean-privacy-terms.git\nfor s in privacy-terms privacy-kr privacy-eu privacy-us privacy-jp privacy-global privacy-global-jp; do\n  ln -sf ~/.claude/skills/korean-privacy-terms/skills/$s ~/.claude/skills/$s\ndone'
+      },
+      {
+        title: '한국 서비스면 privacy-kr로 바로 시작',
+        body: 'Next.js 프로젝트 폴더에서 Claude Code를 열고 스킬 이름을 붙여 요청합니다. 다른 스킬이 많이 설치되어 있으면 이름이 없는 요청에는 이 스킬이 쓰이지 않을 수 있습니다.',
+        code: '/privacy-kr 이 프로젝트에 개인정보처리방침과 이용약관 페이지를 만들어줘'
+      },
+      {
+        title: '대상 국가가 여러 곳이면 privacy-terms로 시작',
+        body: '진입점 스킬을 부르면 번호 메뉴가 나오고, 고른 번호에 맞는 하위 스킬로 넘어갑니다. 한국+EU는 privacy-global, 한국+일본은 privacy-global-jp, EU만은 privacy-eu, 미국만은 privacy-us, 일본만은 privacy-jp입니다.',
+        code: '/privacy-terms'
+      },
+      {
+        title: '인터뷰에 답하기',
+        body: '처음 3문항(대상 사용자, 해외 주력 지역, 운영 주체 소재지)으로 적용할 법과 언어가 정해지고, 그다음에는 필요한 질문만 이어집니다. 평균 10분 안에 끝난다고 안내되어 있습니다.'
+      },
+      {
+        title: '결과 확인과 변호사 검토',
+        body: '처리방침, 약관 페이지(예: /privacy, /terms)와 회원가입 동의 모달, 쿠키 동의 배너 같은 컴포넌트가 프로젝트에 들어갑니다.\n만들어진 문서는 참고용 초안이라 실제 서비스에 쓰기 전에 변호사 검토를 받으라고 원본에 명시되어 있습니다.'
+      }
+    ],
+    tips: [
+      '서비스 유형(SaaS, 쇼핑몰, 커뮤니티, 블로그, 핀테크, AI 서비스)에 따라 조항이 달라집니다.',
+      '14세 미만, AI 자동화 결정, 해외사업자, 맞춤형 광고, 민감정보, 전송요구권 섹션은 해당할 때만 만들어집니다.',
+      '개인정보 처리방침 작성지침(2025.4.21)과 개정 개인정보보호법(2026.3 공포, 2026.9.11 시행)을 반영했다고 안내되어 있습니다.',
+      '"쿠키 배너 추가해줘", "회원가입 동의 모달 설치해줘"처럼 필요한 부분만 따로 요청할 수도 있습니다.',
+      'OpenAI Codex CLI에도 같은 방식으로 설치할 수 있습니다(경로만 ~/.codex/skills/).'
+    ],
+    createdAt: '2026-12-06',
+    updatedAt: '2026-12-06'
+  },
+  {
+    id: 'motionsites-web-builder',
+    kind: 'skill',
+    categories: ['design'],
+    title: 'AI 생성 디자인 개선 스킬',
+    summary: '흔한 AI 레이아웃 대신 실제 완성 디자인을 골라 내 브랜드로 바꾸고, 스크린샷으로 확인해 고치는 랜딩 페이지 스킬',
+    keywords: [
+      '랜딩 페이지', '배경 영상', 'UI',
+      '랜딩페이지', 'landing page', '히어로', 'hero section', '히어로 영상', '배경 동영상', 'background video', '영상 배경', '웹사이트', '홈페이지', '포트폴리오', '리디자인', '웹 디자인',
+      'AI 디자인 개선', 'AI 티', 'AI slop', '어워드', '시네마틱', '모션', '애니메이션', '리퀴드 글래스', 'Three.js', '3D', '스크롤 인터랙션',
+      'MotionSites', '모션사이트', 'motionsites-web-builder', 'Lovable', 'Bolt', 'v0', 'Cursor', '프롬프트', 'Claude Code'
+    ],
+    source: { label: 'Motionsites-AI/claude-skill', url: 'https://github.com/Motionsites-AI/claude-skill' },
+    group: 'Motionsites-AI/claude-skill',
+    prerequisites: [
+      'Claude Code, 또는 코드 실행을 켠 Claude.ai/Claude 데스크톱',
+      '선택: 결과를 스크린샷으로 보고 고치는 단계는 Playwright가 있으면 가장 잘 동작합니다(Python 필요).'
+    ],
+    steps: [
+      {
+        title: '플러그인 설치 (Claude Code)',
+        body: 'Claude Code 메시지 창에 아래 두 줄을 한 줄씩 차례로 입력합니다.\nGitHub SSH 키가 없어 첫 줄이 실패하면 /plugin marketplace add https://github.com/Motionsites-AI/claude-skill.git 으로 바꿔 입력합니다.',
+        code: '/plugin marketplace add Motionsites-AI/claude-skill\n/plugin install motionsites-web-builder@motionsites'
+      },
+      {
+        title: 'Claude.ai나 데스크톱 앱에서 쓰려면',
+        link: { label: '최신 릴리스 바로가기', url: 'https://github.com/Motionsites-AI/claude-skill/releases/latest' },
+        body: '최신 릴리스에서 motionsites-web-builder.zip을 받은 뒤, Claude에서 Customize → Skills → + → Create skill → Upload a skill로 올리고 스킬을 켭니다. 설정(Settings → Capabilities)에서 코드 실행이 켜져 있어야 합니다.'
+      },
+      {
+        title: '선택: 스크린샷 확인 도구 설치',
+        body: '스킬이 만든 화면을 직접 찍어 보고 고치는 단계에 씁니다. 터미널에서 실행합니다.',
+        code: 'pip install playwright && python -m playwright install chromium'
+      },
+      {
+        title: '스킬 이름을 붙여 요청',
+        body: '만들 페이지와 분위기를 적고 스킬 이름을 붙여 요청합니다. 다른 디자인 스킬이 많이 설치되어 있으면 이름이 없는 요청에는 이 스킬이 쓰이지 않을 수 있습니다.\n기존 프로젝트(React, Next, Vite 등) 안에서는 그 구조에 맞춰 만들고, 프로젝트가 없으면 어디서나 열리는 index.html 하나로 만듭니다.',
+        code: 'motionsites-web-builder 스킬로 수면 측정 반지 브랜드의 랜딩 페이지 히어로를 만들어줘. 분위기는 차분하고 고급스럽게, 배경은 어두운 영상으로.'
+      },
+      {
+        title: '이미 만든 페이지 개선',
+        body: '지금 사이트를 보여 주고 다듬어 달라고 하면, 어울리는 디자인 하나를 골라 그 구조와 모션을 가져오고 문구, 색, 이미지는 내 브랜드에 맞게 바꿉니다. 마지막에 스크린샷을 보고 어색한 부분을 한 번 고칩니다.',
+        code: 'motionsites-web-builder 스킬로 지금 이 프로젝트의 메인 페이지를 수상작 수준으로 다듬어줘. 어떤 디자인을 참고했는지 알려줘.'
+      }
+    ],
+    tips: [
+      '엄선한 디자인 16개, 무료 히어로 배경 영상 76개, 코드가 포함된 기법 55개 이상(리퀴드 글래스, 단어별 블러 제목, 스크롤 스토리, Three.js 3D 등)이 들어 있습니다.',
+      '코드 대신 Lovable, Bolt, v0, Cursor 등에 붙여 넣을 프롬프트를 달라고 할 수도 있습니다. 예: "Lovable 프롬프트로 써줘"',
+      '스킬에 든 디자인과 영상은 무료 샘플입니다. 전체 라이브러리와 MotionSites MCP는 유료 플랜(MotionSites Unlimited)입니다.',
+      '스킬 안내문과 코드는 MIT, 예시 프롬프트와 영상은 MotionSites 저작물이며 이 스킬로 만드는 사이트에는 쓸 수 있다고 안내되어 있습니다.'
+    ],
+    createdAt: '2026-12-06',
+    updatedAt: '2026-12-06'
+  },
+  {
+    id: 'scrolltide',
+    kind: 'site',
+    categories: ['design'],
+    title: 'UI 인사이트용 사이트',
+    summary: '스크롤에 따라 움직이는 웹사이트 템플릿, 컴포넌트, 셰이더 배경을 모아 보고 AI용 프롬프트로 복사하는 라이브러리',
+    keywords: [
+      '인터랙션', '홈페이지', '디자인',
+      'Scrolltide', '스크롤타이드', 'UI 인사이트', 'UI 레퍼런스', '웹 디자인 레퍼런스', '인터랙티브', 'interaction', '스크롤 인터랙션', '스크롤 애니메이션', 'scroll-driven', '모션',
+      '랜딩페이지', '랜딩 페이지', '히어로', 'hero section', '포트폴리오', '쇼핑몰', '3D 웹사이트', 'Three.js', 'WebGL', 'GSAP', '셰이더', 'shader', '배경 애니메이션',
+      '컴포넌트', '버튼', '카드', '푸터', '가격표', '대시보드', 'UI 화면', '웹사이트 프롬프트', '템플릿', 'Claude', 'Cursor', 'v0'
+    ],
+    source: { label: 'scrolltide.co', url: 'https://www.scrolltide.co/' },
+    prerequisites: [
+      '웹 브라우저만 있으면 둘러볼 수 있습니다.',
+      '템플릿 177개 중 8개는 무료이고, 나머지 프롬프트를 복사하려면 유료 플랜이 필요합니다.'
+    ],
+    steps: [
+      {
+        title: '라이브러리 둘러보기',
+        link: { label: 'Scrolltide 바로가기', url: 'https://www.scrolltide.co/' },
+        body: '메인 화면에서 종류별 묶음을 훑어봅니다. 템플릿(랜딩 페이지, 히어로, 포트폴리오, 쇼핑몰, 3D 웹사이트), 컴포넌트(버튼, 카드, 내비게이션, 입력창, 로딩), 셰이더 배경, 섹션(기능 소개, 가격표, 문의, 푸터), 앱 화면(대시보드 등)이 나뉘어 있습니다.\n카드의 Preview로 움직임을 보고 인터랙션 아이디어를 얻습니다.'
+      },
+      {
+        title: '템플릿 설명에서 연출 읽기',
+        body: '템플릿 페이지마다 스크롤하면 무엇이 어떻게 움직이는지 한 문단으로 적혀 있고, 쓰인 기술(react, threejs, webgl 등)이 태그로 붙어 있습니다. 유료 템플릿도 이 설명은 볼 수 있어 인터랙션 아이디어를 모으기 좋습니다.'
+      },
+      {
+        title: '무료 템플릿 프롬프트 복사',
+        link: { label: '무료 템플릿 바로가기', url: 'https://www.scrolltide.co/free' },
+        body: '무료 템플릿 8개(Otis, SELENE, NAÏADE, Glacier, Fluxora, Visor, Monsoon, Aurora)는 템플릿 페이지의 Copy the prompt 버튼으로 프롬프트를 복사할 수 있습니다.'
+      },
+      {
+        title: 'Claude Code에 붙여 넣기',
+        body: '복사한 프롬프트를 Claude Code(또는 Cursor, v0)에 붙여 넣고, 문구와 배경 영상을 내 브랜드에 맞게 바꿔 달라고 덧붙입니다.',
+        code: '아래 프롬프트로 히어로 섹션을 만들어줘. 브랜드 이름과 문구는 우리 서비스에 맞게 바꾸고, 배경 영상은 자리만 잡아 둬.\n\n(여기에 복사한 프롬프트 붙여 넣기)'
+      }
+    ],
+    tips: [
+      '유료 플랜은 월간($39, 주당 새 템플릿 10개 제한), 연간($144), 평생($299, 1회 결제)이 있고 환불이 안 된다고 안내되어 있습니다(2026-12-06 확인). 3D, 앱 화면, 셰이더 배경, MCP는 연간과 평생 플랜에만 들어 있습니다.',
+      '매주 금요일 새 템플릿이 올라옵니다.',
+      '무료 템플릿 안내에는 배경 영상을 가장 먼저 바꾸라고 적혀 있습니다. 흔한 스톡 영상을 쓰면 나머지 연출이 살지 않는다는 이유입니다.'
+    ],
+    createdAt: '2026-12-06',
+    updatedAt: '2026-12-06'
+  },
+  {
+    id: 'ming-design-layer',
+    kind: 'site',
+    categories: ['design', 'image-gen'],
+    title: '사진 요소 분리',
+    summary: '포스터, 제품 사진, 캐릭터 그림을 올리면 요소별로 따로 고칠 수 있는 투명 PNG 레이어로 나눠 주는 무료 웹 도구',
+    keywords: [
+      '디자인', 'UI',
+      '사진 요소 분리', '요소 분리', '레이어 분리', '레이어 나누기', '이미지 분해', 'layer decomposition', 'RGBA', '투명 PNG', '투명 배경', '누끼', '배경 제거', '오브젝트 분리',
+      'PSD', '포토샵 레이어', '편집 가능한 레이어', '포스터', '제품 사진', '캐릭터', '캐릭터 리깅', '파츠 분리', '바운딩 박스',
+      'Ming Image', 'Ming Layer Studio', 'Design-Layer', 'inclusionAI', 'Hugging Face', '허깅페이스', 'Space', 'AI 이미지'
+    ],
+    source: { label: 'Hugging Face Space', url: 'https://huggingface.co/spaces/inclusionAI/Ming-Image-0.2-Design-Layer' },
+    prerequisites: [
+      '웹 브라우저만 있으면 됩니다. 설치는 필요 없습니다.',
+      'Hugging Face의 무료 GPU(ZeroGPU)에서 돌아가서, 사람이 몰리면 기다리거나 사용량 제한에 걸릴 수 있습니다.'
+    ],
+    steps: [
+      {
+        title: 'Space 열기',
+        link: { label: 'Ming Layer Studio 바로가기', url: 'https://huggingface.co/spaces/inclusionAI/Ming-Image-0.2-Design-Layer' },
+        body: 'Hugging Face Space 페이지를 엽니다. 화면 이름은 Ming Layer Studio입니다.\n처음이면 오른쪽 STARTING POINTS의 예시(크리스마스 포스터 디자인 레이어, 캐릭터 11개 파츠, 바운딩 박스)를 눌러 어떻게 나뉘는지 먼저 봅니다.'
+      },
+      {
+        title: '이미지 올리기',
+        body: 'INPUT IMAGE에 PNG, JPEG, WebP 파일을 끌어다 놓습니다. 긴 쪽이 1600px보다 크면 줄여서 처리하고, 결과는 원본 비율을 유지합니다.'
+      },
+      {
+        title: '레이어 수와 설명 정하기',
+        body: 'LAYER SPECIFICATION을 비워 두면 레이어 수(1~12, 기본 5)만큼 알아서 나눕니다.\n원하는 요소가 있으면 레이어마다 무엇을 뽑을지 적습니다. 이때는 설명 안의 Number of layers: 줄이 레이어 수를 정합니다. 영역을 직접 지정하려면 0~999 좌표의 바운딩 박스를 씁니다.'
+      },
+      {
+        title: '품질 설정하고 실행',
+        body: 'Working resolution은 512(가장 빠름) 또는 1024(고품질) 중에 고릅니다. 나머지는 권장값(12 steps, CFG 2.0) 그대로 두고 Decompose into layers를 누릅니다.'
+      },
+      {
+        title: '레이어 내려받기',
+        body: '결과 화면의 LAYERS에서 레이어마다 투명 배경 PNG로 내려받습니다. 피그마나 포토샵에 겹쳐 놓고 요소별로 옮기거나 고칠 수 있습니다. 이전 결과는 HISTORY에 남습니다.'
+      }
+    ],
+    tips: [
+      '포스터를 다시 편집하거나, 캐릭터 그림을 팔, 다리, 얼굴처럼 앞뒤 순서대로 나눠 움직이는 데(리깅) 쓰기 좋습니다.',
+      '상단 Workflow 탭에서는 같은 기능을 노드 방식 화면으로 쓸 수 있습니다.',
+      '같은 결과를 다시 얻으려면 Seed의 무작위 옵션을 끄고 숫자를 고정합니다.'
+    ],
+    createdAt: '2026-12-06',
+    updatedAt: '2026-12-06'
+  },
+  {
+    id: 'android-phone-agent',
+    kind: 'prompt',
+    categories: ['planning'],
+    title: 'AI 자동화',
+    summary: '안 쓰는 안드로이드 폰을 PC에 USB로 연결해, AI 에이전트가 ADB로 폰 앱을 직접 확인하고 누르게 하는 방법과 작업 지침',
+    keywords: [
+      '피클',
+      'AI 자동화', '자동화', '폰 자동화', '모바일 자동화', '앱 자동화', '휴대폰 조작', '폰 연결', '안드로이드', 'Android', '공기계', '안 쓰는 폰',
+      'ADB', 'adb devices', 'Android Debug Bridge', 'SDK Platform-Tools', '플랫폼 도구', 'USB 디버깅', '개발자 옵션', '빌드번호',
+      '에이전트', 'AI 에이전트', 'Claude Code', '작업 지침', '안전 수칙', '앱 조회', '초안 작성', '쿠팡', '네이버', '카카오', '틱톡'
+    ],
+    prompt: '[폰 연결 앱 작업 지침]\n\n연결\nPC에 USB로 연결된 안드로이드 폰을 ADB로 조작한다.\n화면 미러링 창은 띄우지 않고, 화면 구조와 캡처로 상태를 확인한 뒤 누른다.\n\n작업 순서\nadb devices로 폰 연결과 화면 잠금 해제부터 확인한다.\n요청받은 앱을 열고 지금 화면이 뭔지 먼저 확인한다.\n요청받은 것(조회, 초안 작성, 목록 확인)만 한다.\n확인용 캡처는 임시 폴더에만 저장하고, 작업 끝나면 지웠는지 알려준다.\n\n절대 금지\n내 허락 없이 메시지 전송, 글 발행, 댓글, 신청 취소, 결제, 개인정보 변경을 하지 않는다.\n비밀번호, 인증번호, 대화 내용은 밖으로 보내거나 다른 파일에 적지 않는다.\n같은 조작이 2번 연속 실패하면 다시 시도하지 말고, 지금 화면과 이유를 알려주고 멈춘다.',
+    steps: [
+      {
+        title: '개발자 옵션 켜기',
+        body: '폰의 설정 → 휴대전화 정보 → 빌드번호를 7번 연달아 누릅니다. 기종에 따라 빌드번호가 "소프트웨어 정보" 안에 있을 수 있습니다.'
+      },
+      {
+        title: 'USB 디버깅 켜기',
+        body: '설정에 새로 생긴 개발자 옵션에 들어가 USB 디버깅을 켭니다.'
+      },
+      {
+        title: 'PC에 ADB 설치',
+        link: { label: 'SDK Platform-Tools 다운로드 바로가기', url: 'https://developer.android.com/tools/releases/platform-tools?hl=ko' },
+        body: 'ADB는 구글이 만든 폰 연결 도구입니다. 공식 페이지에서 내 PC(Windows, Mac)용 SDK Platform-Tools zip을 받아 압축을 풉니다.\n설치가 어려우면 에이전트에게 맡겨도 됩니다.',
+        code: 'ADB 없으면 설치해 줘'
+      },
+      {
+        title: 'USB로 연결하고 허용',
+        body: '폰을 USB로 PC에 꽂고, 폰 화면에 뜨는 USB 디버깅 "허용"을 누릅니다. 화면 미러링 프로그램은 필요 없습니다. 에이전트가 폰 화면의 구조를 글자로 읽고 누릅니다.'
+      },
+      {
+        title: '지침 붙여 넣고 연결 확인',
+        body: '위의 프롬프트(폰 연결 앱 작업 지침)를 쓰던 에이전트에 그대로 붙여 넣은 뒤 아래처럼 물어봅니다. 기기가 보이면 준비 끝입니다.',
+        code: '폰 연결됐는지 확인해 줘'
+      },
+      {
+        title: '"폰으로" 작업 맡기기',
+        body: '원래 쓰던 요청 끝에 "폰으로 해줘"를 붙이면 에이전트가 PC 대신 폰 앱에서 작업합니다. 같은 방식으로 다른 앱도 쓸 수 있습니다.',
+        code: '폰으로 해줘. 쿠팡 앱에서 장바구니 목록만 확인해서 상품명과 가격을 정리해 줘.'
+      }
+    ],
+    tips: [
+      '무작정 자동 클릭을 돌리면 앱에서 제재를 받을 수 있습니다. 조회와 초안 작성까지만 맡기고, 전송, 발행, 결제는 꼭 직접 확인한 뒤에 하세요.',
+      '각 앱의 이용약관이 자동화를 금지하는지 먼저 확인하세요. 앱이 자동화를 막는 방식은 언제든 바뀔 수 있습니다.',
+      '작업이 끝나면 확인용 캡처를 지웠는지 에이전트에게 다시 물어보세요.'
+    ],
+    createdAt: '2026-12-06',
+    updatedAt: '2026-12-06'
+  },
+  {
+    id: 'rederive',
+    kind: 'skill',
+    categories: ['planning'],
+    title: 'AI가 작성한 코드 리뷰',
+    summary: '코드를 설명해 주는 대신, 각 부분을 어떻게 만들지 질문해서 내가 직접 정답(설계 이유)을 찾게 하는 스킬',
+    keywords: [
+      '개발자', '코드 리뷰',
+      'rederive', '리디라이브', 'code review', 'AI가 짠 코드', 'AI가 작성한 코드', '코드 이해', '코드 설명', '설계 결정', '설계 이유', '아키텍처 이해',
+      '면접', '기술 면접', '코딩 면접', '포트폴리오 설명', '코드베이스 학습', '오픈소스 공부', '질문으로 배우기', '소크라테스식 질문', '학습', '공부',
+      'Claude Code', 'Codex', 'Cursor', 'npx skills'
+    ],
+    source: { label: 'EricJujianZou/rederive', url: 'https://github.com/EricJujianZou/rederive' },
+    group: 'EricJujianZou/rederive',
+    prerequisites: [
+      'Claude Code(또는 Codex, Cursor 등 스킬을 지원하는 코딩 에이전트)',
+      'git, bash, python3. 설치 명령에 npx를 쓰므로 Node.js도 필요합니다.'
+    ],
+    steps: [
+      {
+        title: '스킬 설치',
+        body: '프로젝트 폴더의 터미널에서 실행합니다. 프로젝트에 있는 에이전트 폴더마다 스킬이 들어갑니다. 모든 프로젝트에서 쓰려면 끝에 -g를 붙입니다.',
+        code: 'npx skills add EricJujianZou/rederive'
+      },
+      {
+        title: '또는 Claude Code 플러그인으로 설치',
+        body: 'Claude Code 메시지 창에 아래 두 줄을 한 줄씩 차례로 입력해도 됩니다.',
+        code: '/plugin marketplace add EricJujianZou/rederive\n/plugin install rederive@rederive'
+      },
+      {
+        title: '/rederive로 시작',
+        body: '스킬 이름으로 바로 부릅니다. 다른 스킬이 많으면 이름 없는 요청에는 쓰이지 않을 수 있어서, 항상 /rederive로 시작합니다.\n지금 폴더의 저장소, 다른 폴더, GitHub 주소 모두 됩니다. 주소를 주면 현재 폴더에 받아 옵니다.',
+        code: '/rederive\n/rederive ~/code/myapp\n/rederive https://github.com/expressjs/express'
+      },
+      {
+        title: '질문에 답하며 설계를 다시 찾기',
+        body: '내 저장소면 왜 만들었는지부터 묻고, 남의 저장소면 원래 풀려던 문제를 내고 어떻게 풀지 묻습니다. 그동안 뒤에서 코드와 커밋을 읽어 만드는 순서대로 5~10개 문제를 준비합니다.\n막히면 "모르겠어", "건너뛸래", "처음부터 다시"처럼 편하게 말하면 됩니다. 막히면 선택지를 좁혀 주고, 두 번 연속 틀리면 문제를 그림으로 그려 주겠다고 제안합니다.'
+      },
+      {
+        title: '실제 코드 위치 확인',
+        body: '문제 하나가 끝날 때마다 그 설계가 들어 있는 파일, 함수, 커밋을 읽을 순서대로 알려 줍니다. 코드는 보여 주지 않으니 직접 열어 읽습니다.'
+      }
+    ],
+    tips: [
+      '정답이 담긴 .rederive/map.md는 끝날 때까지 열지 마세요.',
+      '어디서 막혔고 무엇을 혼자 알아냈는지 .rederive/log.md에 남습니다. 끝나고 읽으면 더 연습할 부분이 보입니다.',
+      'AI로 만든 프로젝트를 면접이나 회사에서 설명해야 할 때, 또는 공부하고 싶은 오픈소스를 이해할 때 쓰기 좋습니다.',
+      '.rederive/ 폴더는 git 커밋에 섞이지 않고, 모든 내용이 내 컴퓨터에만 남습니다.'
+    ],
+    createdAt: '2026-12-06',
+    updatedAt: '2026-12-06'
+  },
+  {
+    id: 'prompt-symbols',
+    kind: 'tip',
+    categories: ['planning', 'design', 'video', 'image-gen'],
+    title: 'AI 요청 기호',
+    summary: '#, <>, [], - 기호로 AI에게 보내는 요청의 구분, 예시, 선택지, 나열을 알아보기 쉽게 표시하는 방법',
+    keywords: [
+      'AI 요청 기호', '프롬프트 기호', '프롬프트 작성법', '프롬프트 구조', '요청 잘하는 법', '기호', '특수문자', '마크다운', 'markdown',
+      '#', '<>', '[]', '-', '샵', '꺾쇠', '대괄호', '하이픈', '구분', '예시', '본보기', '선택지', '후보', '나열', '목록',
+      'XML 태그', 'XML tags', 'Claude', 'ChatGPT', 'Claude Code'
+    ],
+    steps: [
+      {
+        title: '# 이야기의 구분',
+        body: '"여기서부터 다른 이야기"라는 걸 AI가 이해하기 쉽게 합니다.',
+        code: '# 배경\n신규 카페 오픈 홍보 글이 필요해.\n\n# 요청\n인스타그램용 글 3개를 써 줘.'
+      },
+      {
+        title: '<> 문장을 감싸기',
+        body: '본보기가 되는 문장과 요청을 구분합니다.',
+        code: '아래 문장의 말투를 참고해 줘.\n<오늘도 한 잔의 여유를 드릴게요.>'
+      },
+      {
+        title: '[] 고를 후보',
+        body: '선택지나 범위를 모아서 전달합니다.',
+        code: '분위기는 [따뜻함, 미니멀, 빈티지] 중에서 골라 줘.'
+      },
+      {
+        title: '- 나열하기',
+        body: '조건이나 절차가 빠지는 일이 줄어듭니다.',
+        code: '- 매장 위치 넣기\n- 오픈 날짜 넣기\n- 마지막 줄에 해시태그 5개'
+      }
+    ],
+    tips: [
+      '기호는 정해진 문법이 아니라 AI가 내용을 나눠 읽게 돕는 표시입니다. 한 요청 안에서는 같은 기호를 같은 뜻으로만 쓰세요.'
+    ],
+    createdAt: '2026-12-06',
+    updatedAt: '2026-12-06'
+  },
+  {
+    id: 'memory-cleanup',
+    kind: 'prompt',
+    categories: ['planning'],
+    title: '컨텍스트 정리용 프롬프트',
+    keywords: [
+      '웹 메모리 정리', '웹 메모리', '컨텍스트 정리', '컨텍스트', 'context', '메모리 정리', '메모리', 'memory', '기억 정리', '메모리 삭제', '오래된 메모리', '충돌', '중복', '정리',
+      'Claude 메모리', 'ChatGPT 메모리', 'Claude Code', 'CLAUDE.md', '맞춤 설정', '대청소'
+    ],
+    prompt: '내 메모리에 저장된 내용 전부 확인해서, 너무 오래됐거나 지금 상황과 안 맞고 쓸데없는 메모리, 서로 충돌하는 내용은 싹 조사해서 지워줘. 지우기 전에 목록부터 보여줘.',
+    createdAt: '2026-12-06',
+    updatedAt: '2026-12-06'
+  },
+  {
+    id: 'stuck-summary',
+    kind: 'prompt',
+    categories: ['planning'],
+    title: '작업이 막힐 경우',
+    keywords: [
+      '작업이 막힐 경우', '막힐 때', '막혔을 때', '작업 정리', '진행 상황 정리', '중간 정리', '요약', '5줄 요약', '확정된 내용', '남은 할 일', '할 일 정리', 'TODO',
+      '대화가 길어질 때', '컨텍스트 정리', '새 대화', '인수인계', '헛돌 때', 'Claude', 'Claude Code', 'ChatGPT'
+    ],
+    prompt: '지금까지 확정된 내용과 남은 할 일만 5줄로 요약해 줘.',
+    createdAt: '2026-12-06',
+    updatedAt: '2026-12-06'
+  },
+  {
+    id: 'claude-config-audit',
+    kind: 'prompt',
+    categories: ['planning'],
+    title: '전수조사 프롬프트',
+    keywords: [
+      '전수조사', '전수 조사', '설정 정리', '지침 정리', '규칙 정리', '메모리 정리', '자동 메모리', 'auto memory', '컨텍스트 정리', '토큰 절약', '토큰 다이어트',
+      'CLAUDE.md', 'AGENTS.md', '스킬', 'skills', '낡은 규칙', '만료된 규칙', '충돌', '중복', '통합', '장황한 내용', '최적화', '대청소',
+      'Claude Code', 'Codex', '프로젝트 설정'
+    ],
+    prompt: '이 프로젝트의 CLAUDE.md, AGENTS.md, 스킬, 그리고 모든 자동 메모리 파일(~/.claude/projects/*/memory/ 포함)을 전수조사해 줘.\n1. 현재 코드베이스와 안 맞거나 만료된 낡은 규칙\n2. 서로 충돌하거나 중복되는 지침\n3. 불필요하게 토큰만 잡아먹는 장황한 내용\n이걸 전부 찾아서 삭제, 통합할 목록을 먼저 보고하고, 핵심만 남긴 깔끔한 구조로 최적화해 줘.',
+    createdAt: '2026-12-06',
+    updatedAt: '2026-12-06'
+  },
+  {
+    id: 'scrolltide-ai-studio',
+    kind: 'skill',
+    categories: ['design'],
+    title: '스크롤 사이트 UI',
+    summary: '스크롤하면 카메라가 움직이고, 장면이 갈라지고, 길이 그려지는 웹사이트를 실제 Scrolltide 완성작 코드에서 시작해 만들어 주는 무료 스킬',
+    keywords: [
+      '랜딩 페이지', '인터랙티브', '웹 디자인', '사이트',
+      '스크롤 사이트', '스크롤 사이트 UI', '스크롤 인터랙티브', '스크롤 인터랙션', '스크롤 애니메이션', 'scroll animation', 'scroll-driven', '인터랙션', 'interactive', '랜딩페이지', 'landing page',
+      '패럴랙스', 'parallax', '스크롤 필름', '프레임 시퀀스', '경로 그리기', '히어로', '히어로 영상', 'WebGL', '웹사이트', '홈페이지', '포트폴리오', '쇼핑몰',
+      'Scrolltide', '스크롤타이드', 'scrolltide-ai-studio', 'AI Studio', 'Lovable', 'Bolt', 'v0', 'Cursor', 'Claude Code', 'Playwright'
+    ],
+    source: { label: 'scrolltide/ai-studio-skill', url: 'https://github.com/scrolltide/ai-studio-skill' },
+    group: 'scrolltide/ai-studio-skill',
+    prerequisites: [
+      'Claude Code, 또는 코드 실행을 켠 Claude.ai/Claude 데스크톱',
+      '선택: 스크롤 구간별 스크린샷 확인에는 Node.js와 Playwright가 필요합니다.'
+    ],
+    steps: [
+      {
+        title: '플러그인 설치 (Claude Code)',
+        body: 'Claude Code 메시지 창에 아래 두 줄을 한 줄씩 차례로 입력합니다. 다른 Scrolltide 스킬을 이미 설치했다면 첫 줄은 건너뜁니다(같은 마켓플레이스를 씁니다).',
+        code: '/plugin marketplace add scrolltide/ai-studio-skill\n/plugin install ai-studio@scrolltide'
+      },
+      {
+        title: 'Claude.ai나 데스크톱 앱에서 쓰려면',
+        link: { label: 'scrolltide-ai-studio.zip 받기', url: 'https://github.com/scrolltide/ai-studio-skill/releases/latest/download/scrolltide-ai-studio.zip' },
+        body: 'zip 파일을 받은 뒤 Claude에서 Customize → Skills → Upload a skill로 올립니다. 코드 실행이 켜져 있어야 합니다.'
+      },
+      {
+        title: '선택: 스크린샷 확인 도구 설치',
+        body: '프로젝트마다 한 번 실행합니다. 스킬이 스크롤 0, 25, 50, 75, 100% 지점을 PC와 휴대폰 화면으로 찍어 확인하는 데 씁니다.',
+        code: 'npm i -D playwright && npx playwright install chromium'
+      },
+      {
+        title: '스킬 이름을 붙여 요청',
+        body: '무엇을 만들지와 스크롤할 때 일어날 장면 하나를 적고, 스킬 이름을 붙여 요청합니다. 다른 디자인 스킬이 많이 설치되어 있으면 이름이 없는 요청에는 이 스킬이 쓰이지 않을 수 있습니다.',
+        code: 'scrolltide-ai-studio 스킬로 제네바 시계 공방 랜딩 페이지를 만들어줘. 스크롤하면 카메라가 작업대에서 시계 무브먼트 안으로 들어가게.'
+      },
+      {
+        title: '결과 확인',
+        body: '스킬은 무료 완성작 9개 중 가장 가까운 것을 골라 먼저 그대로 돌려 본 뒤, 문구, 색, 글꼴, 이미지를 내 것으로 바꿉니다. 스크롤 구간별 스크린샷을 보고 오류, 가로 스크롤, 글꼴, 영상 문제를 고친 다음, 결과 프로젝트와 배포 전에 바꿔야 할 것을 알려 줍니다.'
+      }
+    ],
+    tips: [
+      '무료 완성작 9개: NAÏADE(481프레임 스크롤 필름 쇼핑몰), SELENE(6겹 패럴랙스, 스스로 그려지는 경로), Otis(잡아당기는 WebGL 얼굴), Visor, Fluxora, Aurora, Monsoon, Glacier, Drop a Line(WebGL 문의 푸터)',
+      '코드 대신 Lovable, Bolt, v0, Cursor, Windsurf에 붙여 넣을 프롬프트를 달라고 할 수도 있습니다.',
+      '같은 회사의 무료 스킬이 더 있습니다: Components(인터랙티브 컴포넌트), Shaders(WebGL 배경), Sections(푸터, 가격표), UI(대시보드, 앱 화면)',
+      '스킬 안내문과 코드는 MIT, 완성작과 그 에셋은 Scrolltide 저작물입니다. 내 사이트와 클라이언트 사이트에는 쓸 수 있지만 템플릿으로 다시 배포하면 안 됩니다.',
+      '전체 라이브러리와 Scrolltide MCP는 유료 플랜입니다. 사이트 둘러보기는 "UI 인사이트용 사이트" 항목을 참고하세요.'
+    ],
+    createdAt: '2026-12-06',
+    updatedAt: '2026-12-06'
+  },
+  {
+    id: 'ui-size-hierarchy',
+    kind: 'prompt',
+    categories: ['design'],
+    title: 'UI 중요도 분산',
+    summary: '같은 요소라도 중요도에 따라 크기에 차이를 주면 시선이 흩어지지 않고 핵심에 모이는 디자인',
+    keywords: [
+      '포스터', '디자인',
+      'UI 중요도 분산', '중요도', '위계', '시각적 위계', '정보 위계', 'visual hierarchy', '크기 차이', '크기 대비', '강약', '시선 집중', '시선 분산',
+      '타이틀', '제목 크게', '사진 크게', '설명', '로고 작게', '레이아웃', '배치', '전단지', '메뉴판', '배너', '상세페이지', 'SNS 카드', '광고', 'UI'
+    ],
+    prompt: '타이틀+사진은 가장 크게\n설명은 조금 더 작게\n로고는 가장 작게',
+    steps: [
+      {
+        title: '참고 이미지: 소금빵 포스터 전후 비교',
+        body: '왼쪽(BEFORE)은 제목, 사진, 설명, 로고가 비슷한 크기라 시선이 흩어집니다. 오른쪽(AFTER)은 같은 요소로 ① 타이틀+사진을 가장 크게, ② 설명을 조금 더 작게, ③ 로고를 가장 작게 넣었습니다.',
+        image: 'images/ui-size-hierarchy/step1.webp'
+      }
+    ],
+    tips: [
+      '요소를 바꾸지 않아도 크기 차이만으로 핵심 내용에 자연스럽게 시선이 모여 훨씬 깔끔해집니다.',
+      'AI에게 포스터나 화면을 요청할 때 이 세 줄을 함께 붙이면, 모든 요소가 비슷한 크기로 나오는 것을 막을 수 있습니다.'
+    ],
+    createdAt: '2026-12-06',
+    updatedAt: '2026-12-06'
   }
 ];
