@@ -2804,7 +2804,7 @@ window.REFERENCES = [
       '디자인',
       'Juice', '주스', 'Juice-1', 'tryjuice', '디자인 모델', 'AI 디자인', 'AI 디자이너', '디자인 AI', 'taste model', '안목 모델', '디자인 위임', '디자인 맡기기',
       'Claude Code', '클로드 코드', 'Codex', 'Cursor', 'Antigravity', 'ChatGPT', 'Claude', '플러그인', 'plugin', 'MCP', '스킬', 'skill', '코딩 에이전트',
-      '웹 디자인', 'UI', '랜딩 페이지', '홈페이지', '웹앱', '앱 화면', '모바일 앱', '대시보드', '이메일 디자인', '슬라이드', 'HTML', '시안', '디자인 시안', 'API'
+      '웹 디자인', 'UI', '랜딩 페이지', '홈페이지', '웹앱', '앱 화면', '모바일 앱', '대시보드', '이메일 디자인', '슬라이드', 'PPT', '피피티', '발표 자료', '피치덱', 'PDF', 'HTML', '시안', '디자인 시안', 'API'
     ],
     source: { label: 'Juice', url: 'https://tryjuice.ai/' },
     prerequisites: [
@@ -2838,7 +2838,8 @@ window.REFERENCES = [
       '로고, 제품 사진, 스크린샷은 요청에 첨부(최대 4장)하고 어디에 쓸지 말해 줍니다.',
       'Claude 웹/데스크톱 앱에서는 Platform 페이지에서 Claude 플러그인을 내려받아 Plugins → Add → Upload plugin으로 올립니다. 이미지가 안 보이면 Claude 설정 → Capabilities → Additional allowed domains에 *.tryjuice.ai를 추가합니다.',
       '결과 페이지에 내가 주지 않은 가격, 이름, 날짜가 들어 있으면 실제 정보로 바꿔야 합니다.',
-      '개발용 API도 있어(API 키 발급) 서버나 스크립트에서 요청을 보내고 완성 HTML을 받을 수 있습니다.'
+      '개발용 API도 있어(API 키 발급) 서버나 스크립트에서 요청을 보내고 완성 HTML을 받을 수 있습니다.',
+      '발표 자료와 문서에도 씁니다. Slides 탭이 있고, 결과는 항상 HTML 한 장이라 PPT 파일이 바로 나오지는 않습니다. HTML로 작업해 PDF로 저장하는 방식이면 그대로 이어 쓰기 좋고, .pptx가 꼭 필요하면 Juice 디자인을 방향으로 삼아 에이전트에게 pptx로 다시 만들게 합니다. 여러 장이면 대표 한 장만 Juice로 받고 나머지는 그 스타일로 만들게 하며, 수치와 이름은 직접 넣고 결과에서 다시 확인합니다.'
     ],
     createdAt: '2026-12-11',
     updatedAt: '2026-12-11'
