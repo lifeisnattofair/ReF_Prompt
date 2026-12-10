@@ -2843,5 +2843,55 @@ window.REFERENCES = [
     ],
     createdAt: '2026-12-11',
     updatedAt: '2026-12-11'
+  },
+  {
+    id: 'gestalt-agent-tools',
+    kind: 'site',
+    categories: ['planning'],
+    title: 'AI 에이전트 도구를 한곳에서 관리하는 서버 (Gestalt)',
+    summary: 'API, MCP 서버, GraphQL, 직접 만든 코드 같은 여러 도구를 내 서버 한 곳에 모아, Claude Code, Codex, Cursor가 같은 방식으로 쓰게 해 주는 오픈소스 플랫폼. 로그인, 키 보관, 권한 관리, 기록까지 내가 관리하는 환경에서 처리합니다. 아직 알파 단계입니다.',
+    keywords: [
+      'Gestalt', '게슈탈트', '게슈탈트 AI', 'gestaltd', 'Gestalt AI', 'Valon', '에이전트 도구 관리', '도구 관리', 'tool management', 'MCP 게이트웨이', 'MCP gateway', 'MCP 서버 관리',
+      'MCP', 'API', 'OpenAPI', 'REST', 'GraphQL', 'CLI', '통합', 'integration', '연동', '커넥터', 'AI 에이전트', '에이전트', 'agent', '에이전트 인프라',
+      'Claude Code', '클로드 코드', 'Codex', 'Cursor', '셀프 호스팅', 'self-hosted', '오픈소스', 'Apache 2.0',
+      '인증', 'OAuth', '키 관리', '비밀 관리', 'secrets', '토큰', '권한', 'RBAC', '감사 로그', 'audit log', '보안', '사내 도입', '팀 도구', '워크플로', 'Docker', 'Helm'
+    ],
+    source: { label: 'Gestalt 문서', url: 'https://gestaltd.ai/' },
+    prerequisites: [
+      '터미널을 쓰는 개발자용 도구입니다. 설치 스크립트(sh)와 Homebrew 안내는 macOS, Linux 기준입니다.',
+      '아직 알파 단계라 설정 방법과 API가 버전마다 바뀔 수 있습니다. 실무 도입 전에 최신 문서를 확인합니다.'
+    ],
+    steps: [
+      {
+        title: '서버와 CLI 설치',
+        link: { label: 'Gestalt GitHub 저장소 바로가기', url: 'https://github.com/valon-technologies/gestalt' },
+        body: '서버(gestaltd)와 명령줄 도구(gestalt)를 설치합니다. Homebrew를 쓰면 brew tap valon-technologies/gestalt 후 brew install로 설치할 수도 있습니다.',
+        code: 'curl -fsSL https://gestaltd.ai/install-gestaltd.sh | sh\ncurl -fsSL https://gestaltd.ai/install-gestalt.sh | sh'
+      },
+      {
+        title: '서버 실행',
+        body: '설정 파일이 없으면 ~/.gestaltd/config.yaml을 만들고, 내장 저장소(SQLite)와 기본 화면, 연습용 HTTPBin 앱을 켠 채 http://localhost:8080 에서 시작합니다.',
+        code: 'gestaltd'
+      },
+      {
+        title: 'CLI로 연결해 보기',
+        body: '다른 터미널에서 CLI를 서버에 연결하고, 앱 목록을 보고, 연습용 앱의 기능을 한 번 실행해 봅니다.',
+        code: 'gestalt init\ngestalt app list\ngestalt app invoke httpbin get_ip'
+      },
+      {
+        title: 'Claude Code에 MCP로 연결',
+        body: 'Gestalt에 등록한 도구가 하나의 MCP 주소(http://localhost:8080/mcp)로 모입니다. Claude Code에 이 주소를 한 번만 추가하면 그 뒤로 등록하는 도구를 모두 쓸 수 있습니다. 로그인이 필요한 앱은 Gestalt 화면이나 CLI에서 먼저 연결해 둡니다.',
+        code: 'claude mcp add --transport http gestalt http://localhost:8080/mcp'
+      }
+    ],
+    tips: [
+      '도구마다 Claude Code, Codex, Cursor에 따로따로 연결하고 키를 나눠 보관하던 일을 서버 한 곳으로 모으는 용도입니다. 팀이나 회사에서 같은 도구를 여러 사람과 에이전트가 쓸 때 특히 쓸모 있습니다.',
+      '필요한 기능만 골라 붙이는 방식(Terraform provider처럼)입니다. 내 PC에서는 로그인, 권한 없이 가볍게 돌리고, 운영할 때 인증, 키 암호화 보관, 토큰 갱신, 역할별 권한(RBAC), 감사 로그를 추가합니다.',
+      'SaaS가 아니라 내가 관리하는 서버에 설치하는 오픈소스(Apache 2.0)라 데이터와 키를 직접 갖습니다. 운영 배포는 Docker와 Helm 안내가 있습니다.',
+      '에이전트 실행 공간(런타임), 워크플로, 에이전트 기능은 아직 알파라 안정적이지 않다고 공식 문서가 밝힙니다.',
+      '혼자 몇 개의 MCP만 쓰는 경우라면 Claude Code에 직접 연결하는 편이 더 간단합니다.'
+    ],
+    createdAt: '2026-12-11',
+    updatedAt: '2026-12-11'
   }
 ];
