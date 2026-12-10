@@ -2530,5 +2530,268 @@ window.REFERENCES = [
     ],
     createdAt: '2026-12-11',
     updatedAt: '2026-12-11'
+  },
+  {
+    id: 'claude-mem',
+    kind: 'skill',
+    categories: ['planning'],
+    title: '세션이 바뀌어도 작업을 기억하는 메모리 플러그인 (claude-mem)',
+    summary: 'Claude Code 옆에서 다른 AI가 작업 내용을 짧은 메모로 정리해 두고, 다음 세션을 시작할 때 그 프로젝트의 중요한 메모를 자동으로 넣어 주는 플러그인. 같은 파일을 다시 읽거나 이미 고친 실수를 반복하는 일을 줄여 줍니다.',
+    keywords: [
+      'claude-mem', '클로드 멤', 'Claude Mem', '메모리', 'memory', '기억', '장기 기억', '영구 메모리', 'persistent memory', '세션 기억', '세션 간 기억', '맥락 유지', '컨텍스트 유지',
+      '컨텍스트', 'context', '토큰 절약', '작업 기록', '작업 요약', '세션 요약', '이전 작업 찾기', '지난 작업', '메모 검색', 'mem-search', 'learn-codebase', '코드베이스 학습',
+      'Claude Code', '클로드 코드', '플러그인', 'plugin', '스킬', 'skill', '훅', 'hook', 'MCP', 'Codex', 'Cursor', 'OpenCode', '에이전트', '바이브 코딩', '개발 생산성'
+    ],
+    source: { label: 'GitHub thedotmack/claude-mem', url: 'https://github.com/thedotmack/claude-mem' },
+    group: 'thedotmack/claude-mem',
+    prerequisites: [
+      'Node.js 20.19 이상(20.x) 또는 22.12 이상, 플러그인을 지원하는 최신 Claude Code. Bun과 uv는 없으면 자동으로 설치됩니다.',
+      '설치 중 브라우저 로그인 화면이 나옵니다. 메모 정리 AI로 "claude-mem observer"를 고르면 결제 수단을 입력하는 30일 무료 체험이 시작되고, 체험이 끝나면 구독하지 않는 한 내 Anthropic 요금제로 돌아갑니다. 내 OpenRouter, Gemini 키나 Anthropic 요금제를 고를 수도 있습니다.'
+    ],
+    steps: [
+      {
+        title: '설치',
+        link: { label: 'claude-mem 저장소 바로가기', url: 'https://github.com/thedotmack/claude-mem' },
+        body: '터미널에서 아래 명령을 실행합니다. 설치 프로그램이 PC에 있는 에이전트를 찾아 어디에 설치할지 묻습니다. 끝나면 Claude Code를 다시 시작합니다. Windows에서 npm을 찾지 못하면 Node.js를 설치하고 터미널을 다시 엽니다.',
+        code: 'npx claude-mem install'
+      },
+      {
+        title: '또는 Claude Code 안에서 플러그인으로 설치',
+        body: 'Claude Code 입력창에서 차례로 실행하고 Claude Code를 다시 시작합니다. npm install -g claude-mem은 라이브러리만 설치되고 플러그인이 등록되지 않으니 쓰지 않습니다.',
+        code: '/plugin marketplace add thedotmack/claude-mem\n/plugin install claude-mem'
+      },
+      {
+        title: '평소처럼 작업하기',
+        body: '따로 할 일은 없습니다. AI가 읽고, 고치고, 실행한 내용이 메모로 쌓이고, 세션이 끝나면 요약이 만들어집니다. 같은 프로젝트에서 두 번째 세션부터 이전 메모 목록이 자동으로 들어갑니다.'
+      },
+      {
+        title: '처음부터 저장소 전체를 기억시키기 (선택)',
+        body: '두 번째 세션까지 기다리지 않고 저장소 전체를 먼저 익히게 하려면 learn-codebase 스킬을 부릅니다. 보통 저장소 기준 5분쯤 걸립니다.',
+        code: '/learn-codebase'
+      },
+      {
+        title: '스킬 이름을 넣어 지난 작업 찾기',
+        body: '설치된 스킬이 많으면 이름을 붙이지 않은 요청에는 이 스킬이 쓰이지 않을 수 있습니다. mem-search 스킬 이름을 넣어 요청합니다. 목록 → 앞뒤 흐름 → 필요한 메모만 자세히, 3단계로 찾아서 토큰을 아낍니다.',
+        code: 'claude-mem의 mem-search 스킬로 지난번에 로그인 버그를 어떻게 고쳤는지 찾아 줘.'
+      }
+    ],
+    tips: [
+      '기억은 내 PC의 ~/.claude-mem 폴더에 저장됩니다. 클라우드 동기화는 직접 켤 때만 동작합니다.',
+      '익명 사용 통계가 기본으로 켜져 있습니다. 끄려면 npx claude-mem telemetry disable 을 실행합니다.',
+      'AI가 읽고 실행한 내용이 기록되므로, 비밀번호나 키처럼 남기면 안 되는 내용은 <private>...</private>로 감싸면 저장, 검색, 동기화에서 빠집니다.',
+      '훅이 claude-mem 명령을 찾지 못한다는 오류가 나면 npx claude-mem doctor 로 점검합니다.',
+      'Codex, Cursor, OpenCode 등 다른 에이전트도 지원합니다(npx claude-mem install --ide <이름>). 이미 쌓인 메모리를 정리하고 싶을 때는 "메모리 정리" 프롬프트를 함께 참고합니다.'
+    ],
+    createdAt: '2026-12-11',
+    updatedAt: '2026-12-11'
+  },
+  {
+    id: 'liquid-glass-ui',
+    kind: 'site',
+    categories: ['design'],
+    title: '리퀴드 글래스 React 컴포넌트 (Liquid Glass UI)',
+    summary: '버튼, 탭, 슬라이더, 스위치, 메뉴, 대화상자 등을 물방울처럼 휘고 번지는 유리 질감으로 그려 주는 React 컴포넌트 모음. WebGL2로 그리며, 파일을 내 프로젝트에 복사해 쓰는 방식이고 MIT 라이선스입니다.',
+    keywords: [
+      '유리 질감', 'UI',
+      '리퀴드 글래스', 'Liquid Glass', 'Liquid Glass UI', '글래스모피즘', 'glassmorphism', '유리 효과', '글래스 효과', '유리 버튼', 'iOS 26',
+      'React', '리액트', 'Next.js', 'Vite', 'Tailwind', '테일윈드', 'shadcn', '컴포넌트', 'component', 'UI 컴포넌트', 'UI 키트', 'WebGL', 'WebGL2', '셰이더',
+      '버튼', '탭', '슬라이더', '스위치', '체크박스', '셀렉트', '드롭다운', '메뉴', '팝오버', '검색창', '입력창', '대화상자', '모달', '아코디언', '토스트', '날짜 선택',
+      '인터랙션', '마이크로 인터랙션', '애니메이션', '웹 디자인', '앱 디자인', '오픈소스', 'MIT'
+    ],
+    source: { label: 'Liquid Glass UI 문서', url: 'https://liquidglass.onemorethink.dev/docs' },
+    prerequisites: [
+      'React 19 프로젝트(Next.js 15 이상, Vite 등), Tailwind CSS v4, 소스 폴더를 가리키는 @/ import 별칭(shadcn 기본값).',
+      'WebGL2를 지원하는 최신 브라우저에서 유리 효과가 보입니다. 지원하지 않으면 일반 CSS 모양으로 표시됩니다.'
+    ],
+    steps: [
+      {
+        title: '문서에서 컴포넌트 둘러보기',
+        link: { label: 'Liquid Glass UI 문서 바로가기', url: 'https://liquidglass.onemorethink.dev/docs' },
+        body: '첫 화면에서 각 컴포넌트를 직접 눌러 보고 끌어 볼 수 있습니다. 버튼은 포인터 아래서 부풀고, 탭은 선택 표시가 렌즈처럼 지나가며, 셀렉트는 목록이 버튼에서 물방울처럼 늘어났다 끊어집니다.'
+      },
+      {
+        title: 'shadcn CLI로 설치',
+        body: '프로젝트 폴더에서 아래 명령을 실행하면 모든 컴포넌트가 components/liquid-glass/에 들어갑니다. 컴포넌트 하나만 필요하면 그 컴포넌트 문서 페이지에 있는 명령을 씁니다. 공식 안내대로 shadcn 버전을 고정해서 씁니다(@latest 아님).',
+        code: 'npx shadcn@4.24.1 add https://liquidglass.onemorethink.dev/r/liquid-glass.json'
+      },
+      {
+        title: '또는 파일을 직접 복사',
+        link: { label: 'GitHub 컴포넌트 폴더 바로가기', url: 'https://github.com/bilalgursen/liquid-glass/tree/main/src/components/liquid-glass' },
+        body: '저장소의 src/components/liquid-glass/ 폴더를 내 프로젝트의 components/liquid-glass/로 복사합니다. npm 패키지나 CSS 파일은 따로 필요 없습니다(일부 컴포넌트는 @ui-sdk/core, @ui-sdk/react, three가 필요).'
+      },
+      {
+        title: '화면에 쓰기',
+        body: '불러와서 감싸기만 하면 됩니다. 색과 모양은 className, bg-*, text-* 같은 클래스로 바꿉니다.',
+        code: "import { GlassButton } from '@/components/liquid-glass'\n\nexport function Hero() {\n  return <GlassButton material=\"tinted\" className=\"bg-sky-500 text-white\">Get started</GlassButton>\n}"
+      }
+    ],
+    tips: [
+      '단 하나의 규칙: 파일을 고치지 말고 그대로 복사합니다. 유리 모양은 셰이더 상수와 스프링 값에서 나오므로, 바꾸고 싶으면 props와 클래스 이름으로만 바꿉니다.',
+      'AI에게 맡길 때는 llms.txt 주소(https://liquidglass.onemorethink.dev/llms.txt)를 함께 주면, 엔진을 다시 짜지 말고 공식 명령으로 설치하라는 규칙까지 읽고 작업합니다.',
+      '화면 전체를 만들 때 공식 권장: 패널은 일반 요소로 두고 유리는 버튼 같은 조작 요소에만 씁니다. 한 줄 높이는 40 또는 48px, 유리 버튼끼리는 8px 이상 띄웁니다. 아이콘은 들어 있지 않아 따로 설치합니다(예시는 Hugeicons).',
+      '다크 모드는 주변 배경색과 요소 색을 읽어 자동으로 맞춥니다. 움직임 줄이기 설정이 켜져 있으면 애니메이션이 멈춥니다.',
+      '움직이는 동안에만 그리고 멈추면 렌더링을 완전히 쉬어서, 가만히 있을 때는 부담이 없습니다.'
+    ],
+    createdAt: '2026-12-11',
+    updatedAt: '2026-12-11'
+  },
+  {
+    id: 'anthropic-frontend-design',
+    kind: 'skill',
+    categories: ['design'],
+    title: '앤트로픽 공식 웹 디자인 규칙 (frontend-design 스킬)',
+    summary: 'Anthropic이 공개한 Claude용 디자인 스킬. 코드를 쓰기 전에 색, 글꼴, 레이아웃 설계안부터 만들고, 크림+주황 배경이나 똑같은 둥근 카드 같은 "AI가 만든 티 나는" 기본값을 걸러 낸 뒤 만들게 합니다.',
+    keywords: [
+      'frontend-design', '프론트엔드 디자인', 'Anthropic', '앤트로픽', '공식 스킬', 'anthropics/skills', 'example-skills', 'Claude Code', '클로드 코드', '스킬', 'skill', '플러그인',
+      '웹 디자인', 'UI', '디자인 규칙', '디자인 가이드', 'AI 티', 'AI 느낌 없애기', 'AI스러운 디자인', '템플릿 같은 디자인', '뻔한 디자인', '디자인 퀄리티',
+      '설계안', '디자인 토큰', '컬러 팔레트', 'hex', '폰트', '타이포그래피', '와이어프레임', 'ASCII 와이어프레임', '레이아웃',
+      '크림 배경', '#F4F1EA', '#D97757', '테라코타', 'SaaS 카드', '그라데이션', '아이브로우', 'eyebrow', '대문자 라벨', '화살표', '가운뎃점',
+      '모션', '페이드 인', '애니메이션 절제', '포인트 하나', 'UX 라이팅', 'UX writing', '마이크로카피', '버튼 문구', '사용자 언어', '랜딩 페이지', '홈페이지'
+    ],
+    source: { label: 'GitHub anthropics/skills (frontend-design)', url: 'https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md' },
+    group: 'anthropics/skills',
+    prerequisites: [
+      'Claude Code. Claude.ai 유료 플랜에는 이 예시 스킬들이 이미 들어 있습니다.'
+    ],
+    steps: [
+      {
+        title: '스킬 저장소를 마켓플레이스로 추가',
+        link: { label: 'anthropics/skills 저장소 바로가기', url: 'https://github.com/anthropics/skills' },
+        body: 'Claude Code 입력창에서 실행합니다.',
+        code: '/plugin marketplace add anthropics/skills'
+      },
+      {
+        title: 'frontend-design이 들어 있는 플러그인 설치',
+        body: 'frontend-design은 example-skills 플러그인에 들어 있습니다(canvas-design, theme-factory, webapp-testing 등과 함께). 설치 후 Claude Code를 다시 시작합니다.',
+        code: '/plugin install example-skills@anthropic-agent-skills'
+      },
+      {
+        title: '스킬 이름을 넣어 요청',
+        body: '설치된 스킬이 많으면 이름을 붙이지 않은 요청에는 이 스킬이 쓰이지 않을 수 있습니다. 공식 안내도 스킬 이름을 말해서 부르라고 합니다. 요청하면 먼저 설계안(색 4~6개, 글꼴 역할, ASCII 와이어프레임, 원칙)을 보여 주고, 뻔한 부분을 고친 뒤 코드를 씁니다.',
+        code: 'frontend-design 스킬로 동네 빵집 예약 페이지를 만들어 줘. 코드 쓰기 전에 설계안부터 보여 줘.'
+      }
+    ],
+    tips: [
+      '코드 전에 설계안 먼저: 색은 이름 붙인 hex 4~6개, 글꼴과 역할, 한 문장 설명과 ASCII 와이어프레임으로 레이아웃(정렬 포함), 이 페이지만의 원칙.',
+      '설계안에 흔한 AI 기본값이 보이면 고치고 무엇을 왜 바꿨는지 말한 뒤 코딩합니다. 예: 크림 배경(#F4F1EA 근처)+세리프+테라코타 포인트(#D97757 근처), 거의 검정 배경+형광 초록이나 주홍 포인트 하나, 신문처럼 가는 선과 빽빽한 단, 똑같은 둥근 카드와 같은 회색 그림자, 장식용 그라데이션. 단, 의뢰서가 그 스타일을 원하면 그대로 따릅니다.',
+      '피할 글자 처리: 제목 속 한 단어만 기울임, 굵게, 다른 색으로 강조하기, 대문자 라벨, 내용 위에 붙는 불필요한 작은 라벨(eyebrow), 버튼과 링크 뒤 → 붙이기, A · B · C처럼 가운뎃점으로 잇기. 01 / 02 / 03 번호는 내용이 진짜 순서일 때만 씁니다.',
+      '모션은 아껴서: 섹션마다 반복되는 페이드+슬라이드 등장, 모든 카드의 호버 효과는 AI가 만든 티가 납니다. 한 번의 잘 짜인 순간이 낫고, 사용자가 누르거나 펼칠 때 무엇이 바뀌었는지 보여 주는 모션은 괜찮습니다. 과감함은 한 곳에만 쓰고 나머지는 조용하게 둡니다.',
+      '문구는 사용자 말로: "제출" 대신 "변경사항 저장", "웹훅 설정" 대신 "알림 관리". 버튼이 "게시"면 완료 메시지도 "게시됨"처럼 같은 말을 씁니다. 오류 메시지는 사과하지 말고 무엇이 잘못됐고 어떻게 고치는지 알려 줍니다.',
+      '기본 품질: 모바일 대응, 키보드 포커스 표시, 움직임 줄이기 설정 존중, 접근성. 스크린샷을 찍어 스스로 검토하고, "나가기 전에 거울을 보고 액세서리 하나를 빼라"는 샤넬의 조언처럼 장식 하나를 덜어 냅니다.'
+    ],
+    createdAt: '2026-12-11',
+    updatedAt: '2026-12-11'
+  },
+  {
+    id: 'apple-design-resources',
+    kind: 'site',
+    categories: ['design'],
+    title: 'Apple 공식 디자인 리소스 (UI 키트, 서체, 아이콘, 제품 베젤)',
+    summary: 'Apple이 제공하는 iPhone, iPad, Mac, Apple Watch, Vision Pro 앱 디자인용 공식 자료 모음. Figma/Sketch UI 키트, 앱 아이콘 템플릿, SF Pro 등 시스템 서체, SF Symbols, Icon Composer, 기기 베젤 이미지를 내려받을 수 있습니다.',
+    keywords: [
+      '애플', '아이폰', '맥북', '아이패드',
+      'Apple', 'Apple Developer', '애플 디자인', 'iPhone', 'iPad', 'Mac', '맥', 'MacBook', 'Apple Watch', '애플워치', 'Vision Pro', '비전 프로', 'Apple TV',
+      'iOS', 'iPadOS', 'macOS', 'watchOS', 'visionOS', 'tvOS', 'iOS 27', 'HIG', '휴먼 인터페이스 가이드라인', 'Human Interface Guidelines',
+      'UI 키트', 'UI kit', '디자인 템플릿', 'Figma', '피그마', 'Sketch', '스케치', '앱 디자인', '모바일 앱 디자인', 'UI', '목업', 'mockup',
+      '앱 아이콘', '앱 아이콘 템플릿', 'Icon Composer', '아이콘 컴포저', 'Liquid Glass', '리퀴드 글래스', 'SF Symbols', '아이콘', '심볼',
+      'SF Pro', 'SF Compact', 'SF Mono', 'New York', '샌프란시스코 폰트', 'San Francisco', '애플 폰트', '시스템 서체', '폰트',
+      '베젤', '제품 베젤', '기기 프레임', 'device frame', '스크린샷 목업', '앱 스토어 스크린샷', 'Apple Pay', 'Apple로 로그인', 'Sign in with Apple', '위젯', '실시간 현황'
+    ],
+    source: { label: 'Apple 디자인 리소스', url: 'https://developer.apple.com/kr/design/resources/' },
+    steps: [
+      {
+        title: '플랫폼별 UI 키트 받기',
+        link: { label: 'Apple 디자인 리소스 바로가기', url: 'https://developer.apple.com/kr/design/resources/' },
+        body: '맨 위 메뉴에서 iOS 및 iPadOS, macOS, tvOS, watchOS, visionOS 중 하나를 고르고 Figma 또는 Sketch UI 키트를 받습니다. 현재 버전은 iOS 27, iPadOS 27, macOS 27 등입니다. iOS 및 iPadOS에는 앱 아이콘 템플릿(Figma, Sketch, Photoshop, Illustrator)도 있습니다.'
+      },
+      {
+        title: '시스템 서체와 SF Symbols 받기',
+        body: '서체 영역에서 SF Pro(iOS, iPadOS, macOS, tvOS 시스템 서체), SF Compact(watchOS), SF Mono(코드용), New York(읽기용 세리프) 등을 받습니다. SF Symbols는 San Francisco 서체와 맞춰 그린 7,000개 넘는 기호 모음으로, 9가지 굵기와 3가지 크기를 지원합니다(macOS Sonoma 이후 필요).'
+      },
+      {
+        title: 'Icon Composer로 앱 아이콘 만들기',
+        body: '도구 영역의 Icon Composer로 iPhone, iPad, Mac, Apple Watch용 Liquid Glass 여러 겹 아이콘을 한 디자인으로 만들고, 마케팅용 평면 버전도 내보낼 수 있습니다(macOS Sequoia 이후 필요). 이 도구들은 Mac 전용입니다.'
+      },
+      {
+        title: '기능별 템플릿과 제품 베젤',
+        body: '기술 영역에는 Apple Pay, Apple로 로그인 버튼, 실시간 현황, 메시지, 지갑, TipKit 같은 기능별 템플릿이 있습니다. 제품 베젤 영역에서는 최신 iPhone, iPad, MacBook, Apple Watch 등의 프레임 이미지(Photoshop, PNG)를 받아 화면 캡처를 끼워 넣을 수 있습니다.'
+      }
+    ],
+    tips: [
+      'Figma만 쓴다면 UI 키트와 기능별 템플릿 중 "Figma" 표시가 있는 것만 받으면 됩니다. tvOS와 일부 템플릿은 Sketch 파일만 있습니다.',
+      '앱 디자인 규칙은 같은 메뉴의 HIG(Human Interface Guidelines)에서 함께 봅니다.',
+      '제품 베젤을 마케팅 자료에 쓸 때는 Apple의 마케팅 리소스와 아이덴티티 지침을 먼저 확인하라고 안내합니다. 서체도 내려받을 때 나오는 사용 조건을 확인합니다.',
+      '앱 마케팅용 Apple Pay, Apple 지갑, Apple Music 등의 배지와 로고는 페이지 맨 아래 "Apple 배지 및 로고 보기"에 있습니다.'
+    ],
+    createdAt: '2026-12-11',
+    updatedAt: '2026-12-11'
+  },
+  {
+    id: 'agent-setup-guide',
+    kind: 'tip',
+    categories: ['planning'],
+    title: 'AI 에이전트를 잘 쓰는 법 (브리프, 메모리, 스킬, 평가)',
+    summary: '같은 모델을 써도 결과가 다른 건 모델을 둘러싼 셋업 차이라는 관점의 가이드 요약(Greg Isenberg). 브리프 쓰는 법, 메모리 폴더, 나만의 스킬, 평가로 테스트하기, 안목 파일, 여러 에이전트 돌리기, 도구 연결과 예약까지 7단계로 정리했습니다.',
+    keywords: [
+      'AI 에이전트', '에이전트', 'agent', 'AI 활용', 'AI 잘 쓰는 법', '에이전트 셋업', '작업 시스템', '워크플로', 'workflow', 'Claude Code', '클로드 코드', 'Codex', 'Grok Bot', 'Greg Isenberg', '그렉 아이젠버그',
+      '브리프', 'brief', '프롬프트 템플릿', '목표 맥락 완료 기준', '질문 먼저', '반대 의견', '음성 입력',
+      '메모리', '메모리 폴더', 'brain', 'AGENTS.md', 'CLAUDE.md', 'me.md', 'voice.md', 'facts.md', 'decisions.md', 'inbox.md', 'handoff.md', '인수인계', '컨텍스트 부패', 'context rot', '새 세션', '서브에이전트',
+      '스킬', 'skill', 'SKILL.md', '스킬 만들기', '나만의 스킬', '반복 업무', '업무 자동화',
+      '평가', 'eval', 'evals', '테스트', '채점', 'LLM 심판', 'LLM as a judge', '통과율', '자동 개선', '카파시', 'Karpathy',
+      '안목', 'taste', 'taste.md', '취향', '검토 에이전트', '주도성', '불편 목록',
+      '병렬 에이전트', '멀티 에이전트', 'git worktree', '워크트리', '백로그', '모델 선택', '사용 한도',
+      'MCP', '커넥터', '아침 브리핑', '야간 리뷰', 'dreaming', '루틴', '예약 작업', '자동화', '생산성'
+    ],
+    steps: [
+      {
+        title: '0. 에이전트가 일할 곳 정하기',
+        body: '내 컴퓨터 폴더에서 도는 도구(Claude Code, Codex 등: 파일을 직접 보고 git으로 관리 가능)와 클라우드에서 계속 도는 봇(Grok Bot 등: 노트북을 덮어도 동작) 중 매일 열 도구를 고릅니다. 무엇을 고르든 메모리, 스킬, 평가는 일반 텍스트 파일로 따로 보관해 다른 도구로 옮길 수 있게 합니다.'
+      },
+      {
+        title: '1. 신입 직원에게 하듯 브리핑하기',
+        body: '한 줄 요청 대신 같은 형식의 브리프를 씁니다. 핵심은 마지막 줄: 시작 전에 질문하게 하면 고치기 쉬울 때 빈틈이 드러납니다. 큰 일은 계획을 먼저 받아 승인하고, 스타일이 중요하면 좋아하는 예시와 싫어하는 예시를 하나씩 보여 줍니다. 타이핑보다 말로 불러 주면 맥락이 더 담기고, 에이전트는 동의하는 경향이 있으니 "네 프로젝트라면 뭘 다르게 하겠어?"처럼 반대 의견을 요청합니다. 결과가 빗나가면 결과물이 아니라 브리프를 고쳐 다시 돌립니다.',
+        code: '목표: [원하는 것과 그게 중요한 이유]\n맥락: [누구를 위한 것인지, 이미 있는 것, 먼저 읽을 파일]\n완료 기준: [결과물, 형식, 분량]\n피할 것: [전에 본 실수, 이미 시도했다가 안 된 것]\n검수: [보여 주기 전에 확인할 방법]\n시작하기 전에 불분명한 점을 최대 다섯 개 질문해 줘.'
+      },
+      {
+        title: '2. 메모리 폴더 만들기',
+        body: '메모리는 에이전트가 작업 전에 읽는 텍스트 파일 폴더입니다. 예: AGENTS.md(규칙, Claude Code는 CLAUDE.md), me.md(나와 결정 방식), voice.md(글투와 예시), facts.md(말해도 되는 사실), decisions.md(무엇을 언제 왜 결정했는지), people/, projects/. 규칙에는 "작업 전 읽기, 삭제 금지, 새 사실엔 날짜, 서로 다르면 묻기, 모르면 추측 말고 묻기"를 넣습니다. 처음엔 에이전트에게 한 번에 한 질문씩 인터뷰하게 해서 채우고, 작업이 끝날 때마다 배운 것을 날짜와 함께 추가하게 합니다. 파일은 한 페이지 안으로, 매주 낡거나 어긋난 내용을 점검합니다. 세션이 길어져 답이 흐려지면(context rot) 인수인계 문서를 쓰게 하고 새 세션에서 이어 갑니다.',
+        code: '새 세션에서 이어서 할 거야. handoff.md를 한 페이지 안으로 써 줘: 결정한 것과 이유, 끝난 것과 남은 것, 중요한 파일, 시도했지만 안 된 것.'
+      },
+      {
+        title: '3. 나만의 스킬 쓰기',
+        body: '스킬은 한 가지 일을 위한 한 페이지 지침서입니다. 빈 페이지에서 쓰지 말고, 에이전트와 일을 한 번 맞게 끝낸 뒤 그 과정을 스킬로 적게 합니다. 맨 위 설명(description)에 실제로 요청할 때 쓰는 말을 넣어야 에이전트가 알아서 꺼내 씁니다. 틀릴 때마다 고친 내용을 "피할 실수"에 한 줄씩 추가하고, 규칙마다 이유를 적으면 처음 보는 상황에서도 바르게 판단합니다. 스킬 하나에는 일 하나만, "완료된 모습"도 적습니다. 이전 대화 없는 새 세션에서 스킬만으로 해내면 완성입니다.',
+        code: '방금 한 작업을 스킬로 만들어 줘. 언제 쓰는지, 순서대로 된 단계, 끝내기 전 확인할 것, 오늘 내가 고쳐 준 실수를 모두 넣고 한 페이지 안으로 skills/[이름]/SKILL.md에 저장해.'
+      },
+      {
+        title: '4. 평가(eval)로 테스트하기',
+        body: '평가는 정답을 아는 일을 주고 결과를 채점하는 시험입니다. 먼저 최근 세션 30개쯤을 직접 읽고 통과/실패와 실패 이유를 적으면 반복되는 실패 4~5가지가 보입니다. 과거 실제 사례 20개쯤을 사례마다 폴더(요청, 실제로 보낸 좋은 결과, 왜 좋았는지)로 모으고, 3분의 1은 어려운 사례로 넣습니다. 채점은 점수(1~5점) 대신 예/아니오 질문 3~6개로, 작업한 모델과 다른 모델을 심판으로 씁니다. 심판은 내가 직접 채점한 10개와 비교해 맞춰 둡니다. 스킬을 하나 바꾸고 다시 돌려 통과율이 오를 때만 유지합니다. 사례마다 3번 돌려 편차를 보고, 비용과 시간도 함께 적고, 튜닝 중에 보지 않는 사례 5개를 따로 남겨 진짜 나아졌는지 확인합니다.'
+      },
+      {
+        title: '4-1. 개선 루프를 에이전트에게 맡기기',
+        body: '테스트를 믿을 수 있으면 에이전트가 혼자 스킬을 고치게 할 수 있습니다(카파시가 학습 코드 개선에 쓴 방식과 같음). 핵심은 범위를 좁히는 것: 고칠 수 있는 파일은 스킬 하나, 개선할 숫자는 통과율 하나. 사례와 채점기는 잠가서 시험을 쉽게 만드는 꼼수를 막고, 마지막에 따로 남긴 사례로 확인합니다.',
+        code: 'skills/[이름]/SKILL.md만 고칠 수 있어. 사례와 채점기는 건드리지 마.\n최대 20번 반복: 평가 실행 → 가장 흔한 실패 하나 고르기 → 작은 변경 하나 → 다시 평가, 오르면 커밋하고 아니면 되돌리기 → log.md에 한 줄 기록.\n통과율 95%면 멈추고, 따로 남긴 사례 5개 결과를 보고해.'
+      },
+      {
+        title: '5. 안목과 주도성 기르기',
+        body: 'taste.md에 좋아하는 작업 5개와 싫어하는 작업 5개(각각 이유 한 줄), 항상 원하는 것, 늘 잘라 내는 것을 적습니다. 무언가를 거절할 때마다 이유를 한 줄 추가하고, 같은 것을 여러 버전 만들게 해서 고른 뒤 탈락 이유를 적으면 빨리 쌓입니다. 이 파일을 검토 에이전트에게 주고 "출고 / 수정 / 다시"만 판정하게 합니다. 주도성은 일하며 짜증 난 일을 목록으로 적고 매주 가장 시간을 잡아먹은 것 하나를 에이전트로 해결하는 습관으로 기릅니다. "안 돼요"가 나오면 다른 방법 세 가지를 묻고, AGENTS.md에 혼자 해도 되는 일과 반드시 물어야 하는 일(돈, 고객에게 나가는 일)을 적어 둡니다.'
+      },
+      {
+        title: '6. 에이전트 여러 개 돌리기',
+        body: '서로 의존하지 않는 작업 2~3개로 시작합니다. 코드는 git worktree로 각자 별도 사본에서 작업하게 하고, 다른 회사 모델로 도는 검토 에이전트가 taste와 평가 기준으로 먼저 확인한 뒤 나에게는 요약만 오게 합니다. 끝이 명확하고 평가가 있는 일이 병렬에 맞고, 판단이 많은 일은 직접 앉아서 합니다. 진행 상황은 로그로 남겨 하루 두 번 몰아서 보고, 써 둔 브리프는 백로그 폴더에 쌓아 둡니다. 계획과 검토는 강한 모델, 중간 작업은 빠르고 저렴한 모델을 씁니다. 사용 한도에 걸리면 에이전트가 한도를 기다리는지 나를 기다리는지 먼저 봅니다.',
+        code: 'git worktree add ../myapp-pricing-page -b pricing-page\ngit worktree add ../myapp-onboarding -b onboarding'
+      },
+      {
+        title: '7. 도구를 연결하고 일정에 올리기',
+        body: '이메일, 캘린더부터 읽기 전용으로 하나씩 연결하고(MCP 커넥터 등), 연결할 때마다 작은 테스트를 합니다. 일을 손으로 한 번 하고 → 스킬로 저장하고 → 그 스킬을 예약 작업에 올리는 순서가 잘 통합니다. 첫 루틴으로는 초안만 쓰는 아침 브리핑(답장 필요한 메일과 초안, 오늘 회의와 준비 사항, 밀린 일), 두 번째로는 그날 세션을 읽고 메모리와 스킬 변경안을 따로 폴더에 제안하는 야간 리뷰가 좋습니다. 새 루틴은 처음 2주쯤 초안 모드로 두고, 비밀번호와 카드 번호는 채팅에 넣지 않으며, 보내기, 결제, 삭제는 먼저 묻게 합니다.'
+      }
+    ],
+    tips: [
+      '지름길: 에이전트에게 셋업을 같이 하자고 합니다. brain/ 폴더와 기본 파일 만들기 → AGENTS.md 규칙 쓰기 → 인터뷰로 me/voice/facts 채우기 → 가장 싫은 주간 업무를 같이 해 보고 스킬로 저장 → 과거 예시 10개로 평가 만들기 → 평가 한 번 실행 → taste.md 쓰기 → 가능하면 아침 브리핑과 야간 리뷰 예약. "한 단계씩, 내 답을 기다렸다가 다음으로"라고 덧붙입니다.',
+      '딱 하나만 한다면 오늘 메모리 폴더를 만듭니다. 나머지가 전부 쉬워집니다.',
+      '모든 단계는 결국 같은 일입니다. 머릿속에만 있던 원하는 것, 아는 것, 일하는 방식, 좋은 것의 기준을 에이전트가 읽을 수 있는 파일로 꺼내 두는 것. 파일은 도구보다 오래 남아 더 좋은 모델이 나와도 그대로 씁니다.',
+      '같은 말을 에이전트에게 두 번 하고 있다면 메모리 폴더에 뭔가 빠져 있다는 신호입니다. 자꾸 다시 쓰는 브리프는 스킬로 만들 후보입니다.'
+    ],
+    createdAt: '2026-12-11',
+    updatedAt: '2026-12-11'
   }
 ];
