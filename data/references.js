@@ -2412,5 +2412,123 @@ window.REFERENCES = [
     prompt: '{사이트 등 정보}\n“ffmpeg”로 프레임을 분석하게 해서, 이런 모션 만드는 법을 배우세요.',
     createdAt: '2026-12-06',
     updatedAt: '2026-12-06'
+  },
+  {
+    id: 'design-copy-devtools',
+    kind: 'prompt',
+    categories: ['design'],
+    title: '디자인 카피 프롬프트 (실제 스타일 값을 DESIGN.md로 뽑아 똑같이 만들기)',
+    summary: 'AI에게 디자인을 따라 해 달라고 할 때 스크린샷이나 URL만 주지 말고, Chrome DevTools MCP로 실제 CSS 값을 뽑아 DESIGN.md로 정리하게 한 뒤 그 문서로 다시 만들고 스크린샷을 비교해 맞추게 하는 방법.',
+    keywords: [
+      'UI', '사이트',
+      '디자인 카피', '디자인 복제', '디자인 따라 하기', '디자인 따라하기', '클론', 'clone', '웹사이트 클론', '똑같이 만들기', '레퍼런스 구현', '퍼블리싱',
+      'Chrome DevTools MCP', '크롬 개발자 도구', 'DevTools', '데브툴', 'chrome-devtools-mcp', 'MCP', 'Claude Code', '클로드 코드',
+      'getComputedStyle', '계산된 스타일', 'CSS 추출', '스타일 추출', 'DESIGN.md', '디자인 문서', '디자인 시스템', '디자인 토큰',
+      '폰트', '색상', 'hex', '16진수 색상', '크기', '간격', '여백', '모서리 둥글기', 'border-radius', '그림자', 'box-shadow',
+      '스크린샷 비교', '픽셀 비교', '반복 수정', '웹 디자인', '홈페이지', '랜딩 페이지'
+    ],
+    prerequisites: [
+      'Claude Code, Node.js(LTS), Chrome(최신 안정 버전)이 필요합니다.',
+      '다른 사람의 사이트는 구조와 스타일을 배우는 참고용으로만 쓰고, 로고, 문구, 이미지를 그대로 가져다 공개하지 않습니다.'
+    ],
+    steps: [
+      {
+        title: 'Claude Code에 Chrome DevTools MCP 설치',
+        link: { label: 'Chrome DevTools MCP 저장소 바로가기', url: 'https://github.com/ChromeDevTools/chrome-devtools-mcp' },
+        body: '터미널에서 아래 명령을 한 번 실행하고 Claude Code를 다시 시작합니다. AI가 실제 Chrome을 열어 페이지를 보고, 스크립트를 실행하고, 스크린샷을 찍을 수 있게 됩니다.',
+        code: 'claude mcp add chrome-devtools --scope user npx chrome-devtools-mcp@latest'
+      },
+      {
+        title: '실제 스타일 값을 DESIGN.md로 뽑기',
+        body: '[URL]에 따라 할 사이트 주소를 넣어 요청합니다. 스크린샷만 보면 AI가 색, 크기, 간격을 눈대중으로 짐작하지만, getComputedStyle은 브라우저가 실제로 적용한 값을 그대로 돌려줍니다. 요청문은 위 프롬프트를 복사해서 씁니다.'
+      },
+      {
+        title: 'DESIGN.md로 다시 만들고 스크린샷으로 맞추기',
+        body: '같은 대화에서 이어서 요청합니다. 원본과 새 페이지를 둘 다 찍어 비교하며 다른 부분을 고치게 합니다.',
+        code: '이 DESIGN.md만 사용해서 페이지를 다시 만들고, 둘 다 스크린샷을 찍어서 똑같아질 때까지 수정해 주세요.'
+      }
+    ],
+    tips: [
+      'DESIGN.md는 남겨 두면 다음 페이지를 만들 때도 같은 규칙으로 쓸 수 있는 작은 디자인 시스템 문서가 됩니다.',
+      '제목, 버튼, 카드, 배경 외에 내비게이션, 입력창, 푸터처럼 필요한 요소를 더 적어도 됩니다.',
+      'MCP 설치 명령은 공식 저장소의 Claude Code 안내를 따랐습니다. 플러그인으로 설치하려면 /plugin marketplace add ChromeDevTools/chrome-devtools-mcp 후 /plugin install chrome-devtools-mcp@chrome-devtools-plugins 를 씁니다.'
+    ],
+    prompt: '[URL]을 열고, 제목, 버튼, 카드, 배경에 getComputedStyle을 실행한 다음, 폰트, 16진수 색상, 크기, 간격, 모서리 둥글기, 그림자를 정확히 담은 DESIGN.md를 보내줘',
+    createdAt: '2026-12-11',
+    updatedAt: '2026-12-11'
+  },
+  {
+    id: 'ai-game-dev-roadmap',
+    kind: 'tip',
+    categories: ['planning', 'image-gen', 'video'],
+    title: 'AI로 인디 게임 만들기 전체 구조 (11단계 로드맵)',
+    summary: 'AI로 독립(인디) 게임을 직접 만들고 싶은데 어디서부터 시작할지 모를 때 따라가는 작업 지도. 기획부터 아트, 3D, 애니메이션, 프로그래밍, 연출, 타격감, 사운드, 스테이지, 테스트, 출시까지 11단계로 나눴습니다.',
+    keywords: [
+      '게임', '게임 개발', 'AI 게임 개발', 'AI Game Dev', '인디 게임', '독립 게임', 'indie game', '게임 제작', '1인 개발', '게임 기획', '로드맵', '체크리스트', '작업 구조',
+      '코어 루프', 'Core Loop', '프로토타입', 'GDD', '기획서', '밸런스', '버티컬 슬라이스', 'Vertical Slice',
+      '컨셉 아트', '원화', '캐릭터 시트', '픽셀 아트', '스프라이트', 'Sprite Sheet', '타일셋', 'Tileset', '게임 UI', 'HUD', 'LoRA', '스타일 일관성',
+      '3D 모델링', '3D 생성', 'Tripo', 'Meshy', 'Rodin', '리토폴로지', 'Retopo', 'UV', 'PBR', '노멀 베이크', 'LOD',
+      '리깅', 'Auto Rigging', 'Mixamo', '리타게팅', '모션 캡처', '블렌드 트리', '립싱크', 'Lip Sync',
+      'Unity', '유니티', 'Unreal', '언리얼', 'Godot', '고도', 'WebGL', 'Claude Code', 'Codex', 'FSM', '행동 트리', '넷코드', 'Netcode', 'MCP',
+      '셰이더', 'Shader', 'HLSL', 'VFX', '이펙트', '파티클', '조명', 'GI', '후처리', 'Post Processing', '카툰 렌더링',
+      '타격감', '손맛', 'Game Feel', '게임 필', '히트스톱', 'Hitstop', '카메라 셰이크', '애니메이션 캔슬', '래그돌', 'Ragdoll', '입력 버퍼',
+      '효과음', 'SFX', 'BGM', '배경음악', '성우', 'TTS', '음성 복제', '공간 오디오',
+      '레벨 디자인', '스테이지', 'PCG', '절차적 생성', '던전 생성', '세계관', '대화 트리', '멀티 엔딩', 'AI NPC', 'AI Director', '튜토리얼',
+      'QA', '자동 테스트', '최적화', 'Profiler', '프로파일러', '현지화', 'L10n', '번역', '핫픽스',
+      'Steam', '스팀', '스팀 페이지', '캡슐 이미지', '트레일러', '예고편', '숏폼', '데모', 'Next Fest', '위시리스트', 'Wishlist', '스트리머', '마케팅', '수익화', '인앱 결제', 'DLC', '이식'
+    ],
+    steps: [
+      {
+        title: '01 기획과 핵심 설계',
+        body: '핵심 플레이 루프(Core Loop) → 최소한으로 플레이 가능한 프로토타입 → 기획안과 시스템 문서(GDD) → 경쟁작 메커니즘과 잔존율 분석 → 수치 모델과 경제 밸런스표 → 아트와 플레이 스타일 기준(Vertical Slice).'
+      },
+      {
+        title: '02 2D 아트와 인터페이스 에셋',
+        body: '컨셉 원화와 분위기 설정, 캐릭터 삼면도와 표정, 의상 교체 스탠딩 일러스트, 픽셀 아트와 프레임별 스프라이트 시트(Sprite Sheet), 장면 레이어 분리와 이어 붙여도 티 나지 않는(seamless) 텍스처, 타일셋(Tileset), 게임 UI와 아이콘, 체력바(UI / HUD). 참고 이미지나 LoRA로 스타일을 고정해 일관성을 지킵니다.'
+      },
+      {
+        title: '03 3D 모델링과 머티리얼 파이프라인',
+        body: '이미지나 텍스트로 3D 모델 생성(Tripo / Meshy / Rodin) → 자동 토폴로지 정리(Retopo) → UV 전개와 PBR 텍스처 생성 → 하이폴리 노멀을 로우폴리에 굽기(Normal Bake) → 거리별 정밀도 최적화(LOD). 장면과 소품은 일괄 생성합니다.'
+      },
+      {
+        title: '04 캐릭터 애니메이션과 본',
+        body: '자동 리깅과 웨이트 페인팅(Auto Rigging), 모션 라이브러리 옮기기와 리타게팅(Mixamo / Retarget), 카메라 한 대로 찍은 영상을 3D 모션 캡처로 변환, 블렌드 트리와 애니메이션 상태 머신(Blend Tree), 천과 머리카락 물리 시뮬레이션, 얼굴 캡처와 립싱크(Lip Sync).'
+      },
+      {
+        title: '05 엔진 구조와 AI 프로그래밍',
+        body: '엔진 선택(Unity / Unreal / Godot / WebGL), 에이전트 보조 개발(Claude Code / Codex 등), 캐릭터 제어와 유한 상태 머신(FSM / 행동 트리), 인벤토리, 저장, 데이터 테이블(JSON / ScriptableObject), 온라인 동기화와 상태 롤백(Netcode), 엔진 MCP로 장면 자동 구축.'
+      },
+      {
+        title: '06 화면 연출과 시각 효과',
+        body: '노드 기반 또는 코드 셰이더(Shader / HLSL), 파티클과 스킬 이펙트(VFX), 동적 조명과 그림자, 전역 조명(GI), 후처리 색보정, 블룸, 피사계 심도(Post Processing), 볼류메트릭 안개, 물, 날씨, 스타일라이즈드 렌더링(카툰 3D를 2D처럼 / 픽셀화).'
+      },
+      {
+        title: '07 손맛, 타격감, 상호작용 (Game Feel)',
+        body: '히트스톱(Hitstop), 카메라 셰이크와 동적 초점(Camera Shake), 공격 선딜, 후딜, 캔슬 프레임(Animation Cancel), 물리 피격 반응과 래그돌(Ragdoll), 파편, 검기 잔상, 피격 시 하얗게 번쩍임, 컨트롤러 진동과 입력 버퍼(Input Buffer).'
+      },
+      {
+        title: '08 오디오, 음악, 성우',
+        body: '상호작용과 환경 효과음 생성(SFX), 상황에 따라 바뀌는 배경음악(Adaptive BGM), 여러 감정의 캐릭터 음성과 음성 복제(TTS), 공간 오디오와 거리 감쇠, 믹싱과 음량 통일.'
+      },
+      {
+        title: '09 스테이지, 서사, AI 네이티브 플레이',
+        body: '스테이지 동선, 유도, 긴장과 휴식의 리듬 곡선, 절차적 맵과 던전 생성(PCG), 세계관, 대화 트리, 다중 엔딩 스크립트, 기억하는 AI NPC와 실시간 자유 대화, 동적 스토리 디렉터(AI Director), 부담 없는 초보자 튜토리얼 스테이지.'
+      },
+      {
+        title: '10 테스트, 최적화, 엔지니어링',
+        body: 'AI 봇 자동 플레이로 버그 찾기, 프레임레이트, 드로우 콜, 메모리 점검(Profiler), 빌드 용량 줄이기와 여러 플랫폼 대응, 다국어 자동 현지화와 교정(L10n), 크래시 로그 수집과 핫픽스.'
+      },
+      {
+        title: '11 출시, 해외 진출, 수익화',
+        body: 'Steam 스토어 페이지 캡슐 이미지와 비주얼 패키징, 실제 플레이 예고편과 숏폼 영상, 체험판과 신작 행사로 위시리스트 모으기(Wishlist), 해외 크리에이터와 스트리머에게 키 배포, 커뮤니티 피드백 반영과 업데이트 로그, 일회성 구매, 인앱 결제, DLC, 다른 플랫폼 이식.'
+      }
+    ],
+    tips: [
+      '처음부터 11단계를 다 하려 하지 말고, 01의 핵심 루프와 프로토타입으로 "재미있는지"부터 확인한 뒤 필요한 단계만 골라 진행합니다.',
+      '단계 이름을 그대로 AI에게 주면 됩니다. 예: "Godot로 2D 액션 게임을 만들고 있어. 07 타격감 단계의 히트스톱과 카메라 셰이크를 넣어 줘."',
+      '02, 03의 에셋 생성 도구는 상업용 사용 조건(라이선스)을 출시 전에 꼭 확인합니다.'
+    ],
+    createdAt: '2026-12-11',
+    updatedAt: '2026-12-11'
   }
 ];
