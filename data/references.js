@@ -2793,5 +2793,54 @@ window.REFERENCES = [
     ],
     createdAt: '2026-12-11',
     updatedAt: '2026-12-11'
+  },
+  {
+    id: 'juice-design-model',
+    kind: 'site',
+    categories: ['design'],
+    title: '디자인 모델 Juice',
+    summary: 'Claude Code 같은 코딩 에이전트로 작업하면서 디자인만 Juice에게 맡기는 방식. 요청을 보내면 레이아웃, 글꼴, 색, 문구, 사진까지 정해진 완성 HTML 페이지가 돌아오고, 에이전트는 그 디자인을 그대로 살려 개발합니다. 코딩 에이전트의 플러그인으로 쓸 수 있습니다.',
+    keywords: [
+      '디자인',
+      'Juice', '주스', 'Juice-1', 'tryjuice', '디자인 모델', 'AI 디자인', 'AI 디자이너', '디자인 AI', 'taste model', '안목 모델', '디자인 위임', '디자인 맡기기',
+      'Claude Code', '클로드 코드', 'Codex', 'Cursor', 'Antigravity', 'ChatGPT', 'Claude', '플러그인', 'plugin', 'MCP', '스킬', 'skill', '코딩 에이전트',
+      '웹 디자인', 'UI', '랜딩 페이지', '홈페이지', '웹앱', '앱 화면', '모바일 앱', '대시보드', '이메일 디자인', '슬라이드', 'HTML', '시안', '디자인 시안', 'API'
+    ],
+    source: { label: 'Juice', url: 'https://tryjuice.ai/' },
+    prerequisites: [
+      'Juice 계정(브라우저 로그인). 생성할 때 크레딧이 쓰이며, 크레딧이 떨어지면 결제 페이지에서 충전해야 합니다.',
+      'Claude Code, Codex, Cursor 같은 코딩 에이전트. Claude 웹/데스크톱 앱이나 ChatGPT에서도 쓸 수 있습니다.'
+    ],
+    steps: [
+      {
+        title: '사이트에서 먼저 써 보기',
+        link: { label: 'Juice 바로가기', url: 'https://tryjuice.ai/' },
+        body: 'Landing page, Web app, Mobile, Slides 중 하나를 고르고 원하는 화면을 문장으로 적은 뒤 Generate를 누릅니다. 이미지를 첨부할 수 있고, 다른 사람이 만든 결과는 Explore에서 보고 프롬프트를 재사용할 수 있습니다.'
+      },
+      {
+        title: 'Claude Code에 연결',
+        link: { label: 'Juice 에이전트 연결 안내 바로가기', url: 'https://tryjuice.ai/platform' },
+        body: '터미널에서 아래 명령으로 Juice MCP 서버를 추가합니다. 처음 Juice를 부를 때 브라우저가 열리고 로그인 한 번으로 연결되며, API 키는 필요 없습니다. 스킬까지 함께 설치하려면 공식 사이트 Platform → CLI Agents 탭의 안내문을 에이전트에 붙여 넣거나, 한 줄 설치 스크립트(curl -fsSL https://tryjuice.ai/platform/plugins/juice/install.sh | sh)를 씁니다. 설치 후 Claude Code를 다시 시작합니다.',
+        code: 'claude mcp add --transport http juice https://api.tryjuice.ai/mcp'
+      },
+      {
+        title: 'Juice 이름을 넣어 디자인 요청',
+        body: '평소처럼 개발을 시키면서 디자인이 필요한 부분에 "Juice로"라고 붙입니다. 요청은 짧게 내 말 그대로 쓰고, 실제 이름, 가격, 날짜 같은 사실만 넣습니다. 한 화면은 1~3분쯤 걸립니다. 다른 방향을 비교하고 싶으면 시안 여러 개(최대 4개)를 달라고 합니다.',
+        code: 'Juice로 우리 동네 빵집 랜딩 페이지 디자인을 받아서, 그 디자인 그대로 Next.js로 만들어 줘. 가게 이름은 "온기 베이커리"야.'
+      },
+      {
+        title: '받은 디자인으로 개발',
+        body: 'Juice의 결과는 "디자이너가 준 파일"처럼 다룹니다. 에이전트는 글꼴, 색, 간격, 문구, 사진을 바꾸지 않고 그대로 옮기며, 링크, 폼, 데이터 연결만 합니다. 화면이 여러 개면 가장 디자인이 중요한 화면 하나만 Juice로 받고, 나머지 화면은 그 페이지의 디자인 규칙으로 에이전트가 만듭니다.'
+      }
+    ],
+    tips: [
+      '디자인은 Juice, 개발은 Claude Code로 역할을 나누는 방식입니다. 결과를 바꾸고 싶으면 손으로 고치지 말고 바꿀 부분만 말하거나, 새 방향이 필요하면 Juice에 다시 요청합니다.',
+      '로고, 제품 사진, 스크린샷은 요청에 첨부(최대 4장)하고 어디에 쓸지 말해 줍니다.',
+      'Claude 웹/데스크톱 앱에서는 Platform 페이지에서 Claude 플러그인을 내려받아 Plugins → Add → Upload plugin으로 올립니다. 이미지가 안 보이면 Claude 설정 → Capabilities → Additional allowed domains에 *.tryjuice.ai를 추가합니다.',
+      '결과 페이지에 내가 주지 않은 가격, 이름, 날짜가 들어 있으면 실제 정보로 바꿔야 합니다.',
+      '개발용 API도 있어(API 키 발급) 서버나 스크립트에서 요청을 보내고 완성 HTML을 받을 수 있습니다.'
+    ],
+    createdAt: '2026-12-11',
+    updatedAt: '2026-12-11'
   }
 ];
